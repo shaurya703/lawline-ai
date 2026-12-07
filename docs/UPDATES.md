@@ -229,8 +229,10 @@ queries moved from 0.694 to 0.695 (8 queries lost, 11 gained; 40 of 40 sampled n
 title), the generation was promoted as gen-0002 and the running API reloaded onto it. It serves 55,167 documents in
 215,725 chunks. Record: `outputs/results/extras/updates_rehearsal/live-run-history-2026-12-07.jsonl`. The approver was a
 student, not a lawyer. One thing the run left behind: the curated register flags section 138 of the Negotiable
-Instruments Act as an "older wording", which stopped being true once the official text was served; an `in_force` notice
-withdraws such a flag, and it too needs a person's approval.
+Instruments Act as an "older wording", which stopped being true once the official text was served. An `in_force` notice
+withdraws such a flag; it was prepared as a proposal, approved the same day and taken in by a run that carried only
+that notice. Such a run promotes no generation, so the running API also watches the register's file and refreshes its
+labels when a notice is filed or withdrawn. The register as served lists 89 entries.
 
 **Register.** 88 entries record Acts and provisions that are not in force: the three criminal-law Acts replaced on
 1 July 2024, the Income-Tax Act, 1961 (1 April 2026), 29 entries for the labour Acts absorbed by the four labour codes (21

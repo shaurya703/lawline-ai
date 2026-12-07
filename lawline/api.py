@@ -76,11 +76,21 @@ def reload_engine() -> dict:
     return {"generation": stamp[0]}
 
 
+def _register_stamp() -> int:
+    """When the notices written by updates last changed (0 when there are none)."""
+    from .updates import store
+    try:
+        return (store.root() / "status.json").stat().st_mtime_ns
+    except OSError:
+        return 0
+
+
 def _watch(poll_s: float):
-    """Notices a promotion or rollback made by another process (the command line, a scheduled job) and reloads. With
-    LAWLINE_UPDATES_AUTO=1 it also starts the scheduled run itself when a source is due."""
+    """Notices a promotion or rollback made by another process (the command line, a scheduled job) and reloads. A run
+    that carried only notices promotes nothing, so the register's file is watched as well. With LAWLINE_UPDATES_AUTO=1
+    it also starts the scheduled run itself when a source is due."""
     from .updates import pipeline, store
-    auto, ticks, failed = os.environ.get("LAWLINE_UPDATES_AUTO") == "1", 0, None
+    auto, ticks, failed, notices = os.environ.get("LAWLINE_UPDATES_AUTO") == "1", 0, None, _register_stamp()
     while True:
         time.sleep(poll_s)
         try:
@@ -91,6 +101,9 @@ def _watch(poll_s: float):
                 except Exception:                        # keep serving what is loaded; try again only when the pointer moves again
                     failed = stamp
                     log.exception("could not load %s; still serving the previous corpus", stamp[0] or "the base corpus")
+            if _register_stamp() != notices:             # a notice was filed or withdrawn: labels and the views built on them
+                notices = _register_stamp()
+                _clear_caches()
             ticks += 1
             if auto and ticks * poll_s >= 600:
                 ticks = 0
