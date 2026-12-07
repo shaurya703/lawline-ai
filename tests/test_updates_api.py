@@ -226,6 +226,9 @@ def test_reload_engine_swaps_the_engine_and_per_corpus_caches_follow(admin, monk
     assert "Warehouse Test Act, 2026" in {a["act"] for a in admin.get("/acts").json()}
     assert api_features._CLS == {}
     assert admin.get("/updates/status").json()["serving"] == {"generation": "gen-0001", "chunks": len(tiny_chunks) + 1}
+    seen = api._register_stamp()                                                  # a notice-only run moves no pointer: the watcher
+    pipeline._status.add_runtime([{"act": "Warehouse Test Act, 2026", "status": "repealed"}])   # reads the register file's time instead
+    assert api._register_stamp() != seen
 
 
 def test_served_generation_end_to_end(client, monkeypatch, fake_embedder, tiny_index, tiny_chunks, tiny_corpus_path):
