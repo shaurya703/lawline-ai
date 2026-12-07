@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Columns3, Plus, X } from "lucide-react";
 import { api, type CompareOut } from "@/lib/api";
 import { useFetch } from "@/lib/hooks";
-import { Bullets, Caption, Card, Chip, Empty, ErrorBox, Field, Input, Page, PinButton, Section, Select, Skeleton } from "@/components/ui";
+import { Bullets, Caption, Card, Chip, Empty, ErrorBox, Field, Input, Page, PinButton, Section, Skeleton } from "@/components/ui";
 
 type Act = { act: string; sections: number }; type Sec = { section: string; title: string; doc_id: string };
 const PRESETS: [string, string[]][] = [["Cheating: IPC vs BNS", ["statute::indian-penal-code-1860::420", "statute::bharatiya-nyaya-sanhita-2023::318"]], ["Murder vs culpable homicide", ["statute::indian-penal-code-1860::302", "statute::indian-penal-code-1860::304"]], ["Writs: Art. 32 vs Art. 226", ["statute::constitution-of-india-1949::32", "statute::constitution-of-india-1949::226"]], ["Bail: regular vs anticipatory", ["statute::code-of-criminal-procedure-act-1973::437", "statute::code-of-criminal-procedure-act-1973::438"]]];
@@ -14,7 +14,9 @@ const strip = (t: string) => t.replace(/^.*?—\s*(Section|Article) \S+\.\s*/, "
 
 export default function Compare() {
   const [params, setParams] = useSearchParams(); const ids = (params.get("ids") ?? "").split(",").filter(Boolean);
-  const acts = useFetch(() => api.get<Act[]>("/acts")); const [act, setAct] = useState("Indian Penal Code, 1860"); const [q, setQ] = useState("");
+  const acts = useFetch(() => api.get<Act[]>("/acts")); const [act, setAct] = useState("Indian Penal Code, 1860"); const [actQ, setActQ] = useState(act); const [q, setQ] = useState("");
+  // Every Act the API lists, offered through type-ahead: a plain select of 1,000-odd titles cannot be searched.
+  const pickAct = (v: string) => { setActQ(v); if ((acts.data ?? []).some(a => a.act === v)) { setAct(v); setQ(""); } };
   const secs = useFetch(() => q.length > 0 ? api.get<Sec[]>(`/acts/sections?act=${encodeURIComponent(act)}&q=${encodeURIComponent(q)}`) : Promise.resolve([] as Sec[]), [act, q]);
   const cmp = useFetch(() => ids.length >= 2 ? api.post<CompareOut>("/compare", { doc_ids: ids }) : Promise.resolve(null), [ids.join(",")]);
   const setIds = (x: string[]) => setParams(x.length ? { ids: x.join(",") } : {});
@@ -28,7 +30,7 @@ export default function Compare() {
           <Caption className="num">{ids.length} of 3 selected{ids.length < 2 ? `. Add ${2 - ids.length} more to compare.` : ids.length < 3 ? ". You can add one more." : "."}</Caption>
         </div>
         {ids.length < 3 && <div className="mt-4 grid gap-3 md:grid-cols-[300px_minmax(0,1fr)]">
-          <Field label="Act"><Select value={act} onChange={e => setAct(e.target.value)}>{(acts.data ?? []).slice(0, 60).map(a => <option key={a.act}>{a.act}</option>)}</Select></Field>
+          <Field label="Act" hint={acts.data ? `Type to search all ${acts.data.length.toLocaleString()} Acts.` : undefined}><Input list="compare-acts" value={actQ} onChange={e => pickAct(e.target.value)} onBlur={() => setActQ(act)} onFocus={e => e.currentTarget.select()} placeholder="Search Acts by name…" /><datalist id="compare-acts">{(acts.data ?? []).map(a => <option key={a.act} value={a.act} />)}</datalist></Field>
           <Field label="Find a section"><Input value={q} onChange={e => setQ(e.target.value)} placeholder="Section number or title in this Act…" /></Field>
         </div>}
         {q && secs.data && (secs.data.length ? <ul className="mt-2 max-h-52 divide-y divide-line overflow-auto rounded-md border border-line">{secs.data.slice(0, 30).map(s => <li key={s.doc_id}><button disabled={ids.includes(s.doc_id)} onClick={() => { setIds([...ids, s.doc_id]); setQ(""); }} className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-[13.5px] hover:bg-sunken disabled:opacity-40"><Plus className="h-3.5 w-3.5 shrink-0 text-ink-3" aria-hidden /><span className="num w-14 shrink-0 font-mono text-[12px] text-ink">{unit} {s.section}</span><span className="truncate text-ink-2">{s.title.split(" — ")[0]}</span></button></li>)}</ul> : <Caption className="mt-2">No section in this Act matches.</Caption>)}

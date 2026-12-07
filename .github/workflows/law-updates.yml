@@ -1,0 +1,111 @@
+name: law sources watch
+
+# Once a day, ask each upstream source of the corpus whether it has changed (two or three small requests each; no
+# documents are downloaded and no index is needed). When something changed since the last time this job looked, it
+# opens an issue, so an update is never missed because the serving machine was off. The update itself
+# (python -m lawline.updates run) happens where the corpus and the indices are.
+on:
+  schedule:
+    - cron: "30 21 * * *"        # 03:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: law-updates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      LAWLINE_UPDATES_DIR: ${{ github.workspace }}/.updates-state
+      LAWLINE_INBOX_DIR: ${{ github.workspace }}/.updates-inbox
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The check imports only the update package and its light dependencies: no torch, no FAISS.
+      - run: pip install python-dotenv numpy
+
+      # What this job saw last time. A cache is immutable, so each run saves under a new key and restores the latest.
+      - uses: actions/cache/restore@v4
+        with:
+          path: .updates-state
+          key: law-updates-state-${{ github.run_id }}
+          restore-keys: law-updates-state-
+
+      - name: Check the sources
+        id: check
+        run: |
+          set +e
+          python -m lawline.updates check --json > check.json
+          code=$?
+          set -e
+          cat check.json
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          res = json.load(open("check.json"))
+          first = not __import__("os").path.exists(".updates-state/seen.json")
+          changed = [n for n, r in res.items() if r.get("changed") and n != "inbox"]
+          errors = [n for n, r in res.items() if r.get("error")]
+          # The first run has nothing to compare with: record what is there and report nothing.
+          print("changed=" + (",".join(changed) if changed and not first else ""))
+          print("errors=" + ",".join(errors))
+          PY
+          {
+            echo "### Upstream law sources"
+            echo
+            echo '```json'
+            cat check.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      # Remember the fingerprints seen now, so tomorrow's "changed" means changed since today.
+      - name: Record what was seen
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          res = json.load(open("check.json"))
+          d = pathlib.Path(".updates-state"); d.mkdir(exist_ok=True)
+          st = json.loads((d / "state.json").read_text()) if (d / "state.json").exists() else {"sources": {}}
+          for name, r in res.items():
+              if "fingerprint" in r:
+                  s = st["sources"].setdefault(name, {})
+                  s["fingerprint"] = r["fingerprint"]; s.pop("backlog", None)
+          (d / "state.json").write_text(json.dumps(st))
+          (d / "seen.json").write_text("{}")
+          PY
+
+      - uses: actions/cache/save@v4
+        with:
+          path: .updates-state
+          key: law-updates-state-${{ github.run_id }}
+
+      - name: Open an issue when something changed
+        if: steps.check.outputs.changed != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.check.outputs.changed }}
+        run: |
+          {
+            echo "The daily watch found a change upstream in: \`$CHANGED\`."
+            echo
+            echo "On the machine that serves the corpus:"
+            echo
+            echo '```'
+            echo "python -m lawline.updates run --due      # judgments are taken in; statute changes are prepared"
+            echo "python -m lawline.updates pending        # statute changes waiting for a person"
+            echo '```'
+            echo
+            echo '```json'
+            cat check.json
+            echo '```'
+          } > body.md
+          gh issue create --title "Law sources changed upstream ($(date -u +%F))" --body-file body.md

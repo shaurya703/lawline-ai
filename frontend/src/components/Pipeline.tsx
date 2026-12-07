@@ -7,7 +7,7 @@ const STEPS = [
   { t: "Retrieve", d: "" },
   { t: "Fuse", d: "Reciprocal rank fusion merges the three ranked lists into one." },
   { t: "Rerank", d: "A cross-encoder re-scores the top passages against the exact question. Exact graph matches keep a slot." },
-  { t: "Answer", d: "The model writes only from the numbered passages and cites each claim. Citations are parsed and checked." },
+  { t: "Answer", d: "The model writes from the numbered passages and cites them as [n]. Background they do not cover is marked “general note”. Each [n] is matched to its passage; support is not checked." },
 ];
 
 /** The online pipeline, drawn once and reused on the landing page, the overview and the methodology page. */

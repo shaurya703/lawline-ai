@@ -1,8 +1,11 @@
 """Unified document / chunk schema shared by every module."""
 from __future__ import annotations
 from dataclasses import dataclass, field, asdict
+from datetime import date
 from typing import Any
 import json
+
+_THIS_YEAR = date.today().year
 
 
 @dataclass
@@ -61,7 +64,7 @@ class Chunk:
         bits = [self.title]
         if self.court:
             bits.append(self.court)
-        if self.year:
+        if self.year and 1700 < self.year <= _THIS_YEAR:        # a few case headers were misread into years such as 2098
             bits.append(str(self.year))
         return ", ".join(bits)
 

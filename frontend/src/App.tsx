@@ -8,7 +8,7 @@ import { PageBoundary } from "@/components/ui";
 const L = (f: () => Promise<{ default: React.ComponentType }>) => lazy(f);
 const Overview = L(() => import("@/pages/Overview")), Counsel = L(() => import("@/pages/Counsel"));
 const Lab = L(() => import("@/pages/Lab")), GraphPage = L(() => import("@/pages/Graph")), Provisions = L(() => import("@/pages/Provisions")), Analyzer = L(() => import("@/pages/Analyzer")), Drafting = L(() => import("@/pages/Drafting")), AnalyticsPage = L(() => import("@/pages/Analytics")), Methodology = L(() => import("@/pages/Methodology"));
-const Rights = L(() => import("@/pages/Rights")), Offence = L(() => import("@/pages/Offence")), Glossary = L(() => import("@/pages/Glossary")), Transition = L(() => import("@/pages/Transition")), Summarizer = L(() => import("@/pages/Summarizer")), Timeline = L(() => import("@/pages/Timeline")), Arena = L(() => import("@/pages/Arena")), Verify = L(() => import("@/pages/Verify")), Compare = L(() => import("@/pages/Compare")), Limitation = L(() => import("@/pages/Limitation")), Trainer = L(() => import("@/pages/Trainer")), CaseFiles = L(() => import("@/pages/CaseFiles")), SettingsPage = L(() => import("@/pages/Settings"));
+const Rights = L(() => import("@/pages/Rights")), Offence = L(() => import("@/pages/Offence")), Glossary = L(() => import("@/pages/Glossary")), Transition = L(() => import("@/pages/Transition")), Summarizer = L(() => import("@/pages/Summarizer")), Timeline = L(() => import("@/pages/Timeline")), Arena = L(() => import("@/pages/Arena")), Verify = L(() => import("@/pages/Verify")), Compare = L(() => import("@/pages/Compare")), Limitation = L(() => import("@/pages/Limitation")), Trainer = L(() => import("@/pages/Trainer")), CaseFiles = L(() => import("@/pages/CaseFiles")), SettingsPage = L(() => import("@/pages/Settings")), Updates = L(() => import("@/pages/Updates"));
 
 export default function App() {
   useEffect(() => { applySettings(settings.get()); }, []);
@@ -40,6 +40,7 @@ export default function App() {
             <Route path="methodology" element={<Methodology />} />
             <Route path="files" element={<CaseFiles />} />
             <Route path="settings" element={<SettingsPage />} />
+            <Route path="updates" element={<Updates />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

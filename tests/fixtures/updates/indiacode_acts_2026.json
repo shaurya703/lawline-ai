@@ -1,0 +1,932 @@
+{
+  "id" : null,
+  "scope" : "69a0c1fb-7b22-4481-b16a-1dc59b5d02e6",
+  "query" : null,
+  "appliedFilters" : [ {
+    "filter" : "date_act_year",
+    "operator" : "equals",
+    "value" : "2026",
+    "label" : "2026"
+  } ],
+  "sort" : {
+    "by" : "dc.date.issued",
+    "order" : "DESC"
+  },
+  "configuration" : null,
+  "type" : "discover",
+  "_links" : {
+    "self" : {
+      "href" : "https://indiacode.gov.in/server/api/discover/search/objects?dsoType=ITEM&scope=69a0c1fb-7b22-4481-b16a-1dc59b5d02e6&f.date_act_year=2026,equals"
+    }
+  },
+  "_embedded" : {
+    "searchResult" : {
+      "_embedded" : {
+        "objects" : [ {
+          "hitHighlights" : null,
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "4d3bfe6b-a872-47d8-a0d5-1b3d437b81be",
+              "uuid" : "4d3bfe6b-a872-47d8-a0d5-1b3d437b81be",
+              "name" : "The Kerala (Alteration of Name) Act, 2026",
+              "handle" : "123456789/619586",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-09-01T10:51:35Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "2026",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.enact_date" : [ {
+                  "value" : "2026-08-14",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2026-08-14",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_CEN_5_0_202618_1788259652475",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "18",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "ACT",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.givenid" : [ {
+                  "value" : "202618",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "5",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "Ministry of Home Affairs",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.pagecontent" : [ {
+                  "value" : "<p class=\"ql-align-center\"><strong>The Kerala (Alteration of Name) Act, 2026</strong></p><p class=\"ql-align-center\">(ACT NO.18 OF 2026)</p><p class=\"ql-align-center\">[<em>As on the </em>25<em>th August, </em>2026]</p><p></p><p></p><p class=\"ql-align-center\">LIST OF ABBREVIATIONS USED</p><p></p><p></p><p>G.S.R.               .           .           .           .            .            <em>for            </em>General Statutory Rules.</p><p>S.O.                   .           .           .           .           .             ,,              Statutory Order.</p><p>Notifn.             .           .           .           .           .             ,,             Notification.</p><p></p><p></p><p class=\"ql-align-center\"> THE KERALA (ALTERATION OF NAME) ACT, 2026</p><p class=\"ql-align-center\">_______</p><p class=\"ql-align-center\">ARRANGEMENT OF SECTIONS</p><p class=\"ql-align-center\">______</p><p></p><p></p><p>SECTIONS</p><p>1. Short title and commencement.</p><p>2. Definitions.</p><p>3. Alteration of name of State of Kerala.</p><p>4. Amendment of article 31A. </p><p>5. Amendment of article 290A.</p><p>6. Amendment of First Schedule to Constitution. </p><p>7. Amendment of Fourth Schedule to Constitution.</p><p>8. Power to adapt laws. </p><p>9. Power to construe laws. </p><p>10. Legal proceedings.</p><p></p><p class=\"ql-align-center\"> THE KERALA (ALTERATION OF NAME) ACT, 2026</p><p class=\"ql-align-center\">ACT NO. 18 OF 2026</p><p></p><p></p><p class=\"ql-align-right\">[14<em>th August, </em>2026.]</p><p class=\"ql-align-center\">An Act to alter the name of the State of Kerala.</p><p></p><p></p><p class=\"ql-align-justify\">    BE it enacted by Parliament in the Seventy-seventh Year of the Republic of India as follows:— </p><p></p><p></p><p>    <strong>1. Short title and commencement.—</strong>(<em>1</em>) This Act may be called the Kerala (Alteration of Name) Act, 2026.</p><p class=\"ql-align-justify\">     (<em>2</em>) It shall come into force on such date<a href=\"#_ftn1\" rel=\"noopener noreferrer\" target=\"_blank\">[1]</a> as the Central Government may, by notification in the Official Gazette, appoint. </p><p class=\"ql-align-justify\">    <strong>2.</strong> <strong>Definitions.—</strong>In this Act, unless the context otherwise requires,–– </p><p>     (<em>a</em>) “appointed day” means the date appointed under sub-section (<em>2</em>) of section 1;</p><p>     (<em>b</em>) “appropriate Government” means, as respects a law relating to a matter enumerated in List I in the Seventh Schedule to the Constitution, the Central Government, and as respects any other law, the State Government; </p><p>    (<em>c</em>) “law” includes any enactment, Ordinance, regulation, order, bye-law, rule, scheme, notification or other instrument having the force of law in the whole or any part of the State of Kerala. </p><p>    <strong>3. Alteration of name of State of Kerala.—</strong>On and from the appointed day, the State of Kerala shall be known as the State of Keralam.<strong> </strong></p><p>    <strong>4. Amendment of article 31A.—</strong>In article 31A of the Constitution, in clause (<em>2</em>), in sub-clause (<em>a</em>), in item (<em>i</em>), for the word “Kerala”, the word “Keralam” shall be substituted. </p><p class=\"ql-align-justify\">    <strong>5. Amendment of article 290A.—</strong>In article 290A of the Constitution, for the word “Kerala”, the word “Keralam” shall be substituted. </p><p>    <strong>6.</strong> <strong>Amendment of First Schedule to Constitution.—</strong>In the First Schedule to the Constitution, under the heading “I. THE STATES”, in entry 5, under the column “Name”, for the word “Kerala”, the word “Keralam” shall be substituted.</p><p class=\"ql-align-justify\">     <strong>7.</strong> <strong>Amendment of Fourth Schedule to Constitution.—</strong>In the Fourth Schedule to the Constitution, under the heading “TABLE”, in entry 9, in the second column, for the word “Kerala”, the word “Keralam” shall be substituted. </p><p>    <strong>8. Power to adapt laws.—</strong>(<em>1</em>) For the purpose of giving effect to the alteration of the name of the State of Kerala by section 3, the appropriate Government may, before the expiration of one year from the appointed day, by order, make such adaptations and modifications of any law made before the appointed day, whether by way of repeal or amendment, as may be necessary or expedient, and thereupon every such law shall have effect subject to the adaptations and modifications so made. </p><p class=\"ql-align-justify\">    (<em>2</em>) Nothing in sub-section (<em>1</em>) shall be deemed to prevent a competent Legislature or other competent authority from repealing or amending any law adapted or modified by the appropriate Government under the said sub-section.</p><p></p><p>1. 25th day of August, 2026, <em>vide</em> Notifn. No. S.O. 4712 (E), dated 25th August, 2026, see Gazette of India, Extraordinary, Part II, s. 3 (<em>ii</em>).</p><p class=\"ql-align-justify\"></p><p>    <strong>9.</strong> <strong>Power to construe laws.</strong>—Notwithstanding that no provision or insufficient provision has been made under section 8 for the adaptation of a law made before the appointed day, any court, tribunal or authority, required or empowered to enforce such law, may construe the law in such manner, without affecting the substance, as may be necessary or proper in regard to the matter before the court, tribunal or authority. </p><p>    <strong>10. Legal proceedings.—</strong>Where immediately before the appointed day any legal proceedings are pending to which the State of Kerala is a party, the State of Keralam shall be deemed to have been substituted for the State of Kerala in those proceedings. </p><p></p><p></p><p class=\"ql-align-center\">    STATEMENT OF OBJECTS AND REASONS</p><p></p><p></p><p>    The Government of Kerala forwarded to the Central Government, the resolution passed by the Legislative Assembly of Kerala on 24th June, 2024 stating, <em>inter</em> <em>alia</em>, that necessary steps may be taken to amend the First Schedule to the Constitution by modifying the name of State of “Kerala” as “Keralam” in accordance with article 3 of the Constitution. </p><p class=\"ql-align-justify\">    2. As required by the proviso to article 3 of the Constitution, the President referred the Bill to the Legislature of the State of Kerala for expressing its views thereon. The</p><p>Legislative Assembly of Kerala considered the Kerala (Alteration of Name) Bill, 2026 and adopted a unanimous Resolution agreeing with the Bill. </p><p class=\"ql-align-justify\">    3. The Kerala (Alteration of Name) Bill, 2026 provides for such alteration of name of the State of Kerala and contains necessary amendments to the provisions of the Constitution and also consequential provisions.     </p><p></p><p></p><p class=\"ql-align-right\">    AMIT SHAH. </p><p></p><p></p><p class=\"ql-align-justify\">    NEW DELHI;</p><p class=\"ql-align-justify\"><em>The </em>29<em>th July</em>, 2026.</p><p></p><p></p><p></p><p></p><p></p><hr contenteditable=\"false\"><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p> </p><p></p><p></p><p></p><p></p><p></p><p></p>",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.reference_sites" : [ {
+                  "value" : "Ministry of Home Affairs https://www.mha.gov.in/en",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Offerings https://www.mha.gov.in/schemes",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "1",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "CENTRAL",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "https://indiacode.gov.in/handle/123456789/619586",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.language.iso" : [ {
+                  "value" : "en",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "The Kerala (Alteration of Name) Act, 2026",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-11-05T06:37:42.061354Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/4d3bfe6b-a872-47d8-a0d5-1b3d437b81be"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : null,
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "505f0079-9aee-49b0-93f3-dfd48511f81e",
+              "uuid" : "505f0079-9aee-49b0-93f3-dfd48511f81e",
+              "name" : "The Tribunals Reforms Act, 2026",
+              "handle" : "123456789/619582",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-09-01T06:05:37Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "2026",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.enact_date" : [ {
+                  "value" : "2026-08-13",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2026-08-13",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_CEN_3_46_202617_1788240133650",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "17",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "ACT",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_id" : [ {
+                  "value" : "46",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_name" : [ {
+                  "value" : "Department of Legal Affairs",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.givenid" : [ {
+                  "value" : "202617",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "3",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "Ministry of Law and Justice",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.reference_sites" : [ {
+                  "value" : "Ministry of Law and Justice https://www.lawmin.gov.in/",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Department of Legal Affairs https://www.legalaffairs.gov.in/",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                }, {
+                  "value" : "Concerned Ministry/Department Acts and Rules https://www.legalaffairs.gov.in/documents/acts-and-policies/acts-administered-by-ministry-YTMzAzMtQWa?pageTitle=Acts-Administered-By-Ministry",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 2
+                }, {
+                  "value" : "Department of Legal Affairs   https://www.legalaffairs.gov.in/documents/acts-and-policies?page=1",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 3
+                }, {
+                  "value" : "Offerings https://www.legalaffairs.gov.in/offerings?page=1",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 4
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "1",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "CENTRAL",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "https://indiacode.gov.in/handle/123456789/619582",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.language.iso" : [ {
+                  "value" : "en",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "The Tribunals Reforms Act, 2026",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-11-11T09:50:57.884775Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/505f0079-9aee-49b0-93f3-dfd48511f81e"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : null,
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "3dbdd310-11a1-44e3-861e-84e3487a4385",
+              "uuid" : "3dbdd310-11a1-44e3-861e-84e3487a4385",
+              "name" : "The Bankers’ Books Evidence Act, 2026",
+              "handle" : "123456789/620605",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-11-04T08:39:11Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "2026",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.enact_date" : [ {
+                  "value" : "2026-08-13",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2026-08-13",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_CEN_2_33_202615_1793781495664",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "15",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "ACT",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_id" : [ {
+                  "value" : "33",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_name" : [ {
+                  "value" : "Department of Financial Services",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.egazette_links" : [ {
+                  "value" : "The Bankers’ Books Evidence Act, 2026 https://egazette.gov.in/WriteReadData/2026/275446.pdf",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Publication of Notification https://egazette.gov.in/WriteReadData/2026/276119.pdf",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.identifier.givenid" : [ {
+                  "value" : "202615",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "2",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "Ministry of Finance",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.pagecontent" : [ {
+                  "value" : "<p></p><p>1</p><p class=\"ql-align-center\">The Bankers’ Books Evidence Act, 2026</p><p class=\"ql-align-center\">(ACT NO. 15 OF 2026)</p><p class=\"ql-align-right\">[As on the 1st October, 2026]</p><p></p><p>2</p><p>LIST OF ABBREVIATIONS USED</p><p>G.S.R. . . . . . for General Statutory Rules.</p><p>S.O. . . . . . ,, Statutory Order.</p><p>Notifn. . . . . . ,, Notification.</p><p></p><p>3</p><p>THE BANKERS’ BOOKS EVIDENCE ACT, 2026</p><p>________</p><p>ARRANGEMENT OF SECTIONS</p><p>________</p><p>SECTIONS</p><p>1. Short title and commencement.</p><p>2. Definitions.</p><p>3. Conditions for a certified copy.</p><p>4. Power to extend provisions of Act.</p><p>5. Mode of proof of entries in bankers’ books.</p><p>6. Admissibility of electronic or digital records.</p><p>7. Conditions for admissibility of records maintained in electronic or digital form.</p><p>8. Case in which officer of bank not compellable to produce books.</p><p>9. Inspection of books by order of Court.</p><p>10. Costs.</p><p>11. Order of Court to be construed as order made by specified officer.</p><p>12. Power of Central Government to amend Schedules.</p><p>13. Protection of action taken in good faith.</p><p>14. Power to remove difficulties.</p><p>15. Laying before Parliament.</p><p>16. Repeal and savings.</p><p>THE FIRST SCHEDULE.</p><p> THE SECOND SCHEDULE.</p><p></p><p>4</p><p class=\"ql-align-center\">THE BANKERS’ BOOKS EVIDENCE ACT, 2026</p><p class=\"ql-align-center\">ACT NO. 15 OF 2026</p><p>[13th August, 2026.]</p><p>An Act to provide for law relating to evidence with respect to bankers’ books and to align it</p><p>with contemporary digital banking practices and for matters connected therewith or</p><p>incidental thereto.</p><p>BE it enacted by Parliament in the Seventy-seventh Year of the Republic of India as follows:—</p><p>1. Short title and commencement.—(1) This Act may be called the Bankers’ Books Evidence</p><p>Act, 2026.</p><p>(2) It shall come into force on such date1</p><p>as the Central Government may, by notification in the</p><p>Official Gazette, appoint.</p><p>2. Definitions.—(1) In this Act, unless the context otherwise requires,––</p><p>(a) “bank” and “banker” mean—</p><p>(i) any company or corporation carrying on the business of banking;</p><p>(ii) any entity or class of entities operating in financial sector, to whose books the provisions</p><p>of this Act shall have been extended as hereinafter provided;</p><p>(iii) any post office savings bank or money order office;</p><p>(b) “bankers’ books” include ledgers, day-books, cash-books, account books and all other records</p><p>used in the ordinary course of business of the bank, whether kept in written or physical form or</p><p>stored in any form of data storage mechanisms such as electronic or digital form, or otherwise, either</p><p>onsite or at any offsite or virtual or cloud location, including a back-up or disaster recovery site, or</p><p>both;</p><p>(c) “certified copy”, in relation to any entry or information contained in the bankers’ book, shall</p><p>mean the following, namely:—</p><p>(i) where the bankers’ book is maintained in written or physical form, a copy of any entry or</p><p>information in such books together with a certificate referred to in sub-section (1) of section 3; and</p><p>(ii) where the bankers’ book is maintained in any other mode of data storage mechanisms,</p><p>such as, electronic or digital form or otherwise, a copy of any entry or information in such</p><p>bankers’ book, which is printed on paper, stored, recorded or copied in optical or magnetic media</p><p>or semi-conductor memory, or otherwise stored, recorded or copied in any electronic or digital</p><p>form, together with the certificate in accordance with the provisions of sub-section (2) of</p><p>section 3;</p><p>(d) “company” means any company as defined in clause (20) of section 2 of the Companies Act,</p><p>2013 (18 of 2013) and includes a foreign company within the meaning of clause (42) of the said</p><p>section;</p><p>(e) “corporation” means any body corporate established by or under any law for the time being</p><p>in force in India and includes the Reserve Bank of India, the State Bank of India or any corresponding</p><p>1. 1st day of October, 2026, vide Notifn. No. S.O. 5041 (E), dated 10th September, 2026, see Gazette of India, Extraordinary,</p><p>Part II, s. 3 (ii).</p><p></p><p>5</p><p>new bank constituted under the Banking Companies (Acquisition and Transfer of Undertakings) Act,</p><p>1970 (5 of 1970) and the Banking Companies (Acquisition and Transfer of Undertakings) Act, 1980</p><p>(40 of 1980);</p><p>(f) “legal proceeding” means—</p><p>(i) any proceeding or inquiry in which evidence is or may be taken;</p><p>(ii) an arbitration; and</p><p>(iii) any investigation or inquiry under the Bharatiya Nagarik Suraksha Sanhita, 2023</p><p>(46 of 2023), or under any other law for the time being in force for the collection of evidence,</p><p>conducted by a police officer, or by any other person (not being a Magistrate) authorised in this</p><p>behalf by a Magistrate or by any law for the time being in force;</p><p>(g) “notification” means a notification published in the Gazette of India and the expression</p><p>“notify” with its grammatical variation and cognate expressions shall be construed accordingly; and</p><p>(h) “trial” means any hearing before the Court at which evidence is taken.</p><p>(2) Words and expressions used herein and not defined but defined in the Arbitration and</p><p>Conciliation Act, 1996 (26 of 1996), the Information Technology Act, 2000 (21 of 2000), the Bharatiya</p><p>Nagarik Suraksha Sanhita, 2023 (46 of 2023) and the Bharatiya Sakshya Adhiniyam, 2023 (47 of 2023),</p><p>shall have the same meanings as assigned to them in the said Acts.</p><p>3. Conditions for a certified copy.—(1) Every copy of any entry or information of the bankers’</p><p>books, maintained in written or physical form, as referred to in sub-clause (i) of clause (c) of</p><p>sub-section (1) of section 2, shall be accompanied by a certificate stating the following, namely:—</p><p>(a) that the said copy is a true and correct copy of such entry or information;</p><p>(b) that such entry or information is contained in one of the ordinary books of the bank and was</p><p>made in the usual and ordinary course of business of the bank;</p><p>(c) that such books are still in the custody of the bank, but where the book from which such copy</p><p>was prepared was destroyed, it was destroyed in the usual course of business of the bank after the</p><p>date on which the copy had been so prepared;</p><p>(d) that such copy itself ensures its accuracy, if that copy was obtained by mechanical or other</p><p>process; and</p><p>(e) such other conditions as may be notified by the Central Government,</p><p>in such form as specified in the First Schedule.</p><p>(2) Every copy of any entry or information of the bankers’ books, maintained in any mode of data</p><p>storage mechanisms, such as, electronic or digital form or otherwise, as referred to in sub-clause (ii) of</p><p>clause (c) of sub-section (1) of section 2, shall be accompanied by a certificate stating the following,</p><p>namely:––</p><p>(a) the particulars of the computer system or device involved in the production of the said copy</p><p>from bankers’ books as may be appropriate for the purpose of showing that the said copy was</p><p>produced by a computer system or device referred to in clauses (a) to (e) of sub-section (2) of</p><p>section 7; and</p><p>(b) specifying any of the matters to which the conditions mentioned in section 7 relate,</p><p>in such form as specified in the Second Schedule.</p><p></p><p>6</p><p>(3) Every certificate referred to in sub-sections (1) and (2) shall bear the date of its issue, be signed</p><p>or authenticated, either manually or by means of digital or electronic signature in accordance with the</p><p>provisions of the Information Technology Act, 2000 (21 of 2000), by the branch head or the office head</p><p>or any other officer of the bank duly authorised by the bank in this behalf, and shall state therein the</p><p>full name and official designation of the officer so signing or authenticating:</p><p>Provided that for the purposes of this section it shall be sufficient for a matter to be stated to the best</p><p>of the knowledge and belief of the person stating it in the certificates specified in the respective</p><p>Schedule.</p><p>4. Power to extend provisions of Act.—The Central Government may, if it considers necessary or</p><p>expedient so to do, from time to time, by notification, extend the application of the provisions of this</p><p>Act to the books of any entity or class of entities operating in the financial sector, subject to such</p><p>conditions, exceptions or modifications as may be specified in the notification, and the Central</p><p>Government may, in like manner, rescind, vary or modify any such notification.</p><p>5. Mode of proof of entries in bankers’ books.—Subject to the provisions of this Act, a certified</p><p>copy of any entry in a banker’s book shall in all legal proceedings be received as prima facie evidence</p><p>of the existence of such entry and shall be admitted as evidence of the matters, transactions and accounts</p><p>therein recorded in every case where, and to the same extent as, the original entry itself is now</p><p>admissible by law, but not further or otherwise.</p><p>6. Admissibility of electronic or digital records.—Notwithstanding anything contained in any</p><p>other law for the time being in force, the admissibility of an electronic or digital record of a banker’s</p><p>book in evidence, shall not be denied on the ground that it is an electronic or digital record and such</p><p>record shall, subject to the conditions specified in section 7, be admissible, valid and legally enforceable,</p><p>as other evidence.</p><p>7. Conditions for admissibility of records maintained in electronic or digital form.—(1) The</p><p>conditions to be satisfied, in relation to the information or record of banker’s book maintained in</p><p>electronic or digital form, for its admissibility, validity and enforceability as evidence, shall be</p><p>following, namely:—</p><p>(a) the copy of the record was produced by a computer system or communication device during</p><p>the period over which such computer system or communication device was used regularly to create,</p><p>store, or process information for the purposes of any activity regularly carried on over that period</p><p>by the person having lawful control over the use of the computer system or communication device;</p><p>(b) during the said period, information of the kind contained in such copy of the record or, of the</p><p>kind from which the information so contained is derived, was regularly fed into the computer system</p><p>or communication device in the ordinary course of the said activities;</p><p>(c) throughout the material part of the said period, the computer system or communication device</p><p>was operating properly, or, if not, then in respect of any period in which it was not operating properly</p><p>or was out of operation during that part of the period, was not such as to affect the said record or the</p><p>accuracy of its contents;</p><p>(d) the information contained in such copy of the record reproduces, or was derived from, such</p><p>information fed into the computer system or communication device in the ordinary course of the</p><p>said activities;</p><p>(e) the said copy is a true copy of such entry or information and was prepared from all the relevant</p><p>records, and it correctly represents, or is appropriately derived from, such records;</p><p></p><p>7</p><p>(f) the data entry or any other operation had been performed only by authorised persons after</p><p>taking adequate safeguards and no unauthorised alteration or change of the data is observed or</p><p>detected during the relevant time;</p><p>(g) adequate safeguards were taken to transfer the data relating to such entry or the information</p><p>accurately from the computer system or communication device to an identifiable removable media,</p><p>including but not limited to optical or magnetic media, semiconductor memory, discs or otherwise,</p><p>in any electronic or digital form, and all steps for safe storage and custody of such removable device</p><p>were taken;</p><p>(h) no tampering with the system or other event which may be essential for establishing the</p><p>integrity and accuracy of the system is observed or detected;</p><p>(i) the network, devices and the data contained therein were secure and equipped to meet the</p><p>challenge of cyber risks or threats; and</p><p>(j) such other conditions as may be notified by the Central Government.</p><p>(2) Where over any period, the function of creating, storing or processing entry or information for</p><p>the purposes of any activity regularly carried on over that period as mentioned in clause (a) of</p><p>sub-section (1) was regularly performed by means of one or more computer systems or communication</p><p>devices, whether––</p><p>(a) in standalone mode; or</p><p>(b) on a computer system; or</p><p>(c) on a computer network; or</p><p>(d) on a computer resource enabling information creation or providing information processing</p><p>and storage; or</p><p>(e) through an intermediary,</p><p>all such computer system or communication device used for that purpose during that period shall be</p><p>treated for the purposes of this section as constituting a single computer system or communication</p><p>device and the references in this Act to a computer system or communication device shall be construed</p><p>accordingly.</p><p>8. Case in which officer of bank not compellable to produce books.—(1) No officer of a bank</p><p>shall, in any legal proceeding to which the bank is not a party, be compelled to produce any banker’s</p><p>book, the contents of which may be proved under this Act, or to appear as a witness to prove the matters,</p><p>transactions and accounts recorded therein, unless by order of the Court made for special cause, to be</p><p>recorded in writing.</p><p>(2) For the purposes of sub-section (1), the expression “special cause” means the following,</p><p>namely:––</p><p>(a) where accuracy or genuineness of the entry or information in the bankers’ book is doubtful;</p><p>or</p><p>(b) where any event has occurred, which suggest that the regularity or ordinary nature of record</p><p>keeping in the bank is interrupted; or</p><p>(c) where the bank does not comply with any order made under section 9.</p><p></p><p>8</p><p>9. Inspection of books by order of Court.—(1) On an application by any party to a legal</p><p>proceeding, the Court may order that such party be at liberty to inspect and take copies of any entries</p><p>in a banker’s book for any of the purposes of such proceeding, or may order the bank to prepare and</p><p>produce, within such period as may be specified in such order, the certified copies of all such entries,</p><p>accompanied by a further certificate that no other entries are to be found in the books of the bank</p><p>relevant to the matters in issue in such proceeding, and such further certificate shall be dated and signed</p><p>or authenticated in the manner specified in sub-section (3) of section 3.</p><p>(2) An order under this section or section 8 may be made either with or without summoning the bank</p><p>and shall be served on the bank three clear days (exclusive of bank holidays) before the same is to be</p><p>complied with, unless the Court otherwise directs.</p><p>(3) The bank may, at any time before the expiry of the period provided for compliance of any order</p><p>in sub-section (2), either offer to produce their books at the trial or give notice of their intention to show</p><p>cause against such order and thereupon the same shall not be enforced without being heard before</p><p>making any further order.</p><p>10. Costs.—(1) The costs of any application to the Court under or for the purposes of this Act and</p><p>the costs of anything done or to be done under an order of the Court made under or for the purposes of</p><p>this Act shall be in the discretion of the Court, which may further order that such costs or any part</p><p>thereof be paid by the party to the bank, or by the bank to any party where such party had incurred</p><p>expenditure in consequence of any fault or improper delay on the part of the bank.</p><p>(2) Any order made under this section for the payment of costs to or by a bank, may be enforced as</p><p>if the bank were a party to the proceeding.</p><p>(3) Any order under this section awarding costs may, on an application to any Civil Court designated</p><p>in the order, shall be executed by such Court as if the order were a decree for money passed by itself.</p><p>(4) Nothing contained in sub-section (3) shall be construed to derogate from any power, which the</p><p>Court making the order may possess for the enforcement of its directions with respect to the payment</p><p>of costs.</p><p>11. Order of Court to be construed as order made by specified officer.—(1) Where the</p><p>provisions of section 8, 9 or 10 are applied for conduct of any investigation or inquiry referred to in</p><p>sub-clause (iii) of clause (f) of sub-section (1) of section 2, the order of Court referred to in the said</p><p>sections shall be construed as referring to an order made by an officer not below the rank of a</p><p>Superintendent of Police or such other officer as may be specified in this behalf by the appropriate</p><p>Government.</p><p>(2) In sub-section (1), the expression “appropriate Government” means the Government by which</p><p>the police officer or any other person conducting the investigation or inquiry is employed.</p><p>12. Power of Central Government to amend Schedules.—The Central Government may, by</p><p>notification, modify the certificates specified in the Schedules from time to time, as may be necessary,</p><p>to give effect to the provisions of this Act.</p><p>13. Protection of action taken in good faith.—No suit, prosecution or other legal proceeding shall</p><p>lie against any person for anything which is in good faith done or intended to be done under this Act.</p><p>14. Power to remove difficulties.—(1) If any difficulty arises in giving effect to the provisions of</p><p>this Act, the Central Government may, by order, published in the Official Gazette, make such provisions</p><p>not inconsistent with the provisions of this Act as may be necessary or expedient for removing the</p><p>difficulty:</p><p></p><p>9</p><p>Provided that no such order shall be made under this section after the expiry of two years from the</p><p>date of commencement of this Act.</p><p>(2) Every order made under this section shall be laid, as soon as may be after it is made, before each</p><p>House of Parliament.</p><p>15. Laying before Parliament.—Every notification issued under this Act shall be laid, as soon as</p><p>may be after it is issued, before each House of Parliament.</p><p>16. Repeal and savings.—(1) The Bankers’ Books Evidence Act, 1891 (18 of 1891) is hereby</p><p>repealed.</p><p>(2) Notwithstanding the repeal of the enactment referred to in sub-section (1), such repeal shall not</p><p>affect—</p><p>(a) the previous operation of the enactment so repealed and orders or anything duly done or</p><p>suffered thereunder; or</p><p>(b) any right, privilege, obligation or liability, acquired, accrued or incurred under the enactment</p><p>so repealed; or</p><p>(c) any investigation, inquiry, legal proceeding or remedy in respect of any such right, privilege,</p><p>obligation, liability, penalty, forfeiture or punishment; or</p><p>(d) the previous operation of any certificate in respect of any entry or information in a banker’s</p><p>book, or notification or order so issued, amended, repealed, superseded or rescinded or anything</p><p>duly done or suffered under the enactment so repealed; or</p><p>(e) any proceeding including that relating to an appeal, review or reference, instituted before, on,</p><p>or after the date of commencement of this Act under the repealed enactment and such proceeding</p><p>shall be continued under the said enactment as if this Act had not come into force and the said</p><p>enactment had not been repealed; or</p><p>(f) any reference to the repealed enactment in any other legislation, rule, order, or any other legal</p><p>instrument shall, in so far as it is not inconsistent with the provisions of this Act, be construed as a</p><p>reference to this Act or its corresponding provisions; or</p><p>(g) revive anything not in force or existing at the time of such repeal.</p><p>(3) Without prejudice to the provisions of sub-section (2), the provisions of section 6 of the General</p><p>Clauses Act, 1897 (10 of 1897) shall apply with regard to the effect of repeal.</p><p></p><p>10</p><p>THE FIRST SCHEDULE</p><p>[See section 3(1)]</p><p>CERTIFICATE</p><p>(To be filled by the Branch Head or Office Head or such other officer of the bank duly authorised</p><p>by the bank in this behalf)</p><p>I,_________________(Name), Son/daughter/spouse of____________residing/employed</p><p>at____________________________ (Branch/Office Address) do hereby solemnly affirm and sincerely</p><p>state and submit to the best of the knowledge and belief as follows:—</p><p>(a) that the copy of the entry or information is a true and correct copy of such entry or</p><p>information;</p><p>(b) that such entry or information is contained in one of the ordinary books of the bank and</p><p>was made in the usual and ordinary course of business of the bank;</p><p>(c) that such books are still in the custody of the bank, but where the book from which such</p><p>copy was prepared was destroyed, it was destroyed in the usual course of business of the bank after</p><p>the date on which the copy had been so prepared; and</p><p>(d) that such copy itself ensures its accuracy, if that copy was obtained by mechanical or other</p><p>process.</p><p>Date (DD/MM/YYYY): _____ (Full name and signature)</p><p>Place: ____________ Official Designation</p><p></p><p>11</p><p class=\"ql-align-center\">THE SECOND SCHEDULE</p><p class=\"ql-align-center\">[See section 3(2)]</p><p>CERTIFICATE</p><p>(To be filled by the Branch Head or Office Head or such other officer of the bank duly authorised</p><p>by the bank in this behalf)</p><p>I,_______________(Name), Son/daughter/spouse of_______________residing/employed at</p><p>__________________________(Branch/Office Address) do hereby solemnly affirm and sincerely state</p><p>and submit to the best of the knowledge and belief as follows:—</p><p>(a) the copy of the entry or information is produced from the computer system or communication</p><p>device (hereinafter referred to as “the system”) being described as</p><p>____________________________________[brief particulars of the system be provided (see</p><p>section 3(2)(a)];</p><p>(b) the said copy of the record was produced by the system during the period over which the said</p><p>system was regularly used to create, store, or process information for the purpose of any activities</p><p>regularly carried on over that period by the person having lawful control over its use;</p><p>(c) during the said period, information of the kind contained in such copy of the record or of the</p><p>kind from which the information so contained is derived was regularly fed into the system in the</p><p>ordinary course of the said activities;</p><p>(d) throughout the material part of the said period, the system was operating properly or, if not,</p><p>then in respect of any period in which it was not operating properly or was out of operation during</p><p>that part of the period, was not such as to affect the record or the accuracy of its contents;</p><p>(e) the information contained in such copy of the record reproduces or is derived from such</p><p>information fed into the system in the ordinary course of the said activities;</p><p>(f) the said copy is a true copy of such entry or information and is prepared from all the relevant</p><p>records, and correctly represents or appropriately derived from such record;</p><p>(g) data entry or any other operations had been performed only by authorised persons and no</p><p>unauthorised alteration or change of the data is observed or detected during the relevant time;</p><p>(h) adequate safeguards were taken to transfer the data relating to such entry or the information</p><p>accurately from the computer system or communication device to an identifiable removable media,</p><p>including but not limited to optical or magnetic media, semiconductor memory, discs or otherwise,</p><p>in any electronic or digital form, and all steps for safe storage and custody of such removable device</p><p>were taken;</p><p>(i) no tampering with the system or other event which may vouch for the integrity and accuracy</p><p>of the system, were observed or detected; and</p><p>(j) the network, devices, and the data contained therein are secure and equipped to meet the</p><p>challenge of cyber risks or threats.</p><p>Date (DD/MM/YYYY): _____ (Full name and signature)</p><p>Place: ____________ Official Designation</p><p></p><p>12</p><p>STATEMENT OF OBJECTS AND REASONS</p><p>The Bankers’ Books Evidence Act, 1891 was enacted to facilitate the use of certified copies of bank</p><p>records as evidence in legal proceedings without requiring production of the original records. The Act</p><p>was enacted at a time when banking records were predominantly maintained in physical form. With the</p><p>advancement of technology and growth of digital banking, bank records are increasingly created, stored</p><p>and maintained using contemporary technology. It has, therefore, become necessary to modernise and</p><p>strengthen the existing legal framework to meet the requirements of the present banking system.</p><p>2. Accordingly, it is proposed to repeal the Bankers’ Books Evidence Act, 1891 and introduce the</p><p>Bankers’ Books Evidence Bill, 2026, which, inter alia, provides for the following:––</p><p>(a) to expand the scope of the definition of “bankers’ books” to include all forms of records</p><p>maintained by banks, whether in physical, electronic, digital, virtual, cloud-based or in any other</p><p>form, thereby providing a comprehensive, technology-neutral and future-ready legal framework;</p><p>(b) to provide for standardised certificate formats and authentication by manual or digital or</p><p>electronic signature;</p><p>(c) to expressly recognise admissibility of electronic bank records and permit their production</p><p>in either physical or electronic form;</p><p>(d) to empower the Central Government to extend applicability of the proposed legislation to</p><p>any entity or class of entities operating in the financial sector subject to certain conditions; and</p><p>(e) to define the expression “special cause”, for which a Court may, by order in writing, compel</p><p>an officer of the bank to produce any bankers’ books or to appear as witness to prove matters,</p><p>transactions or accounts, in any legal proceeding where the bank is not a party.</p><p>3. The Bill seeks to achieve the above objectives.</p><p class=\"ql-align-right\">NIRMALA SITHARAMAN.</p><p> NEW DELHI;</p><p>The 28th July, 2026.</p><p>IndiaCode</p>",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.reference_sites" : [ {
+                  "value" : "Department of Financial Services https://financialservices.gov.in/",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Offerings https://financialservices.gov.in/schemes-and-services",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                }, {
+                  "value" : "Act and Policies https://financialservices.gov.in/acts-and-policies",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 2
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "1",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "CENTRAL",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "https://indiacode.gov.in/handle/123456789/620605",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "The Bankers’ Books Evidence Act, 2026",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title.long_title" : [ {
+                  "value" : "An Act to provide for law relating to evidence with respect to bankers’ books and to align it with contemporary digital banking practices and for matters connected therewith or incidental thereto.",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-11-20T07:23:58.627625Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/3dbdd310-11a1-44e3-861e-84e3487a4385"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : null,
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "154f98bf-a132-43e9-988a-83d5046c20be",
+              "uuid" : "154f98bf-a132-43e9-988a-83d5046c20be",
+              "name" : "The Central Armed Police Forces (General Administration) Act, 2026",
+              "handle" : "123456789/620453",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-10-09T05:53:16Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "2026",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.enact_date" : [ {
+                  "value" : "2026-04-09",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2026-04-09",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_CEN_5_0_202609_1791525105138",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "9",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "ACT",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.givenid" : [ {
+                  "value" : "202609",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "5",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "Ministry of Home Affairs",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.pagecontent" : [ {
+                  "value" : "<p></p><p>1</p><p class=\"ql-align-center\">The Central Armed Police Forces (General Administration) Act, 2026</p><p class=\"ql-align-center\">(ACT NO. 9 OF 2026)</p><p class=\"ql-align-center\">[As on the 8th October, 2026]</p><p class=\"ql-align-center\"></p><p>2</p><p class=\"ql-align-center\">LIST OF ABBREVIATIONS USED</p><p class=\"ql-align-center\">G.S.R. . . . . . for General Statutory Rules.</p><p class=\"ql-align-center\">S.O. . . . . . ,, Statutory Order.</p><p class=\"ql-align-center\">Notifn. . . . . . ,, Notification.</p><p></p><p>3</p><p>THE CENTRAL ARMED POLICE FORCES (GENERAL ADMINISTRATION) ACT, 2026</p><p>_______</p><p>ARRANGEMENT OF SECTIONS</p><p>______</p><p>SECTIONS</p><p>1. Short title and commencement.</p><p>2. Definitions.</p><p>3. Regulation of recruitment and conditions of service.</p><p>4. Power to amend Schedules.</p><p>5. Savings.</p><p>6. Power to make rules.</p><p>7. Provisions of Act to have overriding effect.</p><p>8. Power to remove difficulties.</p><p> THE FIRST SCHEDULE.</p><p> THE SECOND SCHEDULE.</p><p></p><p>4</p><p>THE CENTRAL ARMED POLICE FORCES (GENERAL ADMINISTRATION) ACT, 2026</p><p>ACT NO. 9 OF 2026</p><p>[9th April, 2026.]</p><p>An Act to regulate the general rules governing the recruitment and conditions of service of</p><p>Group A General Duty Officers and other officers in the Central Armed Police Forces and</p><p>other rules regarding these forces, and for matters connected therewith or incidental thereto.</p><p>WHEREAS the Central Armed Police Forces are performing important functions of national security</p><p>and are deployed for securing borders and maintaining internal security of the Union and the States and</p><p>connected matters;</p><p>AND WHEREAS the Central Armed Police Forces are primarily armed troops performing armed</p><p>duties in the field with strict command and control mechanism and a functional hierarchy;</p><p>AND WHEREAS the operational and functional requirements of the Central Armed Police Forces</p><p>are distinct from other organisations;</p><p>AND WHEREAS the recruitment and conditions of service of Group A General Duty Officers and</p><p>other officers and members of the Central Armed Police Forces are governed by the rules made under</p><p>the respective Acts specified in the First Schedule;</p><p>AND WHEREAS the Central Armed Police Forces perform functions of national security in close</p><p>coordination with State authorities;</p><p>AND WHEREAS in the interest of maintaining Centre-State relationship and ensuring close</p><p>coordination between the Union and the States, the Indian Police Service Officers are necessary for</p><p>effective functioning of these forces;</p><p>AND WHEREAS it is considered necessary to enact an umbrella law to regulate the recruitment and</p><p>conditions of service of Group A General Duty Officers and other officers appointed to the Central</p><p>Armed Police Forces and other rules regarding these forces, with a view to ensuring legislative clarity,</p><p>preserving its operational distinctiveness, and harmonising judicial directions with administrative and</p><p>federal requirements.</p><p>BE it enacted by Parliament in the Seventy-seventh Year of the Republic of India as follows:–</p><p>1. Short title and commencement.—(1) This Act may be called the Central Armed Police Forces</p><p>(General Administration) Act, 2026.</p><p>(2) It shall come into force on such date1</p><p>as the Central Government may, by notification in the</p><p>Official Gazette, appoint.</p><p>2. Definitions.—(1) In this Act, unless the context otherwise requires,—</p><p>(a) “Central Armed Police Force” means an armed force of the Union constituted under any of</p><p>the Acts specified in the First Schedule;</p><p>(b) “Central Government” means the Ministry of Home Affairs in the Government of India;</p><p>(c) “Group A General Duty Officer” means Group A (general duty or executive) officer of the</p><p>rank of Assistant Commandant and above in the Central Armed Police Force;</p><p>1. 08th day of October, 2026, vide Notifn. No. G.S.R. 870 (E), dated 08th October, 2026, see Gazette of India, Extraordinary,</p><p>Part II, s. 3 (ii).</p><p></p><p>5</p><p>(d) “notification” means a notification published in the Official Gazette and the expression</p><p>“notify” or “notified” shall be construed accordingly;</p><p>(e) “officer” means Group A General Duty Officer and includes—</p><p>(i) an officer of the Indian Police Service on deputation; or</p><p>(ii) an officer of the Indian Army on deputation or re-employment; or</p><p>(iii) such other officers recruited under the rules specified in the Second Schedule,</p><p>in the Central Armed Police Force;</p><p>(f) “Order” means any instruction issued by any department of the Government of India whether</p><p>called as Office Memorandum or by any other name.</p><p>(2) Words and expressions used and not defined in this Act but defined in the Acts specified in the</p><p>First Schedule shall have the meanings respectively assigned to them in those Acts.</p><p>3. Regulation of recruitment and conditions of service.—(1) Notwithstanding anything contained</p><p>in any other law for the time being in force, or in—</p><p>(a) any judgment, decree or order of any court; or</p><p>(b) any Order issued from time to time,</p><p>the Central Government may, by notification, make rules to provide for the method, manner and mode</p><p>of recruitment including promotion and deputation and the conditions of service of officers in the</p><p>Central Armed Police Force:</p><p>Provided that the rules regulating the recruitment of Group A General Duty Officers as specified in</p><p>the Second Schedule, shall continue to be in force unless and until they are modified, amended,</p><p>rescinded or superseded, keeping in view the functional and operational requirements of the Central</p><p>Armed Police Force:</p><p>Provided further that for the purposes of appointment of officers from the Indian Police Service in</p><p>the ranks of Inspector General and above, such rules shall provide for––</p><p>(a) fifty per cent. of the posts to be filled by deputation in the rank of Inspector General; and</p><p>(b) a minimum of sixty-seven per cent. of the posts to be filled by deputation in the rank of</p><p>Additional Director General:</p><p>Provided also that the posts in the ranks of Special Director General and Director General shall be</p><p>filled by deputation only.</p><p>(2) The Central Government may, by notification, make such other rules for the Central Armed</p><p>Police Forces for achieving the objectives of this Act.</p><p>(3) In case of any inconsistency between any rule made under this Act with any other rule or Order,</p><p>whether made or issued before or after the commencement of this Act, the rules made under this Act</p><p>shall prevail.</p><p>4. Power to amend Schedules.—(1) The Central Government may, if it is of the opinion that it is</p><p>necessary or expedient in the public interest so to do, by notification,—</p><p>(a) add any other Act governing a new armed force of the Union or any existing armed force of</p><p>the Union in the First Schedule, or alter or amend the said Schedule; or</p><p>(b) add a new rule in the Second Schedule or alter or amend the said Schedule,</p><p></p><p>6</p><p>and thereupon, the First Schedule or the Second Schedule shall be deemed to be amended accordingly.</p><p>(2) Every notification issued under sub-section (1) shall be laid, as soon as may be after it is made,</p><p>before each House of Parliament.</p><p>5. Savings.—Any financial benefits granted to Group A General Duty Officers under any Order</p><p>issued before the date of commencement of this Act shall continue to be so granted till such time new</p><p>Orders are issued in this regard.</p><p>6. Power to make rules.—(1) The Central Government may, by notification, make rules for carrying</p><p>out the purposes of this Act.</p><p>(2) Every rule made under this Act shall be laid, as soon as may be after it is made, before each</p><p>House of Parliament, while it is in session for a total period of thirty days which may be comprised in</p><p>one session or in two or more successive sessions, and if, before the expiry of the session immediately</p><p>following the session or the successive sessions aforesaid, both Houses agree in making any</p><p>modification in the rule, or both Houses agree that the rule should not be made, the rule shall thereafter</p><p>have effect only in such modified form or be of no effect, as the case may be; so, however, that any such</p><p>modification or annulment shall be without prejudice to the validity of anything previously done under</p><p>that rule.</p><p>7. Provisions of Act to have overriding effect.—The provisions of this Act shall have effect,</p><p>notwithstanding anything inconsistent therewith contained in any other law for the time being in force</p><p>or any instrument having effect by virtue of any such law.</p><p>8. Power to remove difficulties.— (1) If any difficulty arises in giving effect to the provisions of</p><p>this Act, the Central Government may, by order published in the Official Gazette, make such provisions,</p><p>not inconsistent with the provisions of this Act, as may appear to it to be necessary or expedient for</p><p>removing the difficulty:</p><p>Provided that no order shall be made under this section after the expiry of three years from the</p><p>commencement of this Act.</p><p>(2) Every order made under this section shall be laid, as soon as may be after it is made, before each</p><p>House of Parliament.</p><p></p><p>7</p><p>THE FIRST SCHEDULE</p><p>[See sections 2(1)(a), 2(2) and 4(1)]</p><p>Sl. No. Central Armed Police Force Acts</p><p>1. The Central Reserve Police Force Act, 1949 (66 of 1949).</p><p>2. The Border Security Force Act, 1968 (47 of 1968).</p><p>3. The Central Industrial Security Force Act, 1968 (50 of 1968).</p><p>4. The Indo-Tibetan Border Police Act, 1992 (35 of 1992).</p><p>5. The Sashastra Seema Bal Act, 2007 (53 of 2007).</p><p></p><p>8</p><p>THE SECOND SCHEDULE</p><p>[See sections 2(e)(iii), 3(1) and 4(1)]</p><p>Sl. No. Name of the rules</p><p> 1. (i) The Central Reserve Police Force Group “A” (General Duty) Officers Recruitment Rules,</p><p>2010.</p><p> 2. (i) The Border Security Force Group ‘A’ (General Duty Officers) Recruitment Rules, 2017.</p><p> (ii) The Border Security Force Group ‘A’ (General Duty Officers) Recruitment Rules, 2015.</p><p> 3. (i) The Central Industrial Security Force, Assistant Commandant (Executive), Recruitment</p><p>Rules, 2009.</p><p> (ii) The Central Industrial Security Force (Group ‘A’ Executive Cadre Recruitment Rules,</p><p>2002).</p><p> (iii) The Central Industrial Security Force, Group ‘A’ posts (Executive Cadre) Recruitment</p><p>Rules, 2010.</p><p> (iv) The Central Industrial Security Force, Additional Director General, Recruitment Rules,</p><p>2020.</p><p> (v) The Central Industrial Security Force, Director General, Recruitment Rules, 2003.</p><p> 4. (i) The Indo-Tibetan Border Police Force, General Duty Cadre (Group ‘A’ Posts) Recruitment</p><p>Rules, 2018.</p><p> (ii) The Indo-Tibetan Border Police Force, Additional Director General (General Duty)</p><p>Recruitment Rules, 2020.</p><p> 5. (i) The Sashastra Seema Bal Group ‘A’ Combatised (General Duty) Director General,</p><p>Additional Director General, Inspector General, Deputy Inspector General and Commandant</p><p>Posts Recruitment Rules, 2013.</p><p> (ii) The Sashastra Seema Bal Group ‘A’ Combatised (General Duty) Second-in-Command,</p><p>Deputy Commandant and Assistant Commandant Posts Recruitment Rules, 2012.</p><p></p><p>9</p><p>STATEMENT OF OBJECTS AND REASONS</p><p>The Central Armed Police Forces play a vital role in maintaining national security and discharging</p><p>important functions such as securing the borders of the country, undertaking anti-insurgency operations</p><p>and maintaining internal security of the Union and the States and matters connected therewith. These</p><p>Forces are also designed to supplement Armed Forces of the Union during war.</p><p>2. The Central Armed Police Forces primarily comprise ground troops who perform armed duties in</p><p>the field. Owing to the nature of armed duties performed by these Forces, they are required to have</p><p>strict command and control mechanism and functional hierarchy. Accordingly, they are structured as</p><p>Sections/Platoons/Companies/Battalions and higher field formations. Having regard to the requirement</p><p>of their operational command structure, the organisational framework of the Central Armed Police</p><p>Forces differs from that of other organisations.</p><p>3. Under article 312 of the Constitution, the Indian Police Service is an All India Service, and the</p><p>officers of the Service are posted in the Union and the States. Historically, Indian Police Service officers</p><p>are an integral and important part of the Central Armed Police Forces, who have been serving on</p><p>deputation along with officers and members of these Forces. The Central Armed Police Forces perform</p><p>functions relating to national security and anti-insurgency in close coordination with the State</p><p>authorities. Therefore, in the interest of maintaining Centre-State relations by ensuring close</p><p>coordination between the Union and the States for effective operational functioning, it is essential to</p><p>maintain the existing system of deputation of the Indian Police Service Officers in the Central Armed</p><p>Police Forces.</p><p>4. The Central Armed Police Forces are governed by the respective Acts of the Parliament. The</p><p>recruitment and conditions of service of Group A General Duty Officers and other officers and members</p><p>in the Central Armed Police Forces are governed by the rules made under these Acts.</p><p>5. In view of expanding functional and operational requirements, the distinct organisational structure</p><p>of these Forces have evolved over a period of time. In recent years, due to absence of an umbrella law,</p><p>regulatory provisions have evolved in a fragmented manner resulting in several litigations on</p><p>service-related matters, leading to some functional and administrative difficulties. Considering the</p><p>nature and purposes of the Central Armed Police Forces and to avoid unnecessary litigations, there is a</p><p>need to lay down an umbrella law to regulate the recruitment, deputation, promotion and other</p><p>conditions of services of Group A General Duty Officers and other officers appointed in these Central</p><p>Armed Police Forces and other rules regarding these Forces, to ensure legislative clarity, preserving</p><p>their distinct operational and functional requirements and harmonising judicial directions with</p><p>administrative and federal requirements.</p><p>6. The Bill seeks to achieve the above objectives.</p><p>AMIT SHAH.</p><p> NEW DELHI;</p><p>The 16th March, 2026.</p>",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.reference_sites" : [ {
+                  "value" : "Ministry of Home Affairs https://www.mha.gov.in/",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Offerings https://www.mha.gov.in/schemes",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "1",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "CENTRAL",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "https://indiacode.gov.in/handle/123456789/620453",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "The Central Armed Police Forces (General Administration) Act, 2026",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title.long_title" : [ {
+                  "value" : "An Act to regulate the general rules governing the recruitment and conditions of service of Group A General Duty Officers and other officers in the Central Armed Police Forces and other rules regarding these forces, and for matters connected therewith or incidental thereto.",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-11-05T06:33:23.195162Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/154f98bf-a132-43e9-988a-83d5046c20be"
+                }
+              }
+            }
+          }
+        } ]
+      },
+      "page" : {
+        "number" : 0,
+        "size" : 100,
+        "totalPages" : 1,
+        "totalElements" : 4
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/search/objects?dsoType=ITEM&scope=69a0c1fb-7b22-4481-b16a-1dc59b5d02e6&f.date_act_year=2026,equals&sort=dc.date.issued,DESC&size=100"
+        }
+      }
+    },
+    "facets" : [ {
+      "name" : "dateIssued",
+      "facetType" : "date",
+      "facetLimit" : 12,
+      "minValue" : "0002-11-30",
+      "maxValue" : "9668-11-25",
+      "openByDefault" : true,
+      "page" : {
+        "number" : 0,
+        "size" : 12
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/dateIssued?dsoType=ITEM&scope=69a0c1fb-7b22-4481-b16a-1dc59b5d02e6&f.date_act_year=2026,equals&size=12"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "2026",
+          "count" : 4,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?dsoType=ITEM&scope=69a0c1fb-7b22-4481-b16a-1dc59b5d02e6&f.date_act_year=2026,equals&f.dateIssued=2026,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "identifier_collection",
+      "facetType" : "text",
+      "facetLimit" : 10,
+      "openByDefault" : true,
+      "page" : {
+        "number" : 0,
+        "size" : 10
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/identifier_collection?dsoType=ITEM&scope=69a0c1fb-7b22-4481-b16a-1dc59b5d02e6&f.date_act_year=2026,equals&size=10"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "ACT",
+          "count" : 4,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?dsoType=ITEM&scope=69a0c1fb-7b22-4481-b16a-1dc59b5d02e6&f.date_act_year=2026,equals&f.identifier_collection=ACT,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "itemtype",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "openByDefault" : true,
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/itemtype?dsoType=ITEM&scope=69a0c1fb-7b22-4481-b16a-1dc59b5d02e6&f.date_act_year=2026,equals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ ]
+      }
+    } ]
+  }
+}

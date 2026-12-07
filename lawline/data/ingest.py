@@ -78,8 +78,8 @@ def load_bare_acts() -> list[Document]:
     return docs
 
 
-def load_bns_family() -> list[Document]:
-    j = json.load(open(DATA_RAW / "GSMS-B__indian-legal-sections-bns-bnss-bsa-2023/bns_bnss_bsa_sections.json"))
+def load_bns_family(path: Path | None = None) -> list[Document]:
+    j = json.load(open(path or DATA_RAW / "GSMS-B__indian-legal-sections-bns-bnss-bsa-2023/bns_bnss_bsa_sections.json"))
     docs = []
     for r in j:
         act = ACT_ALIASES.get(r["act"], r["act"])

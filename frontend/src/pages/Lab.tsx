@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { api } from "@/lib/api";
+import { api, type PassageStatus, type PassageUpdate } from "@/lib/api";
 import { Button, Card, Empty, ErrorBox, Field, Input, Page, Passages, Section, Select, Skeleton, Source, Stat, StatStrip, Tag } from "@/components/ui";
 import { Chart, C, SEQ } from "@/lib/plotly";
 import { Microscope } from "lucide-react";
 
 type Item = { chunk_id: string; citation: string; doc_type: string };
-type Trace = { route: string; mentions: Record<string, string[]>; per_retriever: Record<string, Item[]>; fused: Item[]; final: { rank: number; chunk_id: string; citation: string; score: number; sources: string[]; text: string }[]; timings_ms: Record<string, number> };
+type Trace = { route: string; mentions: Record<string, string[]>; per_retriever: Record<string, Item[]>; fused: Item[]; final: { rank: number; chunk_id: string; citation: string; score: number; sources: string[]; text: string; status?: PassageStatus | null; updated?: PassageUpdate | null }[]; timings_ms: Record<string, number> };
 const RETRIEVERS = ["faiss", "bm25", "kg"] as const;
 const COL: Record<string, string> = { faiss: C.primary, bm25: C.warning, kg: C.secondary };
 const TIMINGS: [string, string][] = [["embed", "Query embedding"], ["faiss", "Dense search"], ["bm25", "BM25 search"], ["kg", "Graph lookup"], ["rerank", "Reranking"]];
@@ -36,7 +36,7 @@ export default function Lab() {
       {!t && !busy && !err && <Empty icon={<Microscope className="h-7 w-7" />} title="No trace yet" desc="Run the query above to see the three ranked lists, the fused list, the reranked result and the time spent at each stage." />}
       {t && (<>
         <Card className="space-y-2.5 text-[14px]">
-          <p><span className="text-ink-3">Route</span> <span className="font-medium text-ink">{t.route === "narrative" ? "Narrative: dense retrieval only" : "Question: dense, BM25 and graph, fused and reranked"}</span></p>
+          <p><span className="text-ink-3">Route</span> <span className="font-medium text-ink">{t.route === "narrative" ? `Narrative: dense retrieval only, ${(ty => ty.size === 1 ? (ty.has("statute") ? "over statutory provisions" : "over judgments") : "provisions and judgments ranked separately and shown alternately")(new Set(Object.values(t.per_retriever).flat().map(x => x.doc_type)))}` : "Question: dense, BM25 and graph, fused and reranked"}</span></p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5"><span className="text-ink-3">Recognised in the query</span>{mentions.length ? mentions.map(([l, v]) => <span key={l} className="flex flex-wrap items-center gap-1.5"><span className="text-[13px] text-ink-2">{l}</span>{v.map(x => <Tag key={x}>{l === "Acts" ? pretty(x) : x}</Tag>)}</span>) : <span className="text-ink-2">nothing the knowledge graph could anchor on</span>}</div>
         </Card>
 
@@ -70,7 +70,7 @@ export default function Lab() {
           </Section>
         </div>
 
-        <section aria-labelledby="final-passages"><h2 id="final-passages" className="mb-3 text-[15px] font-semibold text-ink">Final passages</h2><Passages items={t.final} /></section>
+        <section aria-labelledby="final-passages"><h2 id="final-passages" className="mb-1 text-[15px] font-semibold text-ink">Final passages</h2><p className="mb-3 text-[13px] text-ink-3">A passage from a provision that is no longer in force keeps its place in the ranking and carries a tag saying so; hover or focus the tag for the date and the successor.</p><Passages items={t.final} /></section>
       </>)}
     </Page>
   );

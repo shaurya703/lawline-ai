@@ -12,7 +12,7 @@ export default function Glossary() {
   const rows = useMemo(() => (g.data ?? []).filter(r => (!q || (r.term + r.meaning).toLowerCase().includes(q.toLowerCase())) && (!letter || r.term[0].toUpperCase() === letter)), [g.data, q, letter]);
   const letters = useMemo(() => new Set((g.data ?? []).map(r => r.term[0].toUpperCase())), [g.data]);
   return (
-    <Page narrow title="Glossary" desc="Terms you will meet in FIRs, notices and judgments, each explained in a sentence and linked to the provisions that define or use it.">
+    <Page narrow title="Glossary" desc="Terms you will meet in FIRs, notices and judgments, each explained in a sentence and, for most terms, linked to the provisions that define or use it.">
       <div>
         <Input aria-label="Search the glossary" value={q} onChange={e => { setQ(e.target.value); setParams(e.target.value ? { q: e.target.value } : {}, { replace: true }); }} placeholder="Search terms, e.g. bail, writ, decree…" />
         <div className="mt-3 flex flex-wrap gap-0.5" role="group" aria-label="Filter by first letter">{"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L => <button key={L} disabled={!letters.has(L)} aria-pressed={letter === L} onClick={() => setLetter(letter === L ? null : L)} className={cn("h-7 w-7 rounded text-[13px] transition-colors disabled:text-line-strong", letter === L ? "bg-ink font-medium text-white" : "text-ink-2 enabled:hover:bg-ink/[.06]")}>{L}</button>)}</div>

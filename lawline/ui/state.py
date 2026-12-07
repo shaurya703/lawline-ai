@@ -21,7 +21,9 @@ def engine():
     ensure_assets()
     from ..engine import QueryEngine
     tag, model = embed_choice()
-    return QueryEngine(faiss_tag=tag, embed_model=model, load_reranker=os.environ.get("LAWLINE_LITE", "0") != "1")
+    # "auto": the base corpus plus the updates this installation has promoted (none on a fresh host). The app keeps
+    # the engine for its lifetime, so it shows a later update after a restart; the React app reloads by itself.
+    return QueryEngine(faiss_tag=tag, embed_model=model, load_reranker=os.environ.get("LAWLINE_LITE", "0") != "1", overlay="auto")
 
 
 @st.cache_data

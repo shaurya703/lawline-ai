@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Download, PenLine } from "lucide-react";
-import { api } from "@/lib/api";
+import { api, ApiError, type Passage } from "@/lib/api";
 import { useFetch } from "@/lib/hooks";
 import { download } from "@/lib/export";
-import { Button, Card, CopyButton, Empty, ErrorBox, Field, H3, Input, Page, Passages, PinButton, Section, Select, Skeleton, Textarea, Workbench } from "@/components/ui";
+import { Button, Callout, Card, CopyButton, Empty, ErrorBox, Field, H3, Input, Page, Passages, PinButton, Section, Select, Skeleton, Textarea, Workbench } from "@/components/ui";
 import Md from "@/components/Md";
 
 type Tpl = { id: string; name: string; fields: string[] };
@@ -13,9 +13,11 @@ export default function Drafting() {
   const t = useFetch(() => api.get<Tpl[]>("/draft/templates"));
   const [id, setId] = useState("legal_notice"); const [fields, setFields] = useState<Record<string, string>>({}); const [tone, setTone] = useState("Standard"); const [lang, setLang] = useState("English");
   const [out, setOut] = useState<(Out & { tpl: string }) | null>(null); const [busy, setBusy] = useState(false); const [err, setErr] = useState<string | null>(null);
+  // When the model cannot write the draft the API answers 503 but still sends the provisions it found for these facts.
+  const [found, setFound] = useState<{ tpl: string; passages: Passage[] } | null>(null);
   const tpl = t.data?.find(x => x.id === id); const draft = out?.tpl === id ? out : null;
   // Tagged with its template: a draft that arrives after the document type was changed is not shown under the new one.
-  async function run() { const at = id; setBusy(true); setErr(null); try { setOut({ ...await api.post<Out>("/draft", { template: at, fields, tone, language: lang }), tpl: at }); } catch (e) { setErr(String(e)); } finally { setBusy(false); } }
+  async function run() { const at = id; setBusy(true); setErr(null); setFound(null); try { setOut({ ...await api.post<Out>("/draft", { template: at, fields, tone, language: lang }), tpl: at }); } catch (e) { setErr(String(e)); const ps = e instanceof ApiError ? (e.body as { passages?: Passage[] } | undefined)?.passages : undefined; if (Array.isArray(ps) && ps.length) setFound({ tpl: at, passages: ps }); } finally { setBusy(false); } }
   return (
     <Page title="Drafting Studio" desc="First drafts of notices, complaints, applications and memos, grounded in the provisions LawLine retrieves for your facts. Have a lawyer review any draft before it is used.">
       <Workbench input={
@@ -31,6 +33,7 @@ export default function Drafting() {
           </>)}
         </Card>}>
         {err && <ErrorBox error={err} retry={run} />}
+        {err && !busy && found?.tpl === id && <><Callout tone="info" title="No draft was written">The language model did not answer, so there is no draft. These are the provisions LawLine found for your facts; the draft would have cited them.</Callout><div><H3 className="mb-2">Provisions found</H3><Passages items={found.passages} /></div></>}
         {busy && <Skeleton className="h-96" />}
         {!draft && !busy && !err && <Empty icon={<PenLine className="h-7 w-7" />} title="The draft will appear here" desc="Fill in the fields and write the draft. It cites only retrieved statutory passages, and any fact you leave out is marked as a [PLACEHOLDER]." />}
         {draft && !busy && (<>

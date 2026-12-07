@@ -3,10 +3,14 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Check, Minus, Search, Siren, X } from "lucide-react";
 import { api, type Offence } from "@/lib/api";
 import { useFetch } from "@/lib/hooks";
-import { Bullets, Button, Caption, Card, Chip, Empty, ErrorBox, H3, Input, Meter, Page, PinButton, Section, Skeleton, Tag } from "@/components/ui";
+import { Bullets, Button, Caption, Card, Chip, Empty, ErrorBox, H3, Input, Meter, Page, PinButton, Section, Skeleton, StatusLine, Tag } from "@/components/ui";
 import { Chart, C } from "@/lib/plotly";
 
+// A row carries `status` when the register says the provision is not in force (all of the IPC since 1 July 2024),
+// and `successor_sections` when the curated table names its BNS counterpart.
 const SEV = ["None", "Minor", "Moderate", "Serious", "Grave", "Capital"];
+// "Capital" only when the clause allows death; the death flag requires "punished/punishable with death", not just the word.
+const sevOf = (o: Offence) => { const s = o.punishment.severity ?? 0; return s >= 5 && !o.punishment.death ? 4 : s; };
 const tone = (s: number) => (s >= 4 ? "bad" : s >= 2 ? "warn" : "ink") as "bad" | "warn" | "ink";
 const QUICK = ["theft", "murder", "cheating", "rape", "dowry death", "defamation", "kidnapping", "criminal breach of trust", "hurt", "stalking", "forgery", "rioting", "extortion", "bribery", "attempt to murder"];
 const maxTerm = (o: Offence) => o.punishment.death ? "Death" : o.punishment.life ? "Life" : o.punishment.max_years ? `${o.punishment.max_years} years` : "Not stated";
@@ -38,12 +42,14 @@ export default function OffencePage() {
       {r.data && !r.loading && !res.length && <Empty title="No offence provision matched" desc="Try a different phrasing or the offence's common name." />}
       {res.length > 0 && !r.loading && (<>
         <div className="grid gap-5 lg:grid-cols-2">
-          {res.map(o => { const sev = o.punishment.severity; const isIpc = code(o) === "IPC"; return (
+          {res.map(o => { const sev = sevOf(o); const isIpc = code(o) === "IPC"; return (
             <Card key={o.doc_id} as="article" flush className="flex flex-col">
               <header className="border-b border-line p-5">
                 <div className="flex flex-wrap items-center gap-2"><Tag>{isIpc ? "IPC 1860" : "BNS 2023"}</Tag>{o.concept && <span className="text-[13px] text-ink-3">{o.concept}</span>}</div>
                 <h2 className="mt-2 font-serif text-[22px] font-medium leading-tight text-ink">Section {o.section}</h2>
                 <p className="text-[14px] text-ink-2">{o.title.split(" — ")[0].replace(/^(Section\s+)?\d+[A-Z]*\.\s*/, "")}</p>
+                {o.status && <StatusLine status={o.status} className="mt-2" />}
+                {o.successor_sections && o.successor_sections.length > 0 && <p className="mt-1.5 text-[13px] text-ink-2">Now {o.successor_sections.map((x, i) => <span key={x.act + x.section}>{i > 0 && ", "}<Link className="link" to={`/app/provisions?act=${encodeURIComponent(x.act)}&sec=${encodeURIComponent(x.section)}`}>{x.act.startsWith("Bharatiya Nyaya") ? "BNS" : x.act} s.{x.section}</Link></span>)}, for offences from 1 July 2024.</p>}
               </header>
               <dl className="grid grid-cols-3 divide-x divide-line border-b border-line">
                 <div className="px-5 py-3"><dt className="text-[12.5px] text-ink-3">Maximum term</dt><dd className="mt-0.5 text-[15px] font-semibold text-ink">{maxTerm(o)}</dd></div>
@@ -66,7 +72,7 @@ export default function OffencePage() {
         {res.length > 1 && <Section title="Maximum imprisonment compared" desc="Years of imprisonment each provision allows. Life imprisonment is drawn as 20 years.">
           <Chart height={260} data={[{ type: "bar", x: res.map(o => `${code(o)} ${o.section}`), y: res.map(o => o.punishment.max_years ?? (o.punishment.life ? 20 : 0)), marker: { color: C.primary }, text: res.map(o => o.punishment.death ? "death" : o.punishment.life ? "life" : o.punishment.max_years ? `${o.punishment.max_years} y` : "—"), textposition: "outside", cliponaxis: false, hovertemplate: "%{x}<br>maximum: %{text}<extra></extra>" }]} layout={{ bargap: 0.55, yaxis: { title: { text: "years" } }, margin: { l: 48, r: 10, t: 24, b: 36 } }} />
         </Section>}
-        <Caption>Severity is derived from the punishment clause. Cognizability, bailability and compoundability are inferred by the model from the First Schedule of the CrPC and BNSS, and may be wrong for amended or state-modified provisions. Verify before relying on them in a filing.</Caption>
+        <Caption>Severity is a rough grade read from the punishment clause: Capital means the clause allows a sentence of death. Cognizability, bailability and compoundability are inferred by the model from the First Schedule of the CrPC and BNSS, and may be wrong for amended or state-modified provisions. Verify before relying on them in a filing.</Caption>
       </>)}
     </Page>
   );

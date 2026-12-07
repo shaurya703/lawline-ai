@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Building2, ChevronRight, FileText, Flame, Gavel, HelpCircle, ListTree, Mail, ScrollText, Siren, type LucideIcon } from "lucide-react";
 import { api, type TimelineOut } from "@/lib/api";
 import { Bullets, Button, Callout, Card, Empty, ErrorBox, Field, Page, PinButton, Section, Skeleton, Textarea, Workbench } from "@/components/ui";
@@ -16,7 +17,7 @@ const list = <T,>(x: T[] | undefined): T[] => Array.isArray(x) ? x : [];
 
 export default function TimelinePage() {
   const [text, setText] = useState(""); const [busy, setBusy] = useState(false); const [err, setErr] = useState<string | null>(null); const [out, setOut] = useState<TimelineOut | null>(null); const [sel, setSel] = useState<number | null>(null);
-  async function run(t = text) { if (t.trim().length < 40) return; setBusy(true); setErr(null); setSel(null); try { const r = await api.post<TimelineOut>("/timeline", { text: t }); const events = list(r.events); setOut({ events, gaps: list(r.gaps), limitation_flags: list(r.limitation_flags) }); logActivity("timeline", `${events.length}-event timeline built`, "/app/timeline"); } catch (e) { setErr(String(e)); } finally { setBusy(false); } }
+  async function run(t = text) { if (t.trim().length < 40) return; setBusy(true); setErr(null); setSel(null); try { const r = await api.post<TimelineOut>("/timeline", { text: t }); const events = list(r.events); setOut({ events, gaps: list(r.gaps), limitation_flags: list(r.limitation_flags), limitation_note: r.limitation_note }); logActivity("timeline", `${events.length}-event timeline built`, "/app/timeline"); } catch (e) { setErr(String(e)); } finally { setBusy(false); } }
   const ev = out?.events ?? []; const dated = ev.map((e, i) => ({ ...e, i, d: toDate(e.date) })).filter(e => e.d);
   return (
     <Page title="Case Timeline" desc="Describe what happened in plain words. LawLine extracts the dated events, classifies them, lists the facts a lawyer would still ask for, and warns where limitation may be running.">
@@ -35,7 +36,7 @@ export default function TimelinePage() {
         {busy && <><Skeleton className="h-56" /><Skeleton className="h-80" /></>}
         {!busy && !out && !err && <Empty icon={<ListTree className="h-7 w-7" />} title="The timeline will appear here" desc="A chart of events by date and a chronology you can open event by event for its legal significance." />}
         {!busy && out && (<>
-          {out.limitation_flags?.length > 0 && <Callout tone="bad" title="Limitation flags"><Bullets items={out.limitation_flags} /></Callout>}
+          {out.limitation_flags?.length > 0 && <Callout tone="warn" title="Limitation flags"><Bullets items={out.limitation_flags} /><p className="mt-2 text-[13px] text-ink-2">{out.limitation_note ?? "These are the model's suggestions of what to check."} <Link to="/app/limitation" className="link">Open the Limitation Clock</Link></p></Callout>}
           {dated.length > 1 && (
             <Section title="Events over time" desc="Each dated event, by kind. Hover a point for its date.">
               <Chart height={240} data={[{ type: "scatter", mode: "text+markers", x: dated.map(e => ymd(e.d!)), y: dated.map(e => e.kind), text: dated.map(e => (e.label ?? "").slice(0, 22)), textposition: "top center", textfont: { size: 10, color: C.sub }, marker: { size: 12, color: C.primary, line: { color: C.surface, width: 2 } }, hovertemplate: "%{x}<br>%{text}<extra></extra>" }]} layout={{ margin: { l: 70, r: 20, t: 30, b: 36 }, yaxis: { type: "category" }, xaxis: { type: "date" } }} />

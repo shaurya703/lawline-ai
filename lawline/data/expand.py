@@ -211,9 +211,16 @@ def find_landmark(md: pd.DataFrame, entry: tuple) -> pd.DataFrame:
     return hit.iloc[0:0]
 
 
+SC_COLUMNS = ["title", "judge", "citation", "case_id", "decision_date", "disposal_nature", "path", "year"]
+
+
 def sc_metadata() -> pd.DataFrame:
-    cols = ["title", "judge", "citation", "case_id", "decision_date", "disposal_nature", "path", "year"]
-    md = pd.concat([pd.read_parquet(f, columns=cols) for f in sorted(glob.glob(str(SC_MIRROR / "metadata/parquet/year=*/metadata.parquet")))], ignore_index=True)
+    return sc_frame(pd.concat([pd.read_parquet(f, columns=SC_COLUMNS) for f in sorted(glob.glob(str(SC_MIRROR / "metadata/parquet/year=*/metadata.parquet")))], ignore_index=True))
+
+
+def sc_frame(md: pd.DataFrame) -> pd.DataFrame:
+    """The derived columns for rows of the Supreme Court Reports metadata. lawline.updates passes the rows of a year
+    published after the corpus was built through the same function, so an added judgment is described the same way."""
     md = md.dropna(subset=["path", "title"]).drop_duplicates("path").copy()
     md["vol_year"] = md.year.astype(int)
     d = md.decision_date.map(iso_date)
@@ -302,6 +309,25 @@ def _sc_texts(sel: pd.DataFrame, old_text: dict[str, str], zip_of: dict[str, str
     return texts, failed
 
 
+def sc_document(r, raw: str, why: str) -> Document | None:
+    """One row of sc_frame() and the text of its report as a corpus document; None when the text is too short or
+    is not readable English. `why` records how the judgment was chosen (landmark, long, sample, update)."""
+    if len(raw) < MIN_JUDGMENT_CHARS or not looks_english(raw):
+        return None
+    text, truncated = cap_text(raw)
+    judges = [j.strip() for j in re.split(r",|;", r.judge or "") if j.strip()]
+    extra = {"citation": r.citation, "neutral_citation": r.case_id or None, "judges": judges, "disposal": r.disposal_nature or None,
+             "selected_as": why, "truncated": truncated, "full_chars": len(raw)}
+    if isinstance(getattr(r, "landmark", None), str):
+        extra["landmark"] = r.landmark                        # the LANDMARKS entry this judgment was picked for
+    if r.runs_on:
+        extra["runs_on"] = True                               # the source PDF continues into the next reported judgment
+    return Document(
+        doc_id=f"case::sc::{r.path.lower()}", doc_type="case", source=SRC_SC, title=smart_title(r.title), text=text,
+        court="Supreme Court of India", year=int(r.dec_year), date=r.date, cited_sections=extract_section_refs(text, None), extra=extra,
+    )
+
+
 def load_sc_reports(skip_keys: set[tuple[str, int]], skip_paths: frozenset[str] = frozenset()) -> tuple[list[Document], dict]:
     md = sc_metadata()
     old = pd.read_parquet(SC_TEXT_OLD, columns=["cnr", "full_text", "text_length"])
@@ -317,21 +343,10 @@ def load_sc_reports(skip_keys: set[tuple[str, int]], skip_paths: frozenset[str] 
     texts, unreadable = _sc_texts(sel, old_text, zip_of)
     docs, dropped = [], 0
     for r in sel.itertuples(index=False):
-        raw = texts.get(r.path, "")
-        if len(raw) < MIN_JUDGMENT_CHARS or not looks_english(raw):
+        doc = sc_document(r, texts.get(r.path, ""), r.why)
+        if doc is None:
             dropped += 1; continue
-        text, truncated = cap_text(raw)
-        judges = [j.strip() for j in re.split(r",|;", r.judge or "") if j.strip()]
-        extra = {"citation": r.citation, "neutral_citation": r.case_id or None, "judges": judges, "disposal": r.disposal_nature or None,
-                 "selected_as": r.why, "truncated": truncated, "full_chars": len(raw)}
-        if isinstance(r.landmark, str):
-            extra["landmark"] = r.landmark                    # the LANDMARKS entry this judgment was picked for
-        if r.runs_on:
-            extra["runs_on"] = True                           # the source PDF continues into the next reported judgment
-        docs.append(Document(
-            doc_id=f"case::sc::{r.path.lower()}", doc_type="case", source=SRC_SC, title=smart_title(r.title), text=text,
-            court="Supreme Court of India", year=int(r.dec_year), date=r.date, cited_sections=extract_section_refs(text, None), extra=extra,
-        ))
+        docs.append(doc)
     by_year, kept = Counter(), {d.doc_id for d in docs}
     for r in sel.itertuples(index=False):
         if f"case::sc::{r.path.lower()}" in kept:
@@ -543,13 +558,9 @@ def _substance(sec: str, title: str, body: str) -> str:
     return t.lstrip(" .—-–:")
 
 
-def load_key_acts(have: dict[str, set[str]], act_text: dict[str, str] | None = None) -> tuple[list[Document], dict]:
-    """`have`: Act -> normalised section numbers already in the corpus. `act_text`: Act -> all of its existing text as
-    space-separated lower-case words (padded with a space each side), for the wording check."""
-    act_text = act_text or {}
-    existing = list(have)
-    docs, filled, new_acts, skipped = [], {}, {}, Counter()
-    for f in sorted(glob.glob(str(ACTS_DIR / "*.json"))):
+def _key_act_files(existing: list[str], acts_dir: Path | None = None):
+    """(file, stem, Act name as the corpus spells it, whether the Act is new to the corpus) for each knowledge-base file."""
+    for f in sorted(glob.glob(str((acts_dir or ACTS_DIR) / "*.json"))):
         stem = Path(f).stem
         if ACT_SKIP.search(stem):
             continue
@@ -557,6 +568,35 @@ def load_key_acts(have: dict[str, set[str]], act_text: dict[str, str] | None = N
         is_new = act is None
         if is_new:
             act = ACT_NAMES.get(stem) or ACT_ALIASES.get(stem) or f"{stem[:-5].replace('_', ' ').title().replace(' Of ', ' of ').replace(' And ', ' and ')}, {stem[-4:]}"
+        yield f, stem, act, is_new
+
+
+def _key_act_document(act: str, stem: str, sec: str, title: str, body: str, chapter: str | None) -> Document:
+    return Document(
+        doc_id=f"statute::{slug(act)}::{sec}", doc_type="statute", source=SRC_ACTS, title=f"{sec}. {title[:140]} — {act}" if title else f"Section {sec} — {act}",
+        text=body, act=act, section=sec, chapter=chapter, year=int(stem[-4:]), cited_sections=extract_section_refs(body, act),
+    )
+
+
+def reparse_key_acts(existing: list[str], acts_dir: Path | None = None) -> dict[str, Document]:
+    """Every substantive section the knowledge base holds, by document id, with no check against the corpus. A later
+    download is compared with the sections stored from an earlier one to find the sections whose wording changed."""
+    out: dict[str, Document] = {}
+    for f, stem, act, _ in _key_act_files(existing, acts_dir):
+        for sec, title, body, chapter in _act_records(f):
+            sub = _substance(sec, title, body)
+            if len(sub.split()) >= MIN_SECTION_WORDS and not _REPEALED.match(sub):
+                out.setdefault(f"statute::{slug(act)}::{sec}", _key_act_document(act, stem, sec, title, body, chapter))
+    return out
+
+
+def load_key_acts(have: dict[str, set[str]], act_text: dict[str, str] | None = None, acts_dir: Path | None = None) -> tuple[list[Document], dict]:
+    """`have`: Act -> normalised section numbers already in the corpus. `act_text`: Act -> all of its existing text as
+    space-separated lower-case words (padded with a space each side), for the wording check."""
+    act_text = act_text or {}
+    existing = list(have)
+    docs, filled, new_acts, skipped = [], {}, {}, Counter()
+    for f, stem, act, is_new in _key_act_files(existing, acts_dir):
         seen = set(have.get(act, ()))
         words = act_text.get(act, "")
         n = 0
@@ -570,10 +610,7 @@ def load_key_acts(have: dict[str, set[str]], act_text: dict[str, str] | None = N
             if words and text_in(sub, words):
                 skipped["text_present"] += 1; continue
             seen.add(key); n += 1
-            docs.append(Document(
-                doc_id=f"statute::{slug(act)}::{sec}", doc_type="statute", source=SRC_ACTS, title=f"{sec}. {title[:140]} — {act}" if title else f"Section {sec} — {act}",
-                text=body, act=act, section=sec, chapter=chapter, year=int(stem[-4:]), cited_sections=extract_section_refs(body, act),
-            ))
+            docs.append(_key_act_document(act, stem, sec, title, body, chapter))
         if n:
             (new_acts if is_new else filled)[act] = n
     return docs, {"sections": len(docs), "acts_completed": len(filled), "acts_added": len(new_acts), "new_acts": new_acts, "skipped": dict(skipped)}

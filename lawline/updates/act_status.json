@@ -1,0 +1,1088 @@
+{
+ "about": "Acts in the corpus that are no longer in force. Each entry was checked against the sources it lists. A date is given only where an official source or the Act's own text states it (date_verified); the others record the repeal without a date.",
+ "entries": [
+  {
+   "act": "Indian Penal Code, 1860",
+   "status": "repealed",
+   "effective_date": "2024-07-01",
+   "note": "Repealed on 1 July 2024 and replaced by the Bharatiya Nyaya Sanhita, 2023. The IPC still governs offences committed before that date (BNS s.358).",
+   "successor": "Bharatiya Nyaya Sanhita, 2023",
+   "sources": [
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2039055",
+    "corpus:statute::bharatiya-nyaya-sanhita-2023::358"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Code of Criminal Procedure Act, 1973",
+   "status": "repealed",
+   "effective_date": "2024-07-01",
+   "note": "Repealed on 1 July 2024 and replaced by the Bharatiya Nagarik Suraksha Sanhita, 2023. Appeals, trials, inquiries and investigations pending on that date continue under the old Code (BNSS s.531).",
+   "successor": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+   "sources": [
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2039055",
+    "corpus:statute::bharatiya-nagarik-suraksha-sanhita-2023::531"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Indian Evidence Act, 1872",
+   "status": "repealed",
+   "effective_date": "2024-07-01",
+   "note": "Repealed on 1 July 2024 and replaced by the Bharatiya Sakshya Adhiniyam, 2023. Proceedings pending on that date continue under the Evidence Act (BSA s.170).",
+   "successor": "Bharatiya Sakshya Adhiniyam, 2023",
+   "sources": [
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2039055",
+    "corpus:statute::bharatiya-sakshya-adhiniyam-2023::170"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Income-Tax Act, 1961",
+   "status": "repealed",
+   "effective_date": "2026-04-01",
+   "note": "Repealed on 1 April 2026 by the Income-tax Act, 2025. It still applies to proceedings for tax years that began before 1 April 2026 (2025 Act s.536).",
+   "successor": "Income-tax Act, 2025",
+   "sources": [
+    "corpus:statute::income-tax-act-2025::1",
+    "corpus:statute::income-tax-act-2025::536"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Payment of Wages Act, 1936",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Wages, 2019 (s.69). During the transition its rules and notifications stay in force until replaced.",
+   "successor": "Code on Wages, 2019",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-wages-2019::69"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Minimum Wages Act, 1948",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Wages, 2019 (s.69). During the transition its rules and notifications stay in force until replaced.",
+   "successor": "Code on Wages, 2019",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-wages-2019::69"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Payment of Bonus Act, 1965",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Wages, 2019 (s.69). During the transition its rules and notifications stay in force until replaced.",
+   "successor": "Code on Wages, 2019",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-wages-2019::69"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Equal Remuneration Act, 1976",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Wages, 2019 (s.69). During the transition its rules and notifications stay in force until replaced.",
+   "successor": "Code on Wages, 2019",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-wages-2019::69"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Employees Compensation Act, 1923",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164). During the transition its rules and notifications stay in force until replaced.",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Workmens Compensation Act, 1923",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "This is the Employees' Compensation Act, 1923 under its pre-2009 title. It was repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164).",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Employees State Insurance Act, 1948",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164). During the transition its rules and notifications stay in force until replaced.",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Employment Exchanges (Compulsory Notification of Vacancies) Act, 1959",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164).",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Maternity Benefit Act, 1961",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164). During the transition its rules and notifications stay in force until replaced.",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Payment of Gratuity Act, 1972",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164). During the transition its rules and notifications stay in force until replaced.",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Cine Workers Welfare Fund Act, 1981",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164).",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Building and Other Construction Workers Welfare Cess Act, 1996",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164).",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Unorganised Workers Social Security Act, 2008",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Code on Social Security, 2020 (s.164).",
+   "successor": "Code on Social Security Act, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::code-on-social-security-act-2020::164"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Factories Act, 1948",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the Occupational Safety, Health and Working Conditions Code, 2020 (s.143). During the transition its rules stay in force until replaced.",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Plantations Labour Act, 1951",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Mines Act, 1952",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Working Journalists and Other Newspaper Employees Conditions of Service) and Miscellaneous Provisions Act, 1955",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Working Journalists (Fixation of Rates of Wages) Act, 1958",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Motor Transport Workers Act, 1961",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Beedi and Cigar Workers (Conditions of Employment) Act, 1966",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Contract Labour (Regulation and Abolition) Act, 1970",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143). During the transition its rules stay in force until replaced.",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Sales Promotion Employees (Conditions of Service) Act, 1976",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Inter-State Migrant Workmen (Regulation of Employment and Conditions of Service) Act, 1979",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Cine Workers and Cinema Theatre Workers Regulation of Employment) Act, 1981",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Dock Workers (Safety, Health and Welfare) Act, 1986",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed on 21 November 2025 and folded into the OSH Code, 2020 (s.143).",
+   "successor": "Occupational Safety, Health and Working Conditions Code, 2020",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463",
+    "https://taxguru.in/corporate-law/major-labour-code-sections-force-notifications.html",
+    "corpus:statute::occupational-safety-health-and-working-conditions-code-2020::143"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Trade Union Act, 1926",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed with effect from 21 November 2025 and folded into the Industrial Relations Code, 2020 (s.104). Gazette notification S.O. 465(E) of 2 February 2026 confirmed the repeal date.",
+   "successor": "Industrial Relations Code, 2020",
+   "sources": [
+    "https://bombaychamber.com/wp-content/uploads/2026/02/Industrial-Relations-Code-2020-35-of-2020-hereinafter-referred-to-as-the-said-Code-2-2-2026-1.pdf",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Industrial Employment (Standing Orders) Act, 1946",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed with effect from 21 November 2025 and folded into the Industrial Relations Code, 2020 (s.104). Gazette notification S.O. 465(E) of 2 February 2026 confirmed the repeal date.",
+   "successor": "Industrial Relations Code, 2020",
+   "sources": [
+    "https://bombaychamber.com/wp-content/uploads/2026/02/Industrial-Relations-Code-2020-35-of-2020-hereinafter-referred-to-as-the-said-Code-2-2-2026-1.pdf",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Industrial Disputes Act, 1947",
+   "status": "repealed",
+   "effective_date": "2025-11-21",
+   "note": "Repealed with effect from 21 November 2025 and folded into the Industrial Relations Code, 2020 (s.104). Gazette notification S.O. 465(E) of 2 February 2026 confirmed the repeal date.",
+   "successor": "Industrial Relations Code, 2020",
+   "sources": [
+    "https://bombaychamber.com/wp-content/uploads/2026/02/Industrial-Relations-Code-2020-35-of-2020-hereinafter-referred-to-as-the-said-Code-2-2-2026-1.pdf",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Press and Registration of Books Act, 1867",
+   "status": "repealed",
+   "effective_date": "2024-03-01",
+   "note": "Repealed on 1 March 2024 by the Press and Registration of Periodicals Act, 2023, which is not in this corpus and covers periodicals but not books.",
+   "successor": "Press and Registration of Periodicals Act, 2023",
+   "sources": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2010874"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Indian Boilers Act, 1923",
+   "status": "repealed",
+   "effective_date": "2025-05-01",
+   "note": "Repealed on 1 May 2025 by the Boilers Act, 2025 (s.45), which is not in this corpus. Rules and orders made under the 1923 Act continue until replaced.",
+   "successor": "Boilers Act, 2025",
+   "sources": [
+    "https://ifbgoa.goa.gov.in/sites/default/files/2025-05/Notification%20regarding%20appointment%20of%20date%20on%20which%20The%20Boilers%20Act%202025%20shall%20come%20into%20force.pdf",
+    "https://ifbgoa.goa.gov.in/sites/default/files/2025-05/THEBOILERSACT%2C2025.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Indian Ports Act, 1908",
+   "status": "repealed",
+   "effective_date": "2026-04-01",
+   "note": "Repealed on 1 April 2026 by the Indian Ports Act, 2025 (s.85), which is not in this corpus.",
+   "successor": "Indian Ports Act, 2025",
+   "sources": [
+    "https://shipmin.gov.in/sites/default/files/Indian%20Ports%20Act%2C%202025%20shall%20come%20into%20force.pdf",
+    "https://www.shipmin.gov.in/sites/default/files/indian%20Ports%20Act%2C%202025.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Merchant Shipping Act, 1958",
+   "status": "repealed",
+   "effective_date": "2026-03-15",
+   "note": "Repealed on 15 March 2026: Part XIV (coasting trade), except s.411A, by s.42 of the Coastal Shipping Act, 2025, and the rest of the Act, including s.411A, by s.324 of the Merchant Shipping Act, 2025.",
+   "successor": "Merchant Shipping Act, 2025",
+   "sources": [
+    "https://indiacode.gov.in/handle/123456789/496078",
+    "https://indiacode.gov.in/handle/123456789/496079",
+    "https://www.shipmin.gov.in/sites/default/files/MS%20Act%202025_merged.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Coasting Vessels Act, 1838",
+   "status": "repealed",
+   "effective_date": "2026-03-15",
+   "note": "Repealed on 15 March 2026 by s.324 of the Merchant Shipping Act, 2025, which is not in this corpus.",
+   "successor": "Merchant Shipping Act, 2025",
+   "sources": [
+    "https://www.shipmin.gov.in/sites/default/files/MS%20Act%202025_merged.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Indian Carriage of Goods by Sea Act, 1925",
+   "status": "repealed",
+   "effective_date": "2025-09-10",
+   "note": "Repealed on 10 September 2025 by the Carriage of Goods by Sea Act, 2025 (s.12), which is not in this corpus.",
+   "successor": "Carriage of Goods by Sea Act, 2025",
+   "sources": [
+    "https://www.shipmin.gov.in/sites/default/files/CoGS%20Act%202025_merged.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Indian Bills of Lading Act, 1856",
+   "status": "repealed",
+   "effective_date": "2025-09-10",
+   "note": "Repealed on 10 September 2025 by the Bills of Lading Act, 2025 (s.6), which is not in this corpus.",
+   "successor": "Bills of Lading Act, 2025",
+   "sources": [
+    "https://indiacode.gov.in/handle/123456789/496077",
+    "https://www.shipmin.gov.in/sites/default/files/Bills%20of%20Lading%20Act%2C%202025.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Indian Tramways Act, 1886",
+   "status": "repealed",
+   "effective_date": "2025-12-20",
+   "note": "Repealed as obsolete by the Repealing and Amending Act, 2025, which received assent on 20 December 2025.",
+   "sources": [
+    "https://egazette.gov.in/WriteReadData/2025/268699.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Levy Sugar Price Equalisation Fund Act, 1976",
+   "status": "repealed",
+   "effective_date": "2025-12-20",
+   "note": "Repealed as obsolete by the Repealing and Amending Act, 2025, which received assent on 20 December 2025.",
+   "sources": [
+    "https://egazette.gov.in/WriteReadData/2025/268699.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Bharat Petroleum Corporation Limited (Determination of Conditions of Service of Employees) Act, 1988",
+   "status": "repealed",
+   "effective_date": "2025-12-20",
+   "note": "Repealed as obsolete by the Repealing and Amending Act, 2025, which received assent on 20 December 2025.",
+   "sources": [
+    "https://egazette.gov.in/WriteReadData/2025/268699.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Payment of Wages (Amendment) Act, 2017",
+   "status": "repealed",
+   "effective_date": "2025-12-20",
+   "note": "This amending Act was repealed by the Repealing and Amending Act, 2025. Its changes had already been written into the parent Act, which the Code on Wages has since repealed.",
+   "sources": [
+    "https://egazette.gov.in/WriteReadData/2025/268699.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Maternity Benefit (Amendment) Act, 2017",
+   "status": "repealed",
+   "effective_date": "2025-12-20",
+   "note": "This amending Act was repealed by the Repealing and Amending Act, 2025. Its changes had already been written into the parent Act, which the Code on Social Security has since repealed.",
+   "sources": [
+    "https://egazette.gov.in/WriteReadData/2025/268699.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Payment of Gratuity (Amendment) Act, 2018",
+   "status": "repealed",
+   "effective_date": "2025-12-20",
+   "note": "This amending Act was repealed by the Repealing and Amending Act, 2025. Its changes had already been written into the parent Act, which the Code on Social Security has since repealed.",
+   "sources": [
+    "https://egazette.gov.in/WriteReadData/2025/268699.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Enemy Property (Amendment and Validation) Act, 2017",
+   "status": "repealed",
+   "effective_date": "2025-12-20",
+   "note": "This amending Act was repealed by the Repealing and Amending Act, 2025. The changes it made to the Enemy Property Act, 1968 remain part of that Act.",
+   "sources": [
+    "https://egazette.gov.in/WriteReadData/2025/268699.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Persons with Disabilities (Equal Opportunities, Protection of Rights and Full Participation) Act, 1995",
+   "status": "repealed",
+   "effective_date": "2017-04-19",
+   "note": "Repealed on 19 April 2017 by the Rights of Persons with Disabilities Act, 2016 (s.102).",
+   "successor": "Rights of Persons with Disabilities Act, 2016",
+   "sources": [
+    "corpus:statute::rights-of-persons-with-disabilities-act-2016::1",
+    "corpus:statute::rights-of-persons-with-disabilities-act-2016::102"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Bureau of Indian Standards Act, 1986",
+   "status": "repealed",
+   "effective_date": "2017-10-12",
+   "note": "Repealed on 12 October 2017 by the Bureau of Indian Standards Act, 2016 (s.43).",
+   "successor": "Bureau of Indian Standards Act, 2016",
+   "sources": [
+    "corpus:statute::bureau-of-indian-standards-act-2016::1",
+    "corpus:statute::bureau-of-indian-standards-act-2016::43"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Anti-Hijacking Act, 1982",
+   "status": "repealed",
+   "effective_date": "2017-07-05",
+   "note": "Repealed on 5 July 2017 by the Anti-Hijacking Act, 2016 (s.21).",
+   "successor": "Anti-Hijacking Act, 2016",
+   "sources": [
+    "corpus:statute::anti-hijacking-act-2016::1",
+    "corpus:statute::anti-hijacking-act-2016::21"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Major Port Trusts Act, 1963",
+   "status": "repealed",
+   "effective_date": "2021-11-03",
+   "note": "Repealed on 3 November 2021 by the Major Port Authorities Act, 2021 (s.75).",
+   "successor": "Major Port Authorities Act, 2021",
+   "sources": [
+    "corpus:statute::major-port-authorities-act-2021::1",
+    "corpus:statute::major-port-authorities-act-2021::75"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Light House Act, 1927",
+   "status": "repealed",
+   "effective_date": "2022-03-31",
+   "note": "Repealed on 31 March 2022 by the Marine Aids to Navigation Act, 2021 (s.52).",
+   "successor": "Marine Aids to Navigation Act, 2021",
+   "sources": [
+    "corpus:statute::marine-aids-to-navigation-act-2021::1",
+    "corpus:statute::marine-aids-to-navigation-act-2021::52"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Identification of Prisoners Act, 1920",
+   "status": "repealed",
+   "effective_date": "2022-08-04",
+   "note": "Repealed on 4 August 2022 by the Criminal Procedure (Identification) Act, 2022 (s.10).",
+   "successor": "Criminal Procedure (Identification) Act, 2022",
+   "sources": [
+    "corpus:statute::criminal-procedure-identification-act-2022::1",
+    "corpus:statute::criminal-procedure-identification-act-2022::10"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Prevention of Terrorism Act, 2002",
+   "status": "repealed",
+   "effective_date": "2004-09-21",
+   "note": "Repealed on 21 September 2004 by the Prevention of Terrorism (Repeal) Act, 2004, with savings for pending cases.",
+   "sources": [
+    "corpus:statute::prevention-of-terrorism-repeal-act-2004::1",
+    "corpus:statute::prevention-of-terrorism-repeal-act-2004::2"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "National Waterway (Allahabad-Haldia Stretch of the Ganga-Bhagirathi-Hooghly River) Act, 1982",
+   "status": "repealed",
+   "effective_date": "2016-04-12",
+   "note": "Repealed on 12 April 2016 by the National Waterways Act, 2016 (s.5), which declares the waterway again.",
+   "successor": "National Waterways Act, 2016",
+   "sources": [
+    "corpus:statute::national-waterways-act-2016::1",
+    "corpus:statute::national-waterways-act-2016::5"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "National Waterway (Kollam-Kottapuram Stretch of West Coast Canal and Champakara and Udyogmandal Canals) Act, 1992",
+   "status": "repealed",
+   "effective_date": "2016-04-12",
+   "note": "Repealed on 12 April 2016 by the National Waterways Act, 2016 (s.5), which declares the waterway again.",
+   "successor": "National Waterways Act, 2016",
+   "sources": [
+    "corpus:statute::national-waterways-act-2016::1",
+    "corpus:statute::national-waterways-act-2016::5"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "National Waterway (Talcher-Dhamra Stretch of Rivers, Geonkhali-Charbatia Stretch of East Coast Canal, Charbatia-Dhamra Stretch of Matai River and Mahanadi Delta Rivers) Act, 2008",
+   "status": "repealed",
+   "effective_date": "2016-04-12",
+   "note": "Repealed on 12 April 2016 by the National Waterways Act, 2016 (s.5), which declares the waterway again.",
+   "successor": "National Waterways Act, 2016",
+   "sources": [
+    "corpus:statute::national-waterways-act-2016::1",
+    "corpus:statute::national-waterways-act-2016::5"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Cantonments Act, 1924",
+   "status": "repealed",
+   "effective_date": "2006-12-18",
+   "note": "Repealed on 18 December 2006 by the Cantonments Act, 2006 (s.360).",
+   "successor": "Cantonments Act, 2006",
+   "sources": [
+    "corpus:statute::cantonments-act-2006::1",
+    "corpus:statute::cantonments-act-2006::360"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Foreigners Act, 1946",
+   "status": "repealed",
+   "successor": "Immigration and Foreigners Act, 2025",
+   "sources": [
+    "https://www.scconline.com/blog/post/2025/09/01/immigration-and-foreigners-act-2024-comes-into-force/"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Registration of Foreigners Act, 1939",
+   "status": "repealed",
+   "successor": "Immigration and Foreigners Act, 2025",
+   "sources": [
+    "https://www.scconline.com/blog/post/2025/09/01/immigration-and-foreigners-act-2024-comes-into-force/"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Passport (Entry into India) Act, 1920",
+   "status": "repealed",
+   "successor": "Immigration and Foreigners Act, 2025",
+   "sources": [
+    "https://www.scconline.com/blog/post/2025/09/01/immigration-and-foreigners-act-2024-comes-into-force/"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Immigration (Carriers Liability) Act, 2000",
+   "status": "repealed",
+   "successor": "Immigration and Foreigners Act, 2025",
+   "sources": [
+    "https://www.scconline.com/blog/post/2025/09/01/immigration-and-foreigners-act-2024-comes-into-force/"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Indian Aircraft Act, 1934",
+   "status": "repealed",
+   "successor": "Bharatiya Vayuyan Adhiniyam, 2024",
+   "sources": [
+    "https://business-standard.com/amp/industry/news/new-aviation-law-bharatiya-vayuyan-adhiniyam-to-take-effect-from-jan-1-124123100949_1.html"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Indian Post Office Act, 1898",
+   "status": "repealed",
+   "successor": "Post Office Act, 2023",
+   "sources": [
+    "https://newsonair.gov.in/post-office-act-2023-officially-comes-into-effect/"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Companies Act, 1956",
+   "status": "repealed",
+   "successor": "Companies Act, 2013",
+   "sources": [
+    "https://taxguru.in/?p=670658",
+    "corpus:statute::companies-act-2013::465"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false,
+   "note": "Repealed, with savings, by the Companies Act, 2013 (s.465)."
+  },
+  {
+   "act": "Monopolies and Restrictive Trade Practices Act, 1969",
+   "status": "repealed",
+   "successor": "Competition Act, 2002",
+   "sources": [
+    "https://taxguru.in/?p=12019",
+    "corpus:statute::competition-act-2002::66"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Trade Monopolies and Restrictive Trade Practices Act, 1969",
+   "status": "repealed",
+   "successor": "Competition Act, 2002",
+   "sources": [
+    "https://taxguru.in/?p=12019",
+    "corpus:statute::competition-act-2002::66"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Consumer Protection Act, 1986",
+   "status": "repealed",
+   "successor": "Consumer Protection Act, 2019",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Consumer_Protection_Act,_2019",
+    "corpus:statute::consumer-protection-act-2019::107"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Mental Health Act, 1987",
+   "status": "repealed",
+   "successor": "Mental Healthcare Act, 2017",
+   "sources": [
+    "https://vlex.in/vid/the-mental-healthcare-act-850894402",
+    "corpus:statute::mental-healthcare-act-2017::126"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Standards of Weights and Measures Act, 1976",
+   "status": "repealed",
+   "successor": "Legal Metrology Act, 2009",
+   "sources": [
+    "https://www.indiacode.nic.in/handle/123456789/14044",
+    "corpus:statute::legal-metrology-act-2009::57"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Standards of Weights and Measures (Enforcement) Act, 1985",
+   "status": "repealed",
+   "successor": "Legal Metrology Act, 2009",
+   "sources": [
+    "https://www.indiacode.nic.in/handle/123456789/14044",
+    "corpus:statute::legal-metrology-act-2009::57"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Juvenile Justice (Care and Protection of Children) Act, 2000",
+   "status": "repealed",
+   "successor": "Juvenile Justice (Care and Protection of Children) Act, 2015",
+   "sources": [
+    "corpus:statute::juvenile-justice-care-and-protection-of-children-act-2015::111"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Land Acquisition Act, 1894",
+   "status": "repealed",
+   "successor": "Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013",
+   "sources": [
+    "corpus:statute::right-to-fair-compensation-and-transparency-in-land-acquisition-rehabilitation-and-resettlement-act-2013::115"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Arbitration Act, 1940",
+   "status": "repealed",
+   "successor": "Arbitration and Conciliation Act, 1996",
+   "sources": [
+    "corpus:statute::arbitration-and-conciliation-act-1996::85"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Arbitration (Protocol and Convention) Act, 1937",
+   "status": "repealed",
+   "successor": "Arbitration and Conciliation Act, 1996",
+   "sources": [
+    "corpus:statute::arbitration-and-conciliation-act-1996::85"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Foreign Contribution (Regulation) Act, 1976",
+   "status": "repealed",
+   "successor": "Foreign Contribution (Regulation) Act, 2010",
+   "sources": [
+    "corpus:statute::foreign-contribution-regulation-act-2010::54"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Child Marriage Restraint Act, 1929",
+   "status": "repealed",
+   "successor": "Prohibition of Child Marriage Act, 2006",
+   "sources": [
+    "corpus:statute::prohibition-of-child-marriage-act-2006::21"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Indian Medical Council Act, 1956",
+   "status": "repealed",
+   "successor": "National Medical Commission Act, 2019",
+   "sources": [
+    "corpus:statute::national-medical-commission-act-2019::60"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Farmers (Empowerment and Protection) Agreement on Price Assurance and Farm Services Act, 2020",
+   "status": "repealed",
+   "sources": [
+    "corpus:statute::farm-laws-repeal-act-2021::2"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false,
+   "note": "Repealed by the Farm Laws Repeal Act, 2021 (s.2). No law replaced it."
+  },
+  {
+   "act": "Farmers Produce Trade and Commerce (Promotion and Facilitation) Act, 2020",
+   "status": "repealed",
+   "sources": [
+    "corpus:statute::farm-laws-repeal-act-2021::2"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false,
+   "note": "Repealed by the Farm Laws Repeal Act, 2021 (s.2). No law replaced it."
+  },
+  {
+   "act": "National Environment Tribunal Act, 1995",
+   "status": "repealed",
+   "successor": "National Green Tribunal Act, 2010",
+   "sources": [
+    "corpus:statute::national-green-tribunal-act-2010::38"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": false
+  },
+  {
+   "act": "Indian Penal Code, 1860",
+   "section": "497",
+   "status": "struck_down",
+   "effective_date": "2018-09-27",
+   "note": "Struck down as unconstitutional by the Supreme Court in Joseph Shine v. Union of India (27 September 2018): adultery is not an offence. Repealed with the rest of the Indian Penal Code on 1 July 2024.",
+   "sources": [
+    "https://main.sci.gov.in/supremecourt/2017/32550/32550_2017_Judgement_27-Sep-2018.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Indian Penal Code, 1860",
+   "section": "377",
+   "status": "read_down",
+   "effective_date": "2018-09-06",
+   "note": "Read down by the Supreme Court in Navtej Singh Johar v. Union of India (6 September 2018): it no longer applied to consensual acts between adults. Repealed with the rest of the Indian Penal Code on 1 July 2024.",
+   "sources": [
+    "https://main.sci.gov.in/supremecourt/2016/14961/14961_2016_Judgement_06-Sep-2018.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Indian Penal Code, 1860",
+   "section": "124A",
+   "status": "in_abeyance",
+   "effective_date": "2022-05-11",
+   "note": "Kept in abeyance by the Supreme Court's order of 11 May 2022 in S.G. Vombatkere v. Union of India: no new sedition cases were to be registered. Repealed with the rest of the Indian Penal Code on 1 July 2024.",
+   "sources": [
+    "https://main.sci.gov.in/supremecourt/2021/14249/14249_2021_1_301_35907_Order_11-May-2022.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Information Technology Act, 2000",
+   "section": "66A",
+   "status": "struck_down",
+   "effective_date": "2015-03-24",
+   "note": "Struck down as unconstitutional by the Supreme Court in Shreya Singhal v. Union of India (24 March 2015). No one can be prosecuted under it.",
+   "sources": [
+    "https://main.sci.gov.in/jonew/judis/42510.pdf"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Bankers Book Evidence Act, 1891",
+   "status": "repealed",
+   "effective_date": "2026-10-01",
+   "successor": "Bankers' Books Evidence Act, 2026",
+   "note": "Repealed on 1 October 2026 by section 16 of the Bankers' Books Evidence Act, 2026 (Act 15 of 2026), with savings for things done under it.",
+   "sources": [
+    "https://indiacode.gov.in/handle/123456789/620605"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Negotiable Instruments Act, 1881",
+   "section": "138",
+   "status": "outdated_text",
+   "note": "The text shown is an earlier wording. The official text on India Code provides imprisonment for a term which may be extended to two years, not one.",
+   "sources": [
+    "https://indiacode.gov.in/handle/123456789/496318"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  },
+  {
+   "act": "Motor Vehicles Act, 1988",
+   "section": "166",
+   "status": "outdated_text",
+   "note": "The text shown is an old version of this section. The official text has sub-section (3): a claim must be made within six months of the accident (in force from 1 April 2022), with a proviso from 15 August 2026 allowing up to twelve more months for sufficient cause.",
+   "sources": [
+    "https://indiacode.gov.in/handle/123456789/619305"
+   ],
+   "checked": "2026-12-06",
+   "date_verified": true
+  }
+ ]
+}

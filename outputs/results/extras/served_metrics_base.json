@@ -1,0 +1,67 @@
+{
+ "measured": "2026-12-07 12:03",
+ "queries": 1810,
+ "serving": {
+  "status": "ok",
+  "version": "1.0.0",
+  "ready": false,
+  "index": "faiss_ft",
+  "encoder": "lawline-bge-small-legal",
+  "updates": null,
+  "llm": null
+ },
+ "corpus_served": {
+  "documents": 53746,
+  "chunks": 204426
+ },
+ "updates": null,
+ "tasks": {
+  "bns_qa": {
+   "R@1": 0.3683,
+   "R@5": 0.6467,
+   "R@10": 0.7117,
+   "MRR@10": 0.482,
+   "nDCG@10": 0.5377,
+   "n": 600,
+   "median_ms": 353,
+   "p95_ms": 473
+  },
+  "const_qa": {
+   "R@1": 0.707,
+   "R@5": 0.8884,
+   "R@10": 0.9046,
+   "MRR@10": 0.8341,
+   "nDCG@10": 0.8311,
+   "n": 124,
+   "median_ms": 356,
+   "p95_ms": 474
+  },
+  "ipc_facts": {
+   "R@1": 0.1623,
+   "R@5": 0.314,
+   "R@10": 0.4206,
+   "MRR@10": 0.366,
+   "nDCG@10": 0.3205,
+   "n": 500,
+   "median_ms": 54,
+   "p95_ms": 73
+  },
+  "sc_case": {
+   "R@1": 0.7116,
+   "R@5": 0.9249,
+   "R@10": 0.959,
+   "MRR@10": 0.8047,
+   "nDCG@10": 0.8428,
+   "n": 586,
+   "median_ms": 401,
+   "p95_ms": 470
+  }
+ },
+ "macro": {
+  "R@1": 0.4873,
+  "R@5": 0.6935,
+  "R@10": 0.749,
+  "MRR@10": 0.6217,
+  "nDCG@10": 0.6331
+ }
+}

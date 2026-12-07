@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
 import { api } from "@/lib/api";
@@ -21,8 +21,10 @@ const Dot = ({ kind }: { kind: string }) => <span className="inline-block h-2 w-
 const tooltip = (n: Node) => `<div style="font:13px 'IBM Plex Sans',system-ui,sans-serif;color:${C.fg};background:${C.surface};border:1px solid ${C.grid};padding:6px 9px;border-radius:6px;max-width:280px">${esc(n.label)}<br/><span style="color:${C.sub};font-size:12px">${esc(kindLabel(n.kind))} · ${n.degree} links</span></div>`;
 
 export default function GraphPage() {
-  const nav = useNavigate();
-  const [query, setQuery] = useState("anticipatory bail"); const [hits, setHits] = useState<Node[]>([]); const [start, setStart] = useState("concept:anticipatory-bail");
+  const nav = useNavigate(); const [params] = useSearchParams(); const node0 = params.get("node");
+  // ?node=<id> (for example sec:indian-penal-code-1860:302) opens the graph on that node, so other pages can link straight to it.
+  const [query, setQuery] = useState(node0 ? "" : "anticipatory bail"); const [hits, setHits] = useState<Node[]>([]); const [start, setStart] = useState(node0 || "concept:anticipatory-bail");
+  const [seenNode, setSeenNode] = useState(node0); if (seenNode !== node0) { setSeenNode(node0); if (node0) setStart(node0); }
   const [hops, setHops] = useState(2); const [maxNodes, setMaxNodes] = useState(80); const [maxQ, setMaxQ] = useState(80); const [adj, setAdj] = useState(false); const [sel, setSel] = useState<Node | null>(null);
   const g = useFetch(() => api.get<Graph>(`/kg/neighborhood?node=${encodeURIComponent(start)}&hops=${hops}&max_nodes=${maxQ}`), [start, hops, maxQ]);
   const concepts = useFetch(() => api.get<Concept[]>("/kg/concepts")); const stats = useFetch(() => api.get<{ kg: { nodes: Record<string, number>; edges: Record<string, number> } }>("/stats"));

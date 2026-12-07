@@ -1,0 +1,350 @@
+{
+ "samples": {
+  "bns_qa": 100,
+  "const_qa": 100,
+  "ipc_facts": 60,
+  "aibe": 150
+ },
+ "seed": 13,
+ "systems": {
+  "LawLine (retrieval, saved benchmark run)": {
+   "identify": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.42,
+     "right_in_five": 0.71,
+     "recall_at_5": 0.71
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.74,
+     "right_in_five": 0.93,
+     "recall_at_5": 0.887
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.317,
+     "right_in_five": 0.45,
+     "recall_at_5": 0.318
+    }
+   }
+  },
+  "gemini_2.5_flash": {
+   "identify": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.19,
+     "right_in_five": 0.23,
+     "recall_at_5": 0.23
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.87,
+     "right_in_five": 0.91,
+     "recall_at_5": 0.872
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.533,
+     "right_in_five": 0.667,
+     "recall_at_5": 0.413
+    }
+   },
+   "lawline_on_the_same_questions": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.42,
+     "right_in_five": 0.71,
+     "recall_at_5": 0.71
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.74,
+     "right_in_five": 0.93,
+     "recall_at_5": 0.887
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.317,
+     "right_in_five": 0.45,
+     "recall_at_5": 0.318
+    }
+   },
+   "provisions_named_in_the_complete_codes": 391,
+   "of_which_do_not_exist": 12,
+   "nonexistent_share": 0.031,
+   "acts_named_that_the_corpus_does_not_hold": 6,
+   "aibe": {
+    "n": 150,
+    "correct": 96,
+    "accuracy": 0.64
+   },
+   "median_seconds_per_reply": 1.12
+  },
+  "gemini_3.1_flash_lite": {
+   "identify": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.22,
+     "right_in_five": 0.25,
+     "recall_at_5": 0.25
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.87,
+     "right_in_five": 0.91,
+     "recall_at_5": 0.882
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.667,
+     "right_in_five": 0.817,
+     "recall_at_5": 0.574
+    }
+   },
+   "lawline_on_the_same_questions": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.42,
+     "right_in_five": 0.71,
+     "recall_at_5": 0.71
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.74,
+     "right_in_five": 0.93,
+     "recall_at_5": 0.887
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.317,
+     "right_in_five": 0.45,
+     "recall_at_5": 0.318
+    }
+   },
+   "provisions_named_in_the_complete_codes": 512,
+   "of_which_do_not_exist": 13,
+   "nonexistent_share": 0.025,
+   "acts_named_that_the_corpus_does_not_hold": 14,
+   "aibe": {
+    "n": 150,
+    "correct": 105,
+    "accuracy": 0.7
+   },
+   "median_seconds_per_reply": 1.21
+  },
+  "gemini_3.5_flash": {
+   "identify": {
+    "bns_qa": {
+     "n": 11,
+     "first_is_right": 0.182,
+     "right_in_five": 0.636,
+     "recall_at_5": 0.636
+    },
+    "const_qa": {
+     "n": 3,
+     "first_is_right": 0.667,
+     "right_in_five": 1.0,
+     "recall_at_5": 1.0
+    },
+    "ipc_facts": {
+     "n": 3,
+     "first_is_right": 0.333,
+     "right_in_five": 1.0,
+     "recall_at_5": 0.689
+    }
+   },
+   "lawline_on_the_same_questions": {
+    "bns_qa": {
+     "n": 11,
+     "first_is_right": 0.364,
+     "right_in_five": 0.636,
+     "recall_at_5": 0.636
+    },
+    "const_qa": {
+     "n": 3,
+     "first_is_right": 0.667,
+     "right_in_five": 0.667,
+     "recall_at_5": 0.667
+    },
+    "ipc_facts": {
+     "n": 3,
+     "first_is_right": 0.333,
+     "right_in_five": 0.333,
+     "recall_at_5": 0.333
+    }
+   },
+   "provisions_named_in_the_complete_codes": 43,
+   "of_which_do_not_exist": 1,
+   "nonexistent_share": 0.023,
+   "acts_named_that_the_corpus_does_not_hold": 0,
+   "aibe": {
+    "n": 3,
+    "correct": 3,
+    "accuracy": 1.0
+   },
+   "median_seconds_per_reply": 2.37
+  },
+  "gemini_3.5_flash_lite": {
+   "identify": {
+    "bns_qa": {
+     "n": 63,
+     "first_is_right": 0.159,
+     "right_in_five": 0.159,
+     "recall_at_5": 0.159
+    },
+    "const_qa": {
+     "n": 63,
+     "first_is_right": 0.889,
+     "right_in_five": 0.937,
+     "recall_at_5": 0.899
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.533,
+     "right_in_five": 0.667,
+     "recall_at_5": 0.433
+    }
+   },
+   "lawline_on_the_same_questions": {
+    "bns_qa": {
+     "n": 63,
+     "first_is_right": 0.349,
+     "right_in_five": 0.683,
+     "recall_at_5": 0.683
+    },
+    "const_qa": {
+     "n": 63,
+     "first_is_right": 0.746,
+     "right_in_five": 0.937,
+     "recall_at_5": 0.892
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.317,
+     "right_in_five": 0.45,
+     "recall_at_5": 0.318
+    }
+   },
+   "provisions_named_in_the_complete_codes": 284,
+   "of_which_do_not_exist": 6,
+   "nonexistent_share": 0.021,
+   "acts_named_that_the_corpus_does_not_hold": 5,
+   "aibe": {
+    "n": 63,
+    "correct": 33,
+    "accuracy": 0.524
+   },
+   "aibe_rag": {
+    "n": 63,
+    "correct": 34,
+    "accuracy": 0.54
+   },
+   "median_seconds_per_reply": 1.13
+  },
+  "gemini_3.6_flash": {
+   "identify": {
+    "bns_qa": {
+     "n": 10,
+     "first_is_right": 0.1,
+     "right_in_five": 0.6,
+     "recall_at_5": 0.6
+    },
+    "const_qa": {
+     "n": 4,
+     "first_is_right": 0.75,
+     "right_in_five": 1.0,
+     "recall_at_5": 1.0
+    },
+    "ipc_facts": {
+     "n": 4,
+     "first_is_right": 0.25,
+     "right_in_five": 1.0,
+     "recall_at_5": 0.717
+    }
+   },
+   "lawline_on_the_same_questions": {
+    "bns_qa": {
+     "n": 10,
+     "first_is_right": 0.3,
+     "right_in_five": 0.6,
+     "recall_at_5": 0.6
+    },
+    "const_qa": {
+     "n": 4,
+     "first_is_right": 0.5,
+     "right_in_five": 0.75,
+     "recall_at_5": 0.75
+    },
+    "ipc_facts": {
+     "n": 4,
+     "first_is_right": 0.5,
+     "right_in_five": 0.5,
+     "recall_at_5": 0.375
+    }
+   },
+   "provisions_named_in_the_complete_codes": 42,
+   "of_which_do_not_exist": 1,
+   "nonexistent_share": 0.024,
+   "acts_named_that_the_corpus_does_not_hold": 0,
+   "aibe": {
+    "n": 4,
+    "correct": 4,
+    "accuracy": 1.0
+   },
+   "median_seconds_per_reply": 1.78
+  },
+  "gemma_4_31b_it": {
+   "identify": {
+    "bns_qa": {
+     "n": 40,
+     "first_is_right": 0.175,
+     "right_in_five": 0.225,
+     "recall_at_5": 0.225
+    },
+    "const_qa": {
+     "n": 40,
+     "first_is_right": 0.8,
+     "right_in_five": 0.85,
+     "recall_at_5": 0.808
+    },
+    "ipc_facts": {
+     "n": 38,
+     "first_is_right": 0.474,
+     "right_in_five": 0.632,
+     "recall_at_5": 0.464
+    }
+   },
+   "lawline_on_the_same_questions": {
+    "bns_qa": {
+     "n": 40,
+     "first_is_right": 0.25,
+     "right_in_five": 0.675,
+     "recall_at_5": 0.675
+    },
+    "const_qa": {
+     "n": 40,
+     "first_is_right": 0.775,
+     "right_in_five": 0.95,
+     "recall_at_5": 0.921
+    },
+    "ipc_facts": {
+     "n": 38,
+     "first_is_right": 0.237,
+     "right_in_five": 0.368,
+     "recall_at_5": 0.268
+    }
+   },
+   "provisions_named_in_the_complete_codes": 209,
+   "of_which_do_not_exist": 6,
+   "nonexistent_share": 0.029,
+   "acts_named_that_the_corpus_does_not_hold": 4,
+   "aibe": {
+    "n": 41,
+    "correct": 26,
+    "accuracy": 0.634
+   },
+   "median_seconds_per_reply": 37.44
+  }
+ }
+}

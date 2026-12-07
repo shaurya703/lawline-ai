@@ -1,0 +1,43 @@
+{
+ "passed": true,
+ "tolerance": 0.02,
+ "problems": [],
+ "base": {
+  "tasks": {
+   "bns_qa": 0.71,
+   "const_qa": 0.8867,
+   "ipc_facts": 0.3158,
+   "sc_case": 0.9
+  },
+  "macro_R@5": 0.7031,
+  "queries": 400
+ },
+ "updated": {
+  "tasks": {
+   "bns_qa": 0.71,
+   "const_qa": 0.8867,
+   "ipc_facts": 0.3158,
+   "sc_case": 0.9
+  },
+  "macro_R@5": 0.7031,
+  "queries": 400
+ },
+ "change": 0.0,
+ "flipped": {
+  "lost": 0,
+  "gained": 0,
+  "lost_queries": [],
+  "gained_queries": []
+ },
+ "benchmark_targets_amended": [],
+ "reachability": {
+  "checked": 40,
+  "found": 40,
+  "share": 1.0,
+  "missed": []
+ },
+ "probes": {
+  "asked": 0,
+  "failed": []
+ }
+}

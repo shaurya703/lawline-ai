@@ -1,4 +1,4 @@
-import { Activity, ArrowLeftRight, BookMarked, BookOpen, CalendarClock, Columns3, FileSearch, FileText, FolderOpen, Gavel, GraduationCap, LayoutGrid, LineChart, ListTree, MessageSquareText, Microscope, Network, PenLine, Scale, ScrollText, Settings, ShieldCheck, Siren, Swords, type LucideIcon } from "lucide-react";
+import { Activity, ArrowLeftRight, BookMarked, BookOpen, CalendarClock, Columns3, FileSearch, FileText, FolderOpen, Gavel, GraduationCap, History, LayoutGrid, LineChart, ListTree, MessageSquareText, Microscope, Network, PenLine, Scale, ScrollText, Settings, ShieldCheck, Siren, Swords, type LucideIcon } from "lucide-react";
 
 export type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean; desc: string };
 export type NavGroup = { id: string; group: string; icon: LucideIcon; blurb: string; items: NavItem[] };
@@ -32,7 +32,9 @@ export const NAV: NavGroup[] = [
     { to: "/app/methodology", label: "Methodology", icon: BookOpen, desc: "Architecture, training and evaluation" }] },
 ];
 
+/** System pages: in the sidebar footer and the command palette, but not modules (the module count stays 19). */
 export const WORKSPACE: NavItem[] = [
+  { to: "/app/updates", label: "Law updates", icon: History, desc: "Which corpus is served, its sources, update runs and provisions not in force" },
   { to: "/app/files", label: "Case Files", icon: FolderOpen, desc: "Everything you pinned, with notes and export" },
   { to: "/app/settings", label: "Settings", icon: Settings, desc: "Appearance, Counsel defaults, voice and connection" },
 ];

@@ -21,6 +21,45 @@ Leakage control: BNS-QA is split by *section* (no test section appears in traini
 (test cases are neither in the corpus nor in training); Constitution-QA rows are split at random; SC summaries are never
 used for training.
 
+## What date each source describes
+
+The corpus is a set of snapshots taken at different times, and an answer can be no more current than the snapshot
+its passage came from. The application shows this on its Law updates page.
+
+| Source | Describes the law or the reports as of |
+|---|---|
+| `mratanusarkar/Indian-Laws` (bare acts, 34,195 sections) | consolidated India Code text scraped around January 2024 (last dataset commit 3 January 2024) |
+| `GSMS-B/indian-legal-sections-bns-bnss-bsa-2023` | the three 2023 codes as enacted; dataset commit of 29 June 2026 |
+| `GSMS-B/indian-legal-knowledge-base-json` (key Acts) | dataset commit of 19 October 2026 |
+| IPC sources, Constitution text | static: the IPC is the Code as it stood before its repeal on 1 July 2024 |
+| Supreme Court Reports (AWS Open Data mirror) | reports published up to 15 January 2026 |
+| High Court judgments | the dataset file as downloaded in November 2026 |
+
+What has changed since a snapshot is handled in two ways. Acts repealed or struck down are recorded in a register
+(`lawline/updates/act_status.json`: 85 entries, each with the source it was checked against), and every passage
+from such an Act is labelled wherever it is shown or handed to the language model. New judgments and new Acts are
+taken in by the update mechanism (`docs/UPDATES.md`). Amendments made to single sections of other Acts after the
+snapshot are not in the corpus unless entered through that mechanism.
+
+## Known defects of the statute text
+
+- **Section numbers.** The bare-acts dump labels some sections by their position rather than their number. Where a
+  section's own heading can be read (34,970 of the 39,383 provisions), 996 are stored under a number that differs
+  from the one in the heading (2.5 % of all provisions; 966 of them from the bare-acts dump). Thirteen Acts of ten or
+  more sections have over 30 % of their sections affected, among them the Delhi Municipal Corporation Act, 1957 (394
+  of 417), the Income-Tax Act, 1961 (235 of 283) and the Indian Succession Act, 1925 (45 of 49); in the Right to
+  Information Act, 2005 six of the sixteen sections held are affected (its "section 7" holds the text of section 8). The criminal codes old and new, the Evidence Act and the
+  Constitution have none. The text is right; the label is wrong. The application reads the number from the heading
+  (`lawline/data/quality.py`) and says so in the Provision Explorer and the Citation Verifier instead of presenting
+  the stored label as the citation. The corpus itself is not rewritten, so the benchmark is unaffected; the
+  affected Acts are candidates for replacement from India Code at the next rebuild.
+- **Partial Acts.** An Act counts among the 1,031 if at least one of its sections is present. Several are held
+  only in part (the Right to Information Act has 16 of its 31 sections).
+- **Judgment years.** 15 High Court excerpts carry a year misread from the case header (years after
+  2026). Such a year is not printed in a citation.
+- **Masked excerpts.** The 6,000 Patna High Court excerpts come from a statute-identification benchmark and have
+  the section references replaced by `[STATUTE]`. They are useful as fact patterns, not as citable judgments.
+
 ## Corpus expansion (v2)
 
 The first corpus was broad on statutes and thin on cases: 5,975 of its 6,596 cases were Patna High Court criminal

@@ -24,3 +24,9 @@ outputs/results/experiments/
 # runtime logs and tunnel state: they record local paths and client addresses
 outputs/*.log
 outputs/tunnel_url.txt
+
+# state of the update pipeline on this installation (lawline.updates) and documents waiting to be taken in
+data/updates/
+data/inbox/
+# embeddings of other encoders, kept so compare_encoders can resume (hundreds of megabytes; recreated by the command)
+outputs/results/extras/encoders/

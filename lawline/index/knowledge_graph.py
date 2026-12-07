@@ -86,9 +86,12 @@ class LegalKG:
 
     # ------------------------------------------------------------------ build
     @classmethod
-    def build(cls, corpus_path, chunks) -> "LegalKG":
+    def build(cls, corpus, chunks) -> "LegalKG":
+        """corpus: the path of a corpus file, or the documents themselves (dicts or Documents) when the caller has
+        assembled them, as lawline.updates does for the base corpus plus the updates applied to it."""
         kg = cls()
-        docs = [Document.from_dict(d) for d in read_jsonl(corpus_path)]
+        rows = read_jsonl(corpus) if isinstance(corpus, (str, Path)) else corpus
+        docs = [d if isinstance(d, Document) else Document.from_dict(d) for d in rows]
         doc_chunks = defaultdict(list)
         for c in chunks:
             doc_chunks[c.doc_id].append(c.chunk_id)

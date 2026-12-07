@@ -1,0 +1,181 @@
+{
+ "chunks": 204426,
+ "queries": 1810,
+ "models": {
+  "faiss_base": {
+   "bns_qa": {
+    "R@1": 0.1767,
+    "R@5": 0.2933,
+    "R@10": 0.3717,
+    "nDCG@10": 0.2653
+   },
+   "const_qa": {
+    "R@1": 0.5403,
+    "R@5": 0.7339,
+    "R@10": 0.8159,
+    "nDCG@10": 0.6893
+   },
+   "ipc_facts": {
+    "R@1": 0.0,
+    "R@5": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0
+   },
+   "sc_case": {
+    "R@1": 0.7167,
+    "R@5": 0.8618,
+    "R@10": 0.9044,
+    "nDCG@10": 0.8098
+   },
+   "macro": {
+    "R@1": 0.3584,
+    "R@5": 0.4722,
+    "R@10": 0.523,
+    "nDCG@10": 0.4411
+   },
+   "published_macro_R@5": 0.4722,
+   "reproduces_published": true,
+   "what": "bge-small off the shelf (33 M parameters), the encoder the project started from"
+  },
+  "faiss_ft": {
+   "bns_qa": {
+    "R@1": 0.4133,
+    "R@5": 0.6533,
+    "R@10": 0.715,
+    "nDCG@10": 0.563
+   },
+   "const_qa": {
+    "R@1": 0.5363,
+    "R@5": 0.8481,
+    "R@10": 0.8871,
+    "nDCG@10": 0.7329
+   },
+   "ipc_facts": {
+    "R@1": 0.163,
+    "R@5": 0.3146,
+    "R@10": 0.4288,
+    "nDCG@10": 0.3245
+   },
+   "sc_case": {
+    "R@1": 0.5734,
+    "R@5": 0.7747,
+    "R@10": 0.8345,
+    "nDCG@10": 0.6988
+   },
+   "macro": {
+    "R@1": 0.4215,
+    "R@5": 0.6477,
+    "R@10": 0.7164,
+    "nDCG@10": 0.5798
+   },
+   "published_macro_R@5": 0.6477,
+   "reproduces_published": true,
+   "what": "the project's fine-tuned bge-small (33 M parameters)"
+  },
+  "sentence-transformers/all-MiniLM-L6-v2": {
+   "bns_qa": {
+    "R@1": 0.05,
+    "R@5": 0.13,
+    "R@10": 0.18,
+    "nDCG@10": 0.1077
+   },
+   "const_qa": {
+    "R@1": 0.2339,
+    "R@5": 0.5027,
+    "R@10": 0.5591,
+    "nDCG@10": 0.4007
+   },
+   "ipc_facts": {
+    "R@1": 0.0,
+    "R@5": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0
+   },
+   "sc_case": {
+    "R@1": 0.6177,
+    "R@5": 0.7918,
+    "R@10": 0.8481,
+    "nDCG@10": 0.7348
+   },
+   "macro": {
+    "R@1": 0.2254,
+    "R@5": 0.3561,
+    "R@10": 0.3968,
+    "nDCG@10": 0.3108
+   },
+   "what": "general-purpose, 22 M parameters",
+   "dim": 384,
+   "embed_seconds": 523
+  },
+  "intfloat/e5-small-v2": {
+   "bns_qa": {
+    "R@1": 0.22,
+    "R@5": 0.395,
+    "R@10": 0.45,
+    "nDCG@10": 0.3303
+   },
+   "const_qa": {
+    "R@1": 0.5121,
+    "R@5": 0.7755,
+    "R@10": 0.828,
+    "nDCG@10": 0.6958
+   },
+   "ipc_facts": {
+    "R@1": 0.0,
+    "R@5": 0.0,
+    "R@10": 0.0017,
+    "nDCG@10": 0.0007
+   },
+   "sc_case": {
+    "R@1": 0.6928,
+    "R@5": 0.8669,
+    "R@10": 0.8976,
+    "nDCG@10": 0.7983
+   },
+   "macro": {
+    "R@1": 0.3562,
+    "R@5": 0.5094,
+    "R@10": 0.5443,
+    "nDCG@10": 0.4563
+   },
+   "what": "general-purpose retrieval, 33 M parameters",
+   "dim": 384,
+   "embed_seconds": 9919
+  },
+  "BAAI/bge-base-en-v1.5": {
+   "bns_qa": {
+    "R@1": 0.275,
+    "R@5": 0.4533,
+    "R@10": 0.5233,
+    "nDCG@10": 0.3914
+   },
+   "const_qa": {
+    "R@1": 0.5672,
+    "R@5": 0.7406,
+    "R@10": 0.8616,
+    "nDCG@10": 0.716
+   },
+   "ipc_facts": {
+    "R@1": 0.0,
+    "R@5": 0.0015,
+    "R@10": 0.0032,
+    "nDCG@10": 0.0018
+   },
+   "sc_case": {
+    "R@1": 0.715,
+    "R@5": 0.8532,
+    "R@10": 0.913,
+    "nDCG@10": 0.8101
+   },
+   "macro": {
+    "R@1": 0.3893,
+    "R@5": 0.5122,
+    "R@10": 0.5753,
+    "nDCG@10": 0.4798
+   },
+   "what": "general-purpose retrieval, 109 M parameters",
+   "dim": 768,
+   "embed_seconds": 4387
+  }
+ }
+}

@@ -1,0 +1,32 @@
+approved by rehearsal: 155 records moved to the inbox; `python -m lawline.updates run --source inbox` takes them in
+approved by rehearsal: 31 records moved to the inbox; `python -m lawline.updates run --source inbox` takes them in
+approved by rehearsal: 17 records moved to the inbox; `python -m lawline.updates run --source inbox` takes them in
+loading the base chunks
+embedding 259 new chunks (0 reused)
+rebuilding BM25 and the knowledge graph over 204,452 chunks
+gate: 400 benchmark queries on the base corpus and on the updated one
+promoted gen-0001: 32 added, 169 amended, 1 notices
+r20261206T093203Z  promoted    manual   +32 added, ~169 amended, 1 notices  -> gen-0001
+                     gate: macro R@5 0.703 -> 0.703 (+0.000, limit -0.020) on 400 queries; 40/40 new documents reachable; passed
+                     benchmark queries now missed: 0, newly found: 0; probe questions: 0/0
+serving gen-0001 {'chunks': 204452, 'faiss': 204452, 'bm25': 204452}
+Q: punishment for dishonour of a cheque for insufficient funds
+    1 Section 138, Negotiable Instruments Act, 1881 | amended | True | Negotiable Instruments Act, 1881 — Section 138. 138. Dishonour of cheque for insufficiency
+    2 Section 25, Payment and Settlement Systems Act, 2007 |  | True | Payment and Settlement Systems Act, 2007 — Section 25. Payment and Settlement Systems Act,
+    3 Section 31, Negotiable Instruments Act, 1881 | amended | False | Negotiable Instruments Act, 1881 — Section 31. 31. Liability of drawee of cheque.—The draw
+    4 Section 92, Negotiable Instruments Act, 1881 | amended | False | Negotiable Instruments Act, 1881 — Section 92. 92. Dishonour by non-payment.—A promissory 
+    5 Section 25, Payment and Settlement Systems Act, 2007 |  | False | Payment and Settlement Systems Act, 2007 — Section 25. his account is insufficient to effe
+Q: time limit to reply to an RTI application
+    1 Section 332, Income-tax Act, 2025 |  | False | Income-tax Act, 2025 — Section 332. on receipt of such application, follow the procedure p
+    2 Section 253, Companies Act, 2013 |  | False | Companies Act, 2013 — Section 253. no such determination shall be made in respect of an ap
+    3 Section 11, Fugitive Economic Offenders Act, 2018 |  | False | Fugitive Economic Offenders Act, 2018 — Section 11. 11. Procedure for hearing application.
+    4 Section 290, Bharatiya Nagarik Suraksha Sanhita, 2023 |  | False | Bharatiya Nagarik Suraksha Sanhita, 2023 — Section 290. 290. Application for plea bargaini
+    5 Section 290, Bharatiya Nagarik Suraksha Sanhita, 2023 |  | False | Bharatiya Nagarik Suraksha Sanhita, 2023 — Section 290. accused appear on the date fixed u
+Q: what information is exempt from disclosure under RTI
+    1 Section 10, Right to Information Act, 2005 | amended | False | Right to Information Act, 2005 — Section 10. 10. Severability.—(1) Where a request for acc
+    2 Section 8, Right to Information Act, 2005 | amended | False | Right to Information Act, 2005 — Section 8. 8. Exemption from disclosure of information.—(
+    3 Section 8, Whistle Blowers Protection Act, 2011 |  | False | Whistle Blowers Protection Act, 2011 — Section 8. Whistle Blowers Protection Act, 2011 8. 
+    4 Section 14D, Insurance Regulatory and Development Authority  |  | False | Insurance Regulatory and Development Authority Act, 1999 — Section 14D. 14D. Disclosure of
+    5 Section 124, Occupational Safety, Health and Working Conditi |  | False | Occupational Safety, Health and Working Conditions Code, 2020 — Section 124. 124. General 
+versions archived: 1 | s.138 old text said one year: True
+done

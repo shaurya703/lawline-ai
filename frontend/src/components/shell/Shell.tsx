@@ -97,8 +97,8 @@ function OfflineBanner() {
   );
 }
 
-const SHORTCUTS = [["⌘ K", "Search and jump"], ["?", "This list"], ["g h", "Overview"], ["g c", "Counsel"], ["g p", "Provision Explorer"], ["g t", "IPC → BNS Bridge"], ["g a", "Argument Arena"], ["g l", "Retrieval Lab"], ["g f", "Case Files"], ["g s", "Settings"], ["m", "Microphone (Counsel)"], ["1 – 4", "Answer (Bar Exam Trainer)"], ["esc", "Close a panel"]];
-const GOTO: Record<string, string> = { c: "/app/counsel", h: "/app", f: "/app/files", t: "/app/transition", a: "/app/arena", p: "/app/provisions", l: "/app/lab", s: "/app/settings" };
+const SHORTCUTS = [["⌘ K", "Search and jump"], ["?", "This list"], ["g h", "Overview"], ["g c", "Counsel"], ["g p", "Provision Explorer"], ["g t", "IPC → BNS Bridge"], ["g a", "Argument Arena"], ["g l", "Retrieval Lab"], ["g f", "Case Files"], ["g u", "Law updates"], ["g s", "Settings"], ["m", "Microphone (Counsel)"], ["1 – 4", "Answer (Bar Exam Trainer)"], ["esc", "Close a panel"]];
+const GOTO: Record<string, string> = { c: "/app/counsel", h: "/app", f: "/app/files", t: "/app/transition", a: "/app/arena", p: "/app/provisions", l: "/app/lab", s: "/app/settings", u: "/app/updates" };
 
 function Sidebar({ path, onShortcuts }: { path: string; onShortcuts: () => void }) {
   const open = navState.use(s => s.open); const current = groupOf(path)?.id;

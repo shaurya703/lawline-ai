@@ -16,8 +16,8 @@ const top = benchmark.systems[benchmark.systems.length - 1];
 const FIGURES: [string, string][] = [[num(corpus.provisions), "statutory provisions"], [num(corpus.judgments), "judgments"], [num(benchmark.queries), "held-out benchmark queries"], [f3(top.r5), "macro Recall@5"]];
 const RESULTS: [string, string, string, string, boolean][] = benchmark.systems.map((s, i, all) => [s.system, f3(s.r1), f3(s.r5), f3(s.ndcg), i === all.length - 1]);
 const NOTES: [string, string][] = [
-  ["Fine-tuning", `Recall@5 on IPC fact-pattern to section retrieval rises from ${(finetune.ipc_facts.base ?? 0).toFixed(2)} to ${f3(finetune.ipc_facts.ft)}, and on BNS questions from ${(finetune.bns_qa.base ?? 0).toFixed(2)} to ${(finetune.bns_qa.ft ?? 0).toFixed(2)}, on sections the model never saw.`],
-  ...(answers ? [["Grounding", `Bar-exam (AIBE) accuracy rises from ${pct(answers.closed_book, 1)} closed-book to ${pct(answers.with_retrieval, 1)} with retrieval. Judged faithfulness is ${answers.faithfulness.toFixed(1)} out of 2, and ${pct(answers.gold_cited)} of answers cite the gold provision.${answers.corpus !== corpus.version ? ` Measured on the ${answers.corpus} corpus and not re-run since.` : ""}`] as [string, string]] : []),
+  ["Fine-tuning", `Recall@5 on IPC fact-pattern to section retrieval rises from ${(finetune.ipc_facts.base ?? 0).toFixed(2)} to ${f3(finetune.ipc_facts.ft)}, and on BNS questions from ${(finetune.bns_qa.base ?? 0).toFixed(2)} to ${(finetune.bns_qa.ft ?? 0).toFixed(2)}; the BNS test sections were held out of training, the IPC test cases were held out but their sections were not.`],
+  ...(answers ? [["Grounding", `Bar-exam (AIBE) accuracy rises from ${pct(answers.closed_book, 1)} closed-book to ${pct(answers.with_retrieval, 1)} with retrieval. Judged faithfulness is ${answers.faithfulness.toFixed(1)} out of 2 on the strict passage-only answer route (Counsel chat may also add marked general notes), and ${pct(answers.gold_cited)} of answers cite the gold provision.${answers.corpus !== corpus.version ? ` Measured on the ${answers.corpus} corpus and not re-run since.` : ""}`] as [string, string]] : []),
   ...(landmark ? [["Case law", `On ${landmark.questions} doctrinal questions, the Supreme Court judgment that settles the point is among the first five documents retrieved for ${pct(landmark.hit5)}. Each of those judgments was added by name when the corpus was expanded; before that the figure was ${pct(landmark.v1_hit5)}.${top.v1 ? ` The larger corpus cost ${((top.v1.r5 - top.r5) * 100).toFixed(1)} points of macro Recall@5 on the benchmark.` : ""}`] as [string, string]] : []),
   ["Latency", `On a laptop, median per query: embedding ${lat.embed} ms, FAISS ${lat.faiss} ms, BM25 ${lat.bm25} ms, graph lookup ${lat.graph} ms, reranking about ${((lat.rerank ?? 0) / 1000).toFixed(2)} s.`],
 ];
@@ -41,7 +41,7 @@ export default function Landing() {
         <div>
           <p className="text-[13px] text-ink-3">Legal research assistant for Indian law</p>
           <h1 className="mt-4 font-serif text-[44px] font-medium leading-[1.05] tracking-[-0.02em] text-ink sm:text-[58px]">Indian law, answered from the text.</h1>
-          <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-ink-2">Ask in plain language. LawLine retrieves the governing provisions and judgments, answers only from them, and shows every passage it relied on.</p>
+          <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-ink-2">Ask in plain language. LawLine retrieves the governing provisions and judgments, answers from them with a numbered citation for each point, and shows every passage it retrieved. Background the passages do not cover is marked as a general note.</p>
           <form className="mt-8 flex max-w-xl gap-2" onSubmit={e => { e.preventDefault(); ask(q); }}>
             <input value={q} onChange={e => setQ(e.target.value)} aria-label="Ask a legal question" placeholder="Ask a legal question…" className="h-12 w-full rounded-md border border-line-strong bg-surface px-4 text-[15px] placeholder:text-ink-3 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15" />
             <button type="submit" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-md bg-ink px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#2b2f38]">Ask <ArrowRight className="h-4 w-4" aria-hidden /></button>
@@ -57,7 +57,7 @@ export default function Landing() {
             <p>This is Section 103 of the Bharatiya Nyaya Sanhita, 2023, which replaced Section 302 of the Indian Penal Code for offences committed from 1 July 2024 <span className="cite">[1]</span> <span className="cite">[2]</span>.</p>
           </div>
           <div className="mt-4 border-t border-line pt-4">
-            <div className="flex items-center gap-2"><span className="rounded bg-accent-soft px-1.5 font-mono text-[11px] font-medium leading-5 text-accent">[1]</span><span className="text-[13px] font-semibold">Bharatiya Nyaya Sanhita, 2023 · Section 103</span></div>
+            <div className="flex items-center gap-2"><span className="rounded bg-accent-soft px-1.5 font-mono text-[11px] font-medium leading-5 text-accent">[1]</span><span className="text-[13px] font-semibold">Bharatiya Nyaya Sanhita, 2023 · Section 103(1)</span></div>
             <p className="statute-sm mt-1.5">Whoever commits murder shall be punished with death or imprisonment for life, and shall also be liable to fine.</p>
           </div>
         </figure>
@@ -71,7 +71,7 @@ export default function Landing() {
 
       <section id="method" className="mx-auto max-w-[1120px] scroll-mt-8 px-6 py-20">
         <h2 className="font-serif text-[32px] font-medium tracking-[-0.01em] text-ink">How an answer is built</h2>
-        <p className="mt-2 max-w-[64ch] text-[16px] text-ink-2">Three retrievers nominate passages, their rankings are fused and re-scored, and the model may only write what those passages support.</p>
+        <p className="mt-2 max-w-[64ch] text-[16px] text-ink-2">Three retrievers nominate passages, their rankings are fused and re-scored, and the model answers from those passages, citing each by number.</p>
         <div className="mt-8"><Pipeline /></div>
       </section>
 

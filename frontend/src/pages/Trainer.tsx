@@ -55,7 +55,7 @@ export default function Trainer() {
       {done && qs && (<>
         <StatStrip>
           <Stat label="Score" value={`${score} / ${qs.length}`} sub={pct >= 0.8 ? "Outstanding" : pct >= 0.6 ? "Comfortably above the pass mark" : pct >= 0.45 ? "Around the pass mark" : "Below the pass mark"} />
-          <Stat label="Accuracy" value={`${Math.round(100 * pct)}%`} sub="AIBE pass mark is about 45%" />
+          <Stat label="Accuracy" value={`${Math.round(100 * pct)}%`} sub="The AIBE pass mark is 45% for general candidates, 40% for SC, ST and PwD" />
           <Stat label="LawLine on this bank" value={aibe ? `${Math.round(aibe.rag_acc * 100)}%` : "…"} sub={aibe ? `retrieval-augmented, n = ${aibe.n}${measuredOn(st.data)}` : " "} />
           <Stat label="Best in this browser" value={best} sub="questions correct in one set" />
         </StatStrip>
