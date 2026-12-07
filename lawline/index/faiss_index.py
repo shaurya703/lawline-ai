@@ -40,6 +40,25 @@ class FaissIndex:
             scores, idxs = self.index.search(q, min(k, len(self.ids)))
         return [[(self.ids[j], float(s)) for j, s in zip(row_i, row_s) if j >= 0] for row_i, row_s in zip(idxs, scores)]
 
+    def remove(self, rows) -> int:
+        """Drop the vectors at these positions. An IndexFlat closes the gaps in order, so `ids` is compacted the same way."""
+        rows = np.unique(np.asarray(list(rows), dtype="int64"))
+        if not len(rows):
+            return 0
+        n = int(self.index.remove_ids(faiss.IDSelectorBatch(rows)))
+        gone = set(rows.tolist())
+        self.ids = [c for i, c in enumerate(self.ids) if i not in gone]
+        if n != len(gone) or self.index.ntotal != len(self.ids):
+            raise ValueError(f"asked to remove {len(gone)} vectors, faiss removed {n}")
+        return n
+
+    def add(self, chunk_ids: list[str], embeddings: np.ndarray) -> None:
+        if len(chunk_ids) != embeddings.shape[0]:
+            raise ValueError("ids / embeddings length mismatch")
+        if len(chunk_ids):
+            self.index.add(np.ascontiguousarray(embeddings, dtype="float32"))
+            self.ids.extend(chunk_ids)
+
     def save(self, path: Path):
         path = Path(path); path.mkdir(parents=True, exist_ok=True)
         faiss.write_index(self.index, str(path / "index.faiss"))

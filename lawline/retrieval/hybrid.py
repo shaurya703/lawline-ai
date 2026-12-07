@@ -14,6 +14,7 @@ from ..index.bm25_index import BM25Index
 from ..index.knowledge_graph import LegalKG
 from .fusion import rrf
 from .reranker import get_reranker
+from ..updates.status import passage_meta
 
 
 @dataclass
@@ -22,6 +23,7 @@ class RetrievedPassage:
     score: float
     sources: list[str]            # which retrievers surfaced it
     rank: int
+    meta: dict = field(default_factory=dict)    # `status` when the provision is not in force, `updated` when it came through an update
 
 
 @dataclass
@@ -34,13 +36,27 @@ class RetrievalResult:
 
 class HybridRetriever:
     def __init__(self, index_dir: Path = INDEX_DIR, faiss_tag: str = "base", embed_model: str = BASE_EMBEDDING_MODEL,
-                 chunks: list[Chunk] | None = None, load_reranker: bool = True):
+                 chunks: list[Chunk] | None = None, load_reranker: bool = True, overlay=None):
+        """overlay: None serves the base corpus as built (what every evaluation measures). "auto" also applies the
+        generation of updates this installation has promoted, a path applies that generation (lawline.updates)."""
         self.chunks = chunks or load_chunks(CHUNKS_PATH)
-        self.by_id = {c.chunk_id: c for c in self.chunks}
         self.embedder = get_embedder(embed_model)
         self.faiss = FaissIndex.load(index_dir / f"faiss_{faiss_tag}")
-        self.bm25 = BM25Index.load(index_dir / "bm25")
-        self.kg = LegalKG.load(index_dir / "kg")
+        self.overlay, self.updated = None, {}
+        ov = None
+        if overlay:
+            from ..updates.overlay import Overlay, base_fingerprint
+            ov = Overlay.resolve(overlay)
+            why = ov.mismatch(base_fingerprint(self.chunks), faiss_tag, embed_model, self.embedder.dim) if ov else None
+            if why:                                                          # serve the base rather than a mixture
+                logging.getLogger("lawline").warning("updates in %s are not applied: %s", ov.dir, why)
+                ov = None
+        if ov:
+            self.chunks = ov.merge(self.chunks, self.faiss)                  # hides superseded wordings, adds the new documents
+            self.overlay, self.updated = ov.manifest, ov.updated()
+        self.by_id = {c.chunk_id: c for c in self.chunks}
+        self.bm25 = BM25Index.load((ov.dir if ov else index_dir) / "bm25")
+        self.kg = LegalKG.load((ov.dir if ov else index_dir) / "kg")
         self.reranker = get_reranker() if load_reranker else None
         self._type_masks: dict[tuple, tuple] = {}
         self.doc_types = frozenset(c.doc_type for c in self.chunks)          # the only values a doc_types filter can name
@@ -92,7 +108,19 @@ class HybridRetriever:
             qv = self.embedder.encode_queries([query])
             timings["embed"] = (time.perf_counter() - t) * 1000
             t = time.perf_counter()
-            rankings["faiss"] = self.faiss.search(qv, cfg.top_k_each, allowed=fa_allowed)[0]
+            if route == "narrative" and not types and {"statute", "case"} <= self.doc_types:
+                # A long narrative with no scope chosen may be a fact pattern (the user wants the provisions that
+                # apply) or the facts of a case (the user wants the judgment). One list over everything answers only
+                # the second: thousands of judgments read like any narrative and crowd every provision out. So the
+                # provisions and the judgments are ranked separately and returned alternately, a provision first.
+                # A caller who names a scope gets that scope; the benchmark's fact-pattern task is scored that way
+                # (its gold label names statutes), which the Retrieval Lab's "Statutes" scope reproduces.
+                s = self.faiss.search(qv, cfg.top_k_each, allowed=self.type_masks(("statute",))[1])[0]
+                c = self.faiss.search(qv, cfg.top_k_each, allowed=self.type_masks(("case",))[1])[0]
+                rankings["faiss"] = [x for pair in zip(s, c) for x in pair] + s[len(c):] + c[len(s):]
+                timings["mixed"] = 1.0
+            else:
+                rankings["faiss"] = self.faiss.search(qv, cfg.top_k_each, allowed=fa_allowed)[0]
             timings["faiss"] = (time.perf_counter() - t) * 1000
         if cfg.use_bm25:
             t = time.perf_counter()
@@ -131,5 +159,5 @@ class HybridRetriever:
             if top_cid in self.by_id and not any(c.split("#c")[0] == top_doc for c, _ in final):
                 final = final[:max(0, cfg.final_k - 1)] + [(top_cid, rankings["kg"][0][1])]
                 src.setdefault(top_cid, []).append("kg-slot")
-        passages = [RetrievedPassage(self.by_id[cid], float(s), src.get(cid, []), i + 1) for i, (cid, s) in enumerate(final)]
+        passages = [RetrievedPassage(self.by_id[cid], float(s), src.get(cid, []), i + 1, passage_meta(self.by_id[cid], self.updated)) for i, (cid, s) in enumerate(final)]
         return RetrievalResult(passages, timings, {k: [c for c, _ in v] for k, v in rankings.items()}, [c for c, _ in fused])
