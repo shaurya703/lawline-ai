@@ -36,7 +36,7 @@ its passage came from. The application shows this on its Law updates page.
 | High Court judgments | the dataset file as downloaded in November 2026 |
 
 What has changed since a snapshot is handled in two ways. Acts repealed or struck down are recorded in a register
-(`lawline/updates/act_status.json`: 85 entries, each with the source it was checked against), and every passage
+(`lawline/updates/act_status.json`: 88 entries, each with the source it was checked against), and every passage
 from such an Act is labelled wherever it is shown or handed to the language model. New judgments and new Acts are
 taken in by the update mechanism (`docs/UPDATES.md`). Amendments made to single sections of other Acts after the
 snapshot are not in the corpus unless entered through that mechanism.
