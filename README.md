@@ -11,29 +11,52 @@ The corpus holds the provisions of about a thousand central Acts and judgments o
 every year from 1950 to 2025) and of all 25 High Courts; the counts are under Results. Sources and selection rules:
 `docs/DATA_SOURCES.md`.
 
+The corpus is kept current without being rebuilt: new Supreme Court reports are taken in on a schedule, new central
+Acts are prepared from India Code for a person to approve, repealed law stays searchable and is labelled as
+repealed once the repeal is in the register (88 entries so far), and every update must pass the benchmark before it
+is served (`docs/UPDATES.md`).
+
 ```
 lawline/
-  data/        ingest.py (corpus build), expand.py (v2: more judgments, completed Acts), constitution.py, chunking.py, schema.py
+  data/        ingest.py (corpus build), expand.py (v2: more judgments, completed Acts), constitution.py, chunking.py, schema.py,
+               quality.py (reads a section's number from its own heading when the source mislabelled it)
+  updates/     keeping the corpus current: sources.py (Supreme Court open data, India Code, statute datasets, approved inbox),
+               overlay.py (updates stored beside the frozen base), pipeline.py (check, fetch, diff, build, promote, approve,
+               rollback), gate.py (benchmark regression check), status.py + act_status.json (what is not in force), drill.py
   index/       embedder.py, faiss_index.py, bm25_index.py, knowledge_graph.py
   retrieval/   fusion.py (RRF), reranker.py, hybrid.py
   generation/  llm.py (Gemini / Groq / extractive fallback), prompts.py
   engine.py    QueryEngine (retrieve → prompt → generate → citations)
-  api.py, api_ext.py, api_features.py   FastAPI routes  ·  ratelimit.py   request budget for the LLM routes
+  api.py, api_ext.py, api_features.py, api_updates.py   FastAPI routes  ·  ratelimit.py   request budget for the LLM routes
   ui/          Streamlit pages (entry point: app.py in the repo root)
   bootstrap.py fetches the prebuilt indices and model from the assets dataset
   eval/        gold.py, metrics.py, run_ablation.py, landmark_eval.py, chunk_sweep.py, answer_eval.py, plots.py
   training/    train_biencoder.py
-scripts/       build_indices.py, run_api.sh, run_ui.sh, modal_app.py (API on Modal), deploy_space.py (UI on a Hugging Face Space)
+scripts/       build_indices.py, run_api.sh, run_ui.sh, install_update_schedule.sh (daily update job), modal_app.py (API on Modal),
+               deploy_space.py (UI on a Hugging Face Space)
 tests/         unit + API tests (no network / indices needed)
 ```
 
 ## React front-end (`frontend/`)
-A landing page and a 22-route application. Nineteen modules are grouped by the job they do: **Ask & learn** (Counsel, Rights Guides, Offence Lookup, Glossary, Bar Exam Trainer), **Statutes** (Provision Explorer, IPC → BNS Bridge, Compare Provisions, Knowledge Graph, Limitation Clock), **Documents** (Document Analyzer, Judgment Summarizer, Case Timeline, Argument Arena, Citation Verifier, Drafting Studio) and **Evaluation** (Retrieval Lab, Analytics, Methodology), plus Overview, Case Files and Settings. Vite 6 · React 19 · TypeScript · Tailwind v4 · Plotly · react-force-graph-3d.
+A landing page and a 23-route application. Nineteen modules are grouped by the job they do: **Ask & learn** (Counsel, Rights Guides, Offence Lookup, Glossary, Bar Exam Trainer), **Statutes** (Provision Explorer, IPC → BNS Bridge, Compare Provisions, Knowledge Graph, Limitation Clock), **Documents** (Document Analyzer, Judgment Summarizer, Case Timeline, Argument Arena, Citation Verifier, Drafting Studio) and **Evaluation** (Retrieval Lab, Analytics, Methodology), plus Overview, Case Files, Law updates and Settings. Vite 6 · React 19 · TypeScript · Tailwind v4 · Plotly · react-force-graph-3d.
 ```bash
-LAWLINE_FAISS_TAG=ft LAWLINE_EMBED_MODEL=outputs/models/lawline-bge-small-legal scripts/run_api.sh   # backend :8000 (lawline/api.py + api_ext.py)
-cd frontend && npm install && npm run dev                                                         # http://localhost:5173
+scripts/run_api.sh                            # backend :8000; serves the fine-tuned index when it is on disk (GET /health says which)
+cd frontend && npm install && npm run dev     # http://localhost:5173
 ```
 Design system: `.claude/skills/frontend-design/SKILL.md` and `design-system/lawline-ai/MASTER.md`.
+
+## Keeping the corpus current
+```bash
+python -m lawline.updates status                 # what is served, each source, when it is next due
+python -m lawline.updates run --due              # new judgments are taken in; new Acts are prepared for approval
+python -m lawline.updates pending                # statute changes waiting for a person
+python -m lawline.updates approve NAME --by WHO  # then: python -m lawline.updates run --source inbox
+python -m lawline.updates rollback               # serve the previous generation again
+python -m lawline.updates drill                  # rehearse a statute change end to end; touches nothing live
+scripts/install_update_schedule.sh --print       # the daily job (launchd on macOS, cron on Linux)
+```
+Updates are stored beside the base corpus (`data/updates/`), so the benchmark figures below stay true of the corpus
+they were measured on. Design, the runs made so far and the limits: `docs/UPDATES.md`.
 
 ## Quick start
 To run the app without rebuilding anything, fetch the prebuilt chunks, indices and fine-tuned encoder from the
@@ -46,7 +69,8 @@ python -m lawline.data.ingest             # raw datasets -> data/processed/corpu
 python -m lawline.data.expand             # optional: add Supreme Court 1950-2025, 25 High Courts and missing sections of key Acts
 python scripts/build_indices.py           # chunks, BM25, knowledge graph, FAISS (base embeddings)
 python -m lawline.eval.gold               # frozen gold sets + training pairs
-python -m lawline.training.train_biencoder            # fine-tune retriever -> outputs/models/lawline-bge-small-legal
+python -m lawline.training.train_biencoder --from-prepared --epochs 1 --batch 16 --lr 5e-5 --seq-len 128 --freeze-layers 6 --device cpu
+                                          # fine-tune retriever -> outputs/models/lawline-bge-small-legal (the settings the shipped encoder was trained with)
 python scripts/build_indices.py --skip-chunks --only faiss --tag ft --embed-model outputs/models/lawline-bge-small-legal
 python -m lawline.eval.run_ablation --tag base        # retrieval ablation (base embeddings)
 python -m lawline.eval.run_ablation --tag ft --embed-model outputs/models/lawline-bge-small-legal
@@ -90,7 +114,9 @@ judgment (never named in the question), that judgment is among the first five do
 against 4 % on v1, which held 3 of the judgments. Every target was added to v2 by name, so this shows that an added judgment
 can be found from a plain question; it does not measure how much case law is covered (`lawline/eval/landmark_eval.py`).
 
-Fine-tuning lifts IPC fact-pattern→section retrieval from 0.00 to 0.315 R@5 and BNS-QA from 0.29 to 0.65 on unseen sections.
+Fine-tuning lifts IPC fact-pattern→section retrieval from 0.00 to 0.315 R@5 on held-out cases, and BNS-QA from 0.29 to 0.65 on held-out sections.
+The IPC task is close to closed-set classification (111 distinct gold sections over 235 training labels): a TF-IDF classifier trained on the same
+12,000 facts reaches 0.677 R@5 there, and the retriever's case is the open domain of 39,383 provisions (`docs/EVALUATION_NOTES.md`).
 Grounding raises AIBE accuracy from 64.7 % to 68.0 % (n = 150) and judged faithfulness to 2.0/2 with 75 % of answers citing the gold provision (measured on v1, not re-run on v2).
 Retrieval latency on a laptop (median): embed 5 ms · FAISS 4 ms · BM25 4 ms · KG 1 ms · reranker ≈ 0.15 s.
 
