@@ -27,6 +27,7 @@ scored as the dense rows of the published ablation are. The harness first replay
 | e5-small-v2 | general-purpose retrieval, 33 M parameters | 0.395 | 0.775 | 0.000 | 0.867 | 0.509 | 0.356 |
 | bge-small-en-v1.5, off the shelf | bge-small off the shelf (33 M parameters), the encoder the project started from | 0.293 | 0.734 | 0.000 | 0.862 | 0.472 | 0.358 |
 | all-MiniLM-L6-v2 | general-purpose, 22 M parameters | 0.130 | 0.503 | 0.000 | 0.792 | 0.356 | 0.225 |
+| InLegalBERT | BERT pre-trained on Indian legal text, 110 M parameters, mean-pooled (not trained for retrieval) | 0.050 | 0.185 | 0.000 | 0.413 | 0.162 | 0.088 |
 
 These are single retrievers. The full LawLine system (fine-tuned dense + BM25 + knowledge graph, fused, re-ranked, routed) scores 0.694 offline.
 
@@ -45,7 +46,9 @@ columns give LawLine's score on exactly those questions.
 | gemini 3.5 flash | 0.182 (n=11) | 0.636 (n=11) | 0.667 (n=3) | 1.000 (n=3) | 0.689 (n=3) | 2.3 % of 43 | alone 100.0 % (n=3) |
 | gemini 3.5 flash lite | 0.159 (n=63) | 0.159 (n=63) | 0.889 (n=63) | 0.937 (n=63) | 0.433 | 2.1 % of 284 | alone 52.4 % (n=63); with LawLine passages 54.0 % (n=63) |
 | gemini 3.6 flash | 0.100 (n=10) | 0.600 (n=10) | 0.750 (n=4) | 1.000 (n=4) | 0.717 (n=4) | 2.4 % of 42 | alone 100.0 % (n=4) |
-| gemma 4 31b it | 0.175 (n=40) | 0.225 (n=40) | 0.800 (n=40) | 0.850 (n=40) | 0.464 (n=38) | 2.9 % of 209 | alone 63.4 % (n=41) |
+| gemma 4 31b it | 0.175 (n=40) | 0.225 (n=40) | 0.800 (n=40) | 0.850 (n=40) | 0.464 (n=38) | 2.9 % of 210 | alone 63.4 % (n=41) |
+| Qwen2.5 3B Instruct (open model, run on this machine) | 0.000 | 0.000 | 0.110 | 0.120 | 0.017 | 5.7 % of 53 | alone 44.0 % (n=150) |
+| Phi 3.5 mini instruct (open model, run on this machine) | 0.000 | 0.000 | 0.370 | 0.400 | 0.065 | 14.7 % of 258 | alone 42.7 % (n=150) |
 
 LawLine on exactly the questions each model answered (right provision in five for BNS and Constitution, recall@5 for IPC facts):
 
@@ -55,10 +58,14 @@ LawLine on exactly the questions each model answered (right provision in five fo
 - against gemini 3.5 flash lite: BNS 0.683 (n=63), Constitution 0.937 (n=63), IPC facts 0.318
 - against gemini 3.6 flash: BNS 0.600 (n=10), Constitution 0.750 (n=4), IPC facts 0.375 (n=4)
 - against gemma 4 31b it: BNS 0.675 (n=40), Constitution 0.950 (n=40), IPC facts 0.268 (n=38)
+- against Qwen2.5 3B Instruct (open model, run on this machine): BNS 0.710, Constitution 0.930, IPC facts 0.318
+- against Phi 3.5 mini instruct (open model, run on this machine): BNS 0.710, Constitution 0.930, IPC facts 0.318
 
 How to read it. The models had no access to any text; LawLine retrieved from its corpus. "Do not exist" counts named provisions of the five complete codes
-(IPC, BNS, BNSS, BSA, Constitution) whose section number is not in that code. Only models reachable with the project's one free-tier key could be run; models of
-other vendors need their own keys (`--models groq:… openai:…`).
+(IPC, BNS, BNSS, BSA, Constitution) whose section number is not in that code. The hosted models are those reachable with the project's one free-tier key;
+two small open models were run on the project laptop (`--models local:<Hugging Face id>`), with the same prompts and no quota. Hosted models of other
+vendors need their own keys (`--models groq:… openai:…`). A reply that is a single object, or objects without the enclosing list, is read pair by pair,
+so the form of a reply does not decide its score.
 
 ## 4. Evidence around the published figures
 

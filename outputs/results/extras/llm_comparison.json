@@ -335,7 +335,7 @@
      "recall_at_5": 0.268
     }
    },
-   "provisions_named_in_the_complete_codes": 209,
+   "provisions_named_in_the_complete_codes": 210,
    "of_which_do_not_exist": 6,
    "nonexistent_share": 0.029,
    "acts_named_that_the_corpus_does_not_hold": 4,
@@ -345,6 +345,110 @@
     "accuracy": 0.634
    },
    "median_seconds_per_reply": 37.44
+  },
+  "local_Qwen_Qwen2.5_3B_Instruct": {
+   "identify": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.0,
+     "right_in_five": 0.0,
+     "recall_at_5": 0.0
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.11,
+     "right_in_five": 0.12,
+     "recall_at_5": 0.12
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.017,
+     "right_in_five": 0.017,
+     "recall_at_5": 0.017
+    }
+   },
+   "lawline_on_the_same_questions": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.42,
+     "right_in_five": 0.71,
+     "recall_at_5": 0.71
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.74,
+     "right_in_five": 0.93,
+     "recall_at_5": 0.887
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.317,
+     "right_in_five": 0.45,
+     "recall_at_5": 0.318
+    }
+   },
+   "provisions_named_in_the_complete_codes": 53,
+   "of_which_do_not_exist": 3,
+   "nonexistent_share": 0.057,
+   "acts_named_that_the_corpus_does_not_hold": 79,
+   "aibe": {
+    "n": 150,
+    "correct": 66,
+    "accuracy": 0.44
+   },
+   "median_seconds_per_reply": 1.63
+  },
+  "local_microsoft_Phi_3.5_mini_instruct": {
+   "identify": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.0,
+     "right_in_five": 0.0,
+     "recall_at_5": 0.0
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.37,
+     "right_in_five": 0.4,
+     "recall_at_5": 0.37
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.033,
+     "right_in_five": 0.083,
+     "recall_at_5": 0.065
+    }
+   },
+   "lawline_on_the_same_questions": {
+    "bns_qa": {
+     "n": 100,
+     "first_is_right": 0.42,
+     "right_in_five": 0.71,
+     "recall_at_5": 0.71
+    },
+    "const_qa": {
+     "n": 100,
+     "first_is_right": 0.74,
+     "right_in_five": 0.93,
+     "recall_at_5": 0.887
+    },
+    "ipc_facts": {
+     "n": 60,
+     "first_is_right": 0.317,
+     "right_in_five": 0.45,
+     "recall_at_5": 0.318
+    }
+   },
+   "provisions_named_in_the_complete_codes": 258,
+   "of_which_do_not_exist": 38,
+   "nonexistent_share": 0.147,
+   "acts_named_that_the_corpus_does_not_hold": 136,
+   "aibe": {
+    "n": 150,
+    "correct": 64,
+    "accuracy": 0.427
+   },
+   "median_seconds_per_reply": 3.96
   }
  }
 }

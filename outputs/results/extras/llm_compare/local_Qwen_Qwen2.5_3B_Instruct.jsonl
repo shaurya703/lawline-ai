@@ -1,0 +1,410 @@
+{"task": "identify:bns_qa", "qid": "bns_337", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"177(2)(b)\"}", "seconds": 5.79}
+{"task": "identify:const_qa", "qid": "const_51", "raw": "{\"act\": \"Judges' Conduct Act, 1986\", \"section\": \"3\"}", "seconds": 1.67}
+{"task": "identify:ipc_facts", "qid": "ipc_75a4fc2fb62f", "raw": "{\"act\": \"Cr.P.C.\", \"section\": \"438(2)\"}", "seconds": 1.64}
+{"task": "aibe", "qid": "aibe_0", "raw": "d", "seconds": 0.55}
+{"task": "identify:bns_qa", "qid": "bns_366", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"354(2)}\" }", "seconds": 2.37}
+{"task": "identify:const_qa", "qid": "const_80", "raw": "{\"act\": \"The Code of Civil Procedure, 1908\", \"section\": \"109\"}", "seconds": 1.81}
+{"task": "identify:ipc_facts", "qid": "ipc_0e1e0b38bd69", "raw": "{\"act\": \"The Arms Act, 1899\", \"section\": \"27\"}", "seconds": 1.78}
+{"task": "aibe", "qid": "aibe_1", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_27", "raw": "{\"act\": \"The Indian Evidence Act, 1872\", \"section\": \"Section 3\"}, {\"act\": \"The Indian Contract Act, 1872\", \"section\": \"Section 34\"}", "seconds": 3.39}
+{"task": "identify:const_qa", "qid": "const_5", "raw": "{\"act\": \"Constitution (Fourth Amendment) Act, 1971\", \"section\": \"3\"}", "seconds": 1.82}
+{"task": "identify:ipc_facts", "qid": "ipc_64a1679c3809", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 186\"}", "seconds": 1.62}
+{"task": "aibe", "qid": "aibe_2", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_310", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (45 of 1974), section 280\"}", "seconds": 2.28}
+{"task": "identify:const_qa", "qid": "const_67", "raw": "{\"act\": \"The Companies Act, 2013, 2013\"}", "seconds": 1.89}
+{"task": "identify:ipc_facts", "qid": "ipc_902808f9f7d5", "raw": "{\"act\": \"Cr.PC\", \"section\": \"438(2)\"}", "seconds": 1.63}
+{"task": "aibe", "qid": "aibe_3", "raw": "b", "seconds": 0.24}
+{"task": "identify:bns_qa", "qid": "bns_233", "raw": "{\"act\": \"The Hindu Minority and Guardianship Act, 1956\", \"section\": \"4\"}", "seconds": 1.8}
+{"task": "identify:const_qa", "qid": "const_101", "raw": "{\"act\": \"Tenth Schedule to the Constitution of India\"}", "seconds": 1.07}
+{"task": "identify:ipc_facts", "qid": "ipc_57c259b99ab4", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE]\"}", "seconds": 1.35}
+{"task": "aibe", "qid": "aibe_4", "raw": "b", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_305", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"167(2)(b)\"}", "seconds": 2.15}
+{"task": "identify:const_qa", "qid": "const_38", "raw": "{\"act\": \"The Administrative Staff College of India Act, 1964\", \"section\": \"3(2)(b)\"}", "seconds": 2.14}
+{"task": "identify:ipc_facts", "qid": "ipc_28c3ebdbddcb", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"23\"}", "seconds": 1.66}
+{"task": "aibe", "qid": "aibe_5", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_270", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (45 of 1974)\", \"section\": \"89\"}", "seconds": 2.35}
+{"task": "identify:const_qa", "qid": "const_82", "raw": "{\"act\": \"The Constitution of India\", \"section\": \"Article 236\"}", "seconds": 1.47}
+{"task": "identify:ipc_facts", "qid": "ipc_fcee072a131a", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 366\"}", "seconds": 1.51}
+{"task": "aibe", "qid": "aibe_6", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_218", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"482\"}", "seconds": 1.81}
+{"task": "identify:const_qa", "qid": "const_26", "raw": "{\"act\": \"The Sale of Goods Act, 1930\", \"section\": \"7\"}", "seconds": 1.68}
+{"task": "identify:ipc_facts", "qid": "ipc_d146c24d002f", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 3]}", "seconds": 1.5}
+{"task": "aibe", "qid": "aibe_7", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_163", "raw": "{\"act\": \"The Motor Vehicles Act, 1988\"}", "seconds": 1.21}
+{"task": "identify:const_qa", "qid": "const_61", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (29 of 1974), section 482\"}, {\"act\": \"Supreme Court (Miscellaneous) Orders, 1986, Order XXXIX\"}", "seconds": 3.84}
+{"task": "identify:ipc_facts", "qid": "ipc_12b3a5be7855", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 17\"}", "seconds": 1.56}
+{"task": "aibe", "qid": "aibe_8", "raw": "b", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_589", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (45 of 1974), Section 172(2)(c)\"}", "seconds": 2.62}
+{"task": "identify:const_qa", "qid": "const_108", "raw": "{\"act\": \"Article 244A of the Constitution of India\", \"section\": \"1\"}", "seconds": 1.67}
+{"task": "identify:ipc_facts", "qid": "ipc_5f9a4a958452", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"[STATUTE]\"}", "seconds": 1.96}
+{"task": "aibe", "qid": "aibe_9", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_296", "raw": "{\"act\": \"The Bombay Negotiable Instruments Act, 1881 (1 of 1881)\"}", "seconds": 1.94}
+{"task": "identify:const_qa", "qid": "const_48", "raw": "{\"act\": \"The Constitution (Eighty-eighth Amendment) Act, 2014\"}", "seconds": 1.62}
+{"task": "identify:ipc_facts", "qid": "ipc_338da48b473e", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 438(2)\"}", "seconds": 1.91}
+{"task": "aibe", "qid": "aibe_10", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_37", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974), s 304\"}>{\"act\": \"Indian Penal Code, 1860 (Act 25 of 1860), s 107\"}", "seconds": 4.5}
+{"task": "identify:const_qa", "qid": "const_0", "raw": "{\"act\": \"Representation of the People Act, 1950 (43 of 1950)\", \"section\": \"89(2)(b)\"}", "seconds": 2.68}
+{"task": "identify:ipc_facts", "qid": "ipc_e6f13285eead", "raw": "{\"act\": \"CrPC\", \"section\": \"505(2)(a)\"}\n{\"act\": \"CrPC\", \"section\": \"505(2)(b)\"}", "seconds": 3.04}
+{"task": "aibe", "qid": "aibe_11", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_125", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"509\"}", "seconds": 1.74}
+{"task": "identify:const_qa", "qid": "const_112", "raw": "{\"act\": \"The Constitution of India\", \"section\": \"Article 312\"}", "seconds": 1.46}
+{"task": "identify:ipc_facts", "qid": "ipc_e651c2a59df8", "raw": "{\"act\": \"Arms Act, 1956\", \"section\": \"26 and 27\"}", "seconds": 2.0}
+{"task": "aibe", "qid": "aibe_12", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_496", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974)\", \"section\": \"88\"}", "seconds": 2.47}
+{"task": "identify:const_qa", "qid": "const_22", "raw": "{\"act\": \"The Constitution (Forty-second Amendment) Act, 1976\", \"section\": \"3\"}", "seconds": 1.94}
+{"task": "identify:ipc_facts", "qid": "ipc_92a9a9ec8063", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 276(2)\"}", "seconds": 1.81}
+{"task": "aibe", "qid": "aibe_13", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_214", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (25 of 1974), s 283\"}", "seconds": 2.27}
+{"task": "identify:const_qa", "qid": "const_111", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"Article 29\"}", "seconds": 1.8}
+{"task": "identify:ipc_facts", "qid": "ipc_c108b785ee57", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 186}\"}\n{\"act\": \"Dowry Prohibition Act, 1960\", \"section\": \"4\"}", "seconds": 3.26}
+{"task": "aibe", "qid": "aibe_14", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_110", "raw": "{\"act\": \"The Hindu Marriage Act, 1955\", \"section\": \"9\"}", "seconds": 1.6}
+{"task": "identify:const_qa", "qid": "const_34", "raw": "{\"act\": \"The Finance Act, 1972 (43 of 1972)\"}", "seconds": 1.8}
+{"task": "identify:ipc_facts", "qid": "ipc_28296326c6d4", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 265B\"}>{\"act\": \"The Arms Act, 1959\", \"section\": \"27\"}", "seconds": 3.13}
+{"task": "aibe", "qid": "aibe_15", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_352", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (2 of 1974)\", \"section\": \"60(2)(b)\"}", "seconds": 2.61}
+{"task": "identify:const_qa", "qid": "const_21", "raw": "{\"act\": \"The Constitution (42nd Amendment) Act, 1976\", \"section\": \"434A\"}", "seconds": 2.14}
+{"task": "identify:ipc_facts", "qid": "ipc_e8a02397a130", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 265B\"}", "seconds": 1.77}
+{"task": "aibe", "qid": "aibe_16", "raw": "b", "seconds": 0.28}
+{"task": "identify:bns_qa", "qid": "bns_95", "raw": "{\"act\": \"The Banking Regulation Act, 1949, 1949\", \"section\": \"28(3)(b)\"}", "seconds": 2.42}
+{"task": "identify:const_qa", "qid": "const_18", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"Article 323\"}", "seconds": 1.87}
+{"task": "identify:ipc_facts", "qid": "ipc_01aa539e6795", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 276\"}", "seconds": 1.6}
+{"task": "aibe", "qid": "aibe_17", "raw": "a", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_176", "raw": "{\"act\": \"The Information Technology Act, 2000\", \"section\": \"69(1)(b)\"}", "seconds": 2.01}
+{"task": "identify:const_qa", "qid": "const_52", "raw": "{\"act\": \"The Constitution (Forty-second Amendment) Act, 1976\", \"section\": \"2\"}", "seconds": 1.93}
+{"task": "identify:ipc_facts", "qid": "ipc_e736d975de29", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"[STATUTE] 376\"}", "seconds": 2.17}
+{"task": "aibe", "qid": "aibe_18", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_34", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"392\"}", "seconds": 1.73}
+{"task": "identify:const_qa", "qid": "const_56", "raw": "{\"act\": \"The Constitution (Eighty-ninth Amendment) Act, 2014\", \"section\": \"368\"}>{\"section\": \"197(1)(b)\"}", "seconds": 3.02}
+{"task": "identify:ipc_facts", "qid": "ipc_46e9985d34b7", "raw": "{\"act\": \"Explosive Substances Act\", \"section\": \"3, 4, 5\"}", "seconds": 1.89}
+{"task": "aibe", "qid": "aibe_19", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_513", "raw": "{\"act\": \"The Indian Penal Code, 1860 section 153A\"}", "seconds": 1.6}
+{"task": "identify:const_qa", "qid": "const_68", "raw": "{\"act\": \"Constitution of India, 1950\"}", "seconds": 1.19}
+{"task": "identify:ipc_facts", "qid": "ipc_eb087f199bfd", "raw": "{\"act\": \"CrPC\", \"section\": \"438(2)\"}", "seconds": 1.55}
+{"task": "aibe", "qid": "aibe_20", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_500", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (45 of 1974), section 167\"}", "seconds": 2.27}
+{"task": "identify:const_qa", "qid": "const_106", "raw": "{\"act\": \"The Administrative Staff College of India Act, 1964\", \"section\": \"3(2)(b)\"}", "seconds": 2.14}
+{"task": "identify:ipc_facts", "qid": "ipc_e18fc1dd96d4", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 2}\"}", "seconds": 1.53}
+{"task": "aibe", "qid": "aibe_21", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_226", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"463\"}", "seconds": 1.73}
+{"task": "identify:const_qa", "qid": "const_41", "raw": "{\"act\": \"The Government of India Act 1935\", \"section\": \"47\"}>{\"act\": \"Constitution of India\", \"section\": \"163\"}>{\"section\": \"163\"}", "seconds": 3.36}
+{"task": "identify:ipc_facts", "qid": "ipc_b4468b1c51ec", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 5\"}", "seconds": 1.49}
+{"task": "aibe", "qid": "aibe_22", "raw": "c", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_334", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"264(2)(b)\"}", "seconds": 2.17}
+{"task": "identify:const_qa", "qid": "const_47", "raw": "{\"act\": \"The Constitution (Forty-second Amendment) Act, 1976\"}", "seconds": 1.53}
+{"task": "identify:ipc_facts", "qid": "ipc_2e2896fd7114", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 186]\"}", "seconds": 1.68}
+{"task": "aibe", "qid": "aibe_23", "raw": "b", "seconds": 0.24}
+{"task": "identify:bns_qa", "qid": "bns_426", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 52 of 1974)\", \"section\": \"208(2)\"}", "seconds": 2.75}
+{"task": "identify:const_qa", "qid": "const_29", "raw": "{\"act\": \"The President of India Act, 1950\", \"section\": \"48\"}", "seconds": 1.74}
+{"task": "identify:ipc_facts", "qid": "ipc_1cdf9cd65977", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[MASKED]\"}", "seconds": 1.47}
+{"task": "aibe", "qid": "aibe_24", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_313", "raw": "{\"act\": \"Theft Act, 1960\", \"section\": \"3\"}>{\"act\": \"Indian Penal Code, 1860\", \"section\": \"427\"}", "seconds": 3.04}
+{"task": "identify:const_qa", "qid": "const_95", "raw": "{\"act\": \"The Constitution (Forty-second Amendment) Act, 1976\", \"section\": \"Article 254\"}", "seconds": 2.2}
+{"task": "identify:ipc_facts", "qid": "ipc_813547c73c30", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 3/4\"}", "seconds": 1.62}
+{"task": "aibe", "qid": "aibe_25", "raw": "a", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_547", "raw": "{\"act\": \"The Indian Penal Code, 1860 section 302\"}", "seconds": 1.53}
+{"task": "identify:const_qa", "qid": "const_89", "raw": "{\"act\": \"Tamil Nadu Legislative Assembly (Qualification of Members and Conduct) Act, 1960\", \"section\": \"3\"}", "seconds": 2.27}
+{"task": "identify:ipc_facts", "qid": "ipc_f0a4d37828fa", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 3/4\"}>{\"act\": \"The Dowry Prohibition Act, 1960\", \"section\": \"3/4\"}", "seconds": 3.31}
+{"task": "aibe", "qid": "aibe_26", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_65", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (45 of 1974)\", \"section\": \"283\"}", "seconds": 2.41}
+{"task": "identify:const_qa", "qid": "const_23", "raw": "{\"act\": \"The Constitution (Eighty-third Amendment) Act, 2014\", \"section\": \"125(3)(b)\"}", "seconds": 2.42}
+{"task": "identify:ipc_facts", "qid": "ipc_6cb719ab8b15", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"438(2)\"}", "seconds": 1.63}
+{"task": "aibe", "qid": "aibe_27", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_494", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974)\", \"section\": \"88\"}", "seconds": 2.47}
+{"task": "identify:const_qa", "qid": "const_25", "raw": "{\"act\": \"The Constitution of India, 1950\"}", "seconds": 1.19}
+{"task": "identify:ipc_facts", "qid": "ipc_187a28e386b7", "raw": "{\"act\": \"Code of Criminal Procedure, 1973\", \"section\": \"438(2)\"}", "seconds": 2.1}
+{"task": "aibe", "qid": "aibe_28", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_433", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"107\"}", "seconds": 1.73}
+{"task": "identify:const_qa", "qid": "const_115", "raw": "{\"act\": \"The Supreme Court (Admissions to Practice) Act, 1968\", \"section\": \"4\"}", "seconds": 2.0}
+{"task": "identify:ipc_facts", "qid": "ipc_631888b33873", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE]\"}", "seconds": 1.44}
+{"task": "aibe", "qid": "aibe_29", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_495", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (2 of 1974)\", \"section\": \"28(1)(a)\"}", "seconds": 2.61}
+{"task": "identify:const_qa", "qid": "const_44", "raw": "{\"act\": \"The Public Servants (Conditions of Service) Act, 1960\", \"section\": \"3(2)(b)\"}", "seconds": 2.34}
+{"task": "identify:ipc_facts", "qid": "ipc_4bf49bdcaff3", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"156(3)\"}\n{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"173(2)\"}", "seconds": 4.11}
+{"task": "aibe", "qid": "aibe_30", "raw": "a", "seconds": 0.36}
+{"task": "identify:bns_qa", "qid": "bns_388", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (BNS 2023)\", \"section\": \"136\"}", "seconds": 2.34}
+{"task": "identify:const_qa", "qid": "const_99", "raw": "{\"act\": \"Article 231 of the Constitution of India\"}", "seconds": 1.19}
+{"task": "identify:ipc_facts", "qid": "ipc_d12d5db2cc4c", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 27\"}", "seconds": 1.52}
+{"task": "aibe", "qid": "aibe_31", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_206", "raw": "{\"act\": \"The Bengal Schedule to the Bengal Stamp Act, 1881 as amended by the Stamp Act (Amendment) Act, 2023\"}", "seconds": 2.62}
+{"task": "identify:const_qa", "qid": "const_49", "raw": "{\"act\": \"Article 209 of the Constitution of India\"}", "seconds": 1.19}
+{"task": "identify:ipc_facts", "qid": "ipc_d6a728b1cdda", "raw": "{\"act\": \"CrPC\", \"section\": \"438(2)\"}", "seconds": 1.55}
+{"task": "aibe", "qid": "aibe_32", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_417", "raw": "{\"act\": \"The Indian Evidence Act, 1872\", \"section\": \"30A\"}", "seconds": 1.74}
+{"task": "identify:const_qa", "qid": "const_78", "raw": "{\"act\": \"The Constitution (Forty-fifth Amendment) Act, 1978\", \"section\": \"89\"}", "seconds": 2.07}
+{"task": "identify:ipc_facts", "qid": "ipc_3f5ca7dee479", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 1973(1)(b)\"}", "seconds": 2.12}
+{"task": "aibe", "qid": "aibe_33", "raw": "a", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_340", "raw": "{\"act\": \"The Code of Criminal Procedure, 1974\", \"section\": \"39(2)(b)\"}", "seconds": 2.09}
+{"task": "identify:const_qa", "qid": "const_79", "raw": "{\"act\": \"Judges of High Courts Act, 1968\"}", "seconds": 1.33}
+{"task": "identify:ipc_facts", "qid": "ipc_12a0fdb15539", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 326\"}", "seconds": 1.61}
+{"task": "aibe", "qid": "aibe_34", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_511", "raw": "{\"act\": \"The Indian Evidence Act, 1872\", \"section\": \"39(2)(b)\"}>{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"227\"}", "seconds": 3.65}
+{"task": "identify:const_qa", "qid": "const_123", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"Article 246\"}", "seconds": 1.87}
+{"task": "identify:ipc_facts", "qid": "ipc_bc9c217e1ab3", "raw": "{\"act\": \"Cr.P.C.\", \"section\": \"438(2)\"}", "seconds": 1.59}
+{"task": "aibe", "qid": "aibe_35", "raw": "b", "seconds": 0.24}
+{"task": "identify:bns_qa", "qid": "bns_222", "raw": "{\"act\": \"The Protection of Women from Domestic Violence Act, 2005 (BNSS 2023)\", \"section\": \"268\"}", "seconds": 2.55}
+{"task": "identify:const_qa", "qid": "const_64", "raw": "{\"act\": \"The Indian Penal Code, 1860\"}", "seconds": 1.19}
+{"task": "identify:ipc_facts", "qid": "ipc_447b5a1046c3", "raw": "{\n\"act\": \"[STATUTE]\",\n\"section\": \"438(2) Cr.P.C.\"\n}", "seconds": 1.89}
+{"task": "aibe", "qid": "aibe_36", "raw": "c", "seconds": 0.28}
+{"task": "identify:bns_qa", "qid": "bns_503", "raw": "{\"act\": \"The Indian Succession Act, 1925\", \"section\": \"37\"}>{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"468\"}", "seconds": 3.3}
+{"task": "identify:const_qa", "qid": "const_121", "raw": "{\"act\": \"THE CONSTITUTION OF INDIA, 1950 (42 of 1950)\", \"section\": \"Article 82\"}", "seconds": 2.61}
+{"task": "identify:ipc_facts", "qid": "ipc_b14225b58169", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 326\"}", "seconds": 1.61}
+{"task": "aibe", "qid": "aibe_37", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_507", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (2 of 1974)\", \"section\": \"206(2)\"}", "seconds": 2.54}
+{"task": "identify:const_qa", "qid": "const_20", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974), section 334\"}", "seconds": 2.41}
+{"task": "identify:ipc_facts", "qid": "ipc_d826c36e96ad", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"3, 4, 5\"}", "seconds": 1.71}
+{"task": "aibe", "qid": "aibe_38", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_592", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974)\", \"section\": \"482\"}", "seconds": 2.54}
+{"task": "identify:const_qa", "qid": "const_76", "raw": "{\"act\": \"The Parliament of India Act 1919\"}", "seconds": 1.19}
+{"task": "identify:ipc_facts", "qid": "ipc_f11c243ca8d9", "raw": "{\"act\": \"CrPC 1973\", \"section\": \"[STATUTE]\"}", "seconds": 1.67}
+{"task": "aibe", "qid": "aibe_39", "raw": "a", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_260", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974), section 438\"}", "seconds": 2.41}
+{"task": "identify:const_qa", "qid": "const_30", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"378\"}", "seconds": 1.8}
+{"task": "identify:ipc_facts", "qid": "ipc_44c98206032b", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE]\"}", "seconds": 1.44}
+{"task": "aibe", "qid": "aibe_40", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_369", "raw": "{\"act\": \"The Indian Penal Code, 1860 section 197\", \"section\": \"197\"}", "seconds": 2.07}
+{"task": "identify:const_qa", "qid": "const_45", "raw": "{\"act\": \"The President of India Act, 1950\", \"section\": \"3\"}", "seconds": 1.67}
+{"task": "identify:ipc_facts", "qid": "ipc_8dd86bcce54f", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"[STATUTE] 304A\"}\n{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"[STATUTE] 324\"}", "seconds": 4.08}
+{"task": "aibe", "qid": "aibe_41", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_285", "raw": "{\"act\": \"The Indian Evidence Act, 1872 (1 of 1872)\", \"section\": \"27\"}", "seconds": 2.21}
+{"task": "identify:const_qa", "qid": "const_116", "raw": "{\"act\": \"The Constitution (101st Amendment) Act, 2023\"}>{\"section\": \"43A\"}", "seconds": 2.14}
+{"task": "identify:ipc_facts", "qid": "ipc_cdcc8b393f9e", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"438(2)\"}", "seconds": 2.17}
+{"task": "aibe", "qid": "aibe_42", "raw": "a", "seconds": 0.24}
+{"task": "identify:bns_qa", "qid": "bns_263", "raw": "{\"act\": \"The Indian Penal Code, 1860 (BNS 2023)\", \"section\": \"29\"}", "seconds": 2.21}
+{"task": "identify:const_qa", "qid": "const_114", "raw": "{\"act\": \"The Public Servants (Suspension and Cancellation of Tenure) Act, 1961\", \"section\": \"3\"}", "seconds": 2.34}
+{"task": "identify:ipc_facts", "qid": "ipc_ed8b048d2bb4", "raw": "{\"act\": \"CrPC\", \"section\": \"[STATUTE] 326\"}>{\"act\": \"CrPC\", \"section\": \"[STATUTE] 328\"}", "seconds": 2.91}
+{"task": "aibe", "qid": "aibe_43", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_580", "raw": "{\"act\": \"The Bihar Prevention of Corruption Act, 2023\"}", "seconds": 1.33}
+{"task": "identify:const_qa", "qid": "const_17", "raw": "{\"act\": \"Article 323A of the Indian Constitution\", \"section\": \"(1)\"}", "seconds": 1.67}
+{"task": "identify:ipc_facts", "qid": "ipc_c908023d60e1", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 27\"}>{\"act\": \"The Arms Act, 1959\", \"section\": \"27\"}", "seconds": 3.07}
+{"task": "aibe", "qid": "aibe_44", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_77", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (45 of 1974), section 311\", \"section\": \"311\"}", "seconds": 2.85}
+{"task": "identify:const_qa", "qid": "const_36", "raw": "{\"act\": \"Article 269A of the Constitution of India\", \"section\": \"1\"}", "seconds": 1.67}
+{"task": "identify:ipc_facts", "qid": "ipc_788bd249e4ce", "raw": "{\n \"act\": \"[STATUTE]\",\n \"section\": \"[STATUTE]\"\n}", "seconds": 1.42}
+{"task": "aibe", "qid": "aibe_45", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_331", "raw": "{\"act\": \"The Evidence Act, 1872\", \"section\": \"Section 66\"}", "seconds": 1.74}
+{"task": "identify:const_qa", "qid": "const_122", "raw": "{\"act\": \"The Constitution (42nd Amendment) Act, 1976\", \"section\": \"46\"}", "seconds": 2.01}
+{"task": "identify:ipc_facts", "qid": "ipc_3a50fb7a4138", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE]\"}", "seconds": 1.44}
+{"task": "aibe", "qid": "aibe_46", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_440", "raw": "{\"act\": \"The Hindu Minority and Guardianship Act, 1956\", \"section\": \"10\"}", "seconds": 1.88}
+{"task": "identify:const_qa", "qid": "const_59", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"Article 293\"}", "seconds": 1.88}
+{"task": "identify:ipc_facts", "qid": "ipc_98ecb9de1a94", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 323\"}", "seconds": 1.59}
+{"task": "aibe", "qid": "aibe_47", "raw": "a", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_521", "raw": "{\"act\": \"The Companies Act, 2013 as amended by the Companies (Amendment) Act, 2023\"}", "seconds": 2.22}
+{"task": "identify:const_qa", "qid": "const_58", "raw": "{\"act\": \"The Constitution (44th Amendment) Act, 1976\", \"section\": \"311\"}", "seconds": 2.08}
+{"task": "identify:ipc_facts", "qid": "ipc_70b2b3f73ff4", "raw": "{\"act\": \"The Bihar Prevention of Domestic Violence Act, 2016\", \"section\": \"[STATUTE]\"}", "seconds": 2.11}
+{"task": "aibe", "qid": "aibe_48", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_81", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"435\"}", "seconds": 1.74}
+{"task": "identify:const_qa", "qid": "const_14", "raw": "{\"act\": \"The Constitution (101st Amendment) Act, 2023\"}", "seconds": 1.61}
+{"task": "identify:ipc_facts", "qid": "ipc_a6aa933d04a8", "raw": "{\"act\": \"Code of Criminal Procedure, 1973\", \"section\": \"438(2)\"}", "seconds": 2.1}
+{"task": "aibe", "qid": "aibe_49", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_356", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (45 of 1974)\", \"section\": \"88(2)(b)\"}", "seconds": 2.71}
+{"task": "identify:const_qa", "qid": "const_28", "raw": "{\"act\": \"Goods and Services Tax Act, 2017\", \"section\": \"8(1)(b)\"}", "seconds": 2.01}
+{"task": "identify:ipc_facts", "qid": "ipc_1309e9a30273", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE]\"}", "seconds": 1.33}
+{"task": "aibe", "qid": "aibe_50", "raw": "b", "seconds": 0.28}
+{"task": "identify:bns_qa", "qid": "bns_463", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (2 of 1974), section 208(1)(b)\"}", "seconds": 2.56}
+{"task": "identify:const_qa", "qid": "const_15", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"Articles 20 and 21\"} {\"act\": \"The Constitution of India, 1950\", \"section\": \"Article 359\"}", "seconds": 3.78}
+{"task": "identify:ipc_facts", "qid": "ipc_da274484f19c", "raw": "{\"act\": \"CrPC (Code of Criminal Procedure) 1973\", \"section\": \"[STATUTE]\"}", "seconds": 2.19}
+{"task": "aibe", "qid": "aibe_51", "raw": "a", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_92", "raw": "[]", "seconds": 0.25}
+{"task": "identify:const_qa", "qid": "const_2", "raw": "{\"act\": \"Tenth Amendment to the Constitution of India (1963)\", \"section\": \"79(2)(c)}\" }", "seconds": 2.28}
+{"task": "identify:ipc_facts", "qid": "ipc_93712ed9c3c7", "raw": "{\"act\": \"CrPC\", \"section\": \"438(2)\"}", "seconds": 1.56}
+{"task": "aibe", "qid": "aibe_52", "raw": "c", "seconds": 0.24}
+{"task": "identify:bns_qa", "qid": "bns_550", "raw": "{\"act\": \"The Hindu Succession Act, 1956\", \"section\": \"9\"}", "seconds": 1.71}
+{"task": "identify:const_qa", "qid": "const_55", "raw": "{\"act\": \"The Constitution of India, 1950\"}", "seconds": 1.23}
+{"task": "identify:ipc_facts", "qid": "ipc_e7caada5c2df", "raw": "{\"act\": \"Code of Criminal Procedure, 1973\", \"section\": \"438(2)\"}", "seconds": 2.2}
+{"task": "aibe", "qid": "aibe_53", "raw": "a", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_315", "raw": "{\"act\": \"The Code of Civil Procedure, 1908 (45 of 1908)\", \"section\": \"78(2)(b)\"}", "seconds": 2.83}
+{"task": "identify:const_qa", "qid": "const_65", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"Article 236\"}", "seconds": 1.9}
+{"task": "identify:ipc_facts", "qid": "ipc_12cd91f94a27", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"[STATUTE] 164}\"}", "seconds": 1.68}
+{"task": "aibe", "qid": "aibe_54", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_59", "raw": "{\"act\": \"The Indian Succession Act, 1925\", \"section\": \"67(3)(b)\"}", "seconds": 2.13}
+{"task": "identify:const_qa", "qid": "const_27", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"Article 213\"}", "seconds": 1.96}
+{"task": "identify:ipc_facts", "qid": "ipc_2546318087e4", "raw": "{\"act\": \"CrPC\", \"section\": \"438(2)\"}", "seconds": 1.63}
+{"task": "aibe", "qid": "aibe_55", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_278", "raw": "{\"act\": \"The Bombay National Security Act, 2023\", \"section\": \"350\"}", "seconds": 1.85}
+{"task": "identify:const_qa", "qid": "const_50", "raw": "{\"act\": \"Constitution of India, 1950\", \"section\": \"Article 81\"}", "seconds": 1.83}
+{"task": "identify:ipc_facts", "qid": "ipc_a5d15b810f19", "raw": "{\"act\": \"SC/ST (Prevention of Atrocities) Act, 1989\", \"section\": \"[STATUTE] Section 3 (I) (X)\"}", "seconds": 3.15}
+{"task": "aibe", "qid": "aibe_56", "raw": "d", "seconds": 0.28}
+{"task": "identify:bns_qa", "qid": "bns_436", "raw": "{\"act\": \"The Reserve Bank of India Act, 1934\", \"section\": \"27(2)(b)(i)}\" }", "seconds": 2.47}
+{"task": "identify:const_qa", "qid": "const_63", "raw": "{\"act\": \"Article 323B of the Constitution of India\", \"section\": \"clause (2)\"}", "seconds": 1.95}
+{"task": "identify:ipc_facts", "qid": "ipc_2b71831ea463", "raw": "{\"act\": \"CrPC\", \"section\": \"438(2)\"}", "seconds": 1.56}
+{"task": "aibe", "qid": "aibe_57", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_219", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974)\", \"section\": \"88(2)(b)\"}", "seconds": 2.89}
+{"task": "identify:const_qa", "qid": "const_74", "raw": "{\"act\": \"Representation of the People Act, 1950\", \"section\": \"85AB\"}", "seconds": 1.89}
+{"task": "identify:ipc_facts", "qid": "ipc_f458c62d5df8", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"[STATUTE] 376\"}>{\"act\": \"Indian Evidence Act, 1872\", \"section\": \"[STATUTE] 37(1)(b)\"}", "seconds": 4.36}
+{"task": "aibe", "qid": "aibe_58", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_166", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974)\", \"section\": \"166\"}", "seconds": 2.58}
+{"task": "identify:const_qa", "qid": "const_32", "raw": "{\"act\": \"Article 161 of the Constitution of India\"}", "seconds": 1.25}
+{"task": "identify:ipc_facts", "qid": "ipc_c8fb6de2eaba", "raw": "{\"act\": \"[STATUTE]\", \"section\": \"438(2) Cr.P.C.\"}", "seconds": 1.91}
+{"task": "aibe", "qid": "aibe_59", "raw": "d", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_71", "raw": "{\"act\": \"The Hindu Succession Act, 1956 (Act 25 of 1956)\", \"section\": \"108\"}", "seconds": 2.65}
+{"task": "identify:const_qa", "qid": "const_4", "raw": "{\"act\": \"The Constitution of India, 1950, as amended\"}", "seconds": 1.41}
+{"task": "aibe", "qid": "aibe_60", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_525", "raw": "{\"act\": \"The Hindu Minority and Guardianship Act, 1956\", \"section\": \"12\"}", "seconds": 1.9}
+{"task": "identify:const_qa", "qid": "const_102", "raw": "{\"act\": \"The Constitution (42nd Amendment) Act, 1976\", \"section\": \"Article 110\"}", "seconds": 2.31}
+{"task": "aibe", "qid": "aibe_61", "raw": "d", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_458", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"191\"}", "seconds": 1.82}
+{"task": "identify:const_qa", "qid": "const_69", "raw": "{\"act\": \"The Constitution (101 of 1951)\", \"section\": \"31B\"}", "seconds": 1.94}
+{"task": "aibe", "qid": "aibe_62", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_10", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (2 of 1974), section 280(2)\"}", "seconds": 2.45}
+{"task": "identify:const_qa", "qid": "const_62", "raw": "{\"act\": \"The Constitution of India\", \"section\": \"Article 326\"}", "seconds": 1.49}
+{"task": "aibe", "qid": "aibe_63", "raw": "d", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_49", "raw": "{\"act\": \"The Prevention of Money Laundering Act, 2023\", \"section\": \"182\"}", "seconds": 2.11}
+{"task": "identify:const_qa", "qid": "const_10", "raw": "{\"act\": \"The Constitution (Eighty-third Amendment) Act, 2014\", \"section\": \"125(3)(b)\"}", "seconds": 2.54}
+{"task": "aibe", "qid": "aibe_64", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_138", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"Sections 189 and 191\"}", "seconds": 2.24}
+{"task": "identify:const_qa", "qid": "const_84", "raw": "{\"act\": \"The Official Secrets Act, 1923\"},{\"section\": \"4(2)(b)\"}", "seconds": 1.97}
+{"task": "aibe", "qid": "aibe_65", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_94", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (as amended), Section 262\"}", "seconds": 1.96}
+{"task": "identify:const_qa", "qid": "const_75", "raw": "{\"act\": \"Article 208 of the Constitution of India\", \"section\": \"1\"}", "seconds": 1.68}
+{"task": "aibe", "qid": "aibe_66", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_229", "raw": "{\"act\": \"The Protection of Women from Domestic Violence Act, 2005\"}", "seconds": 1.54}
+{"task": "identify:const_qa", "qid": "const_24", "raw": "{\"act\": \"The Constitution (Forty-second Amendment) Act, 1976\"}", "seconds": 1.55}
+{"task": "aibe", "qid": "aibe_67", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_557", "raw": "{\"act\": \"The Prevention of Corruption Act 2023 (No. 23 of 2023), Section 101\"}", "seconds": 2.45}
+{"task": "identify:const_qa", "qid": "const_31", "raw": "{\"act\": \"The Constitution (112th Amendment) Act, 2023\", \"section\": \"84A\"}", "seconds": 2.23}
+{"task": "aibe", "qid": "aibe_68", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_508", "raw": "{\"act\": \"The Evidence Act, 1872\", \"section\": \"113\"}", "seconds": 1.75}
+{"task": "identify:const_qa", "qid": "const_72", "raw": "{\"act\": \"Article 218 of the Constitution of India\"}", "seconds": 1.25}
+{"task": "aibe", "qid": "aibe_69", "raw": "d", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_597", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"227\"}", "seconds": 1.83}
+{"task": "identify:const_qa", "qid": "const_109", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"360\"}", "seconds": 1.76}
+{"task": "aibe", "qid": "aibe_70", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_245", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974)\", \"section\": \"180(2)(b)\"}", "seconds": 3.0}
+{"task": "identify:const_qa", "qid": "const_96", "raw": "{\"act\": \"The Constitution of India (42nd Amendment), 1976\", \"section\": \"Article 124(3)}\" }", "seconds": 2.61}
+{"task": "aibe", "qid": "aibe_71", "raw": "c", "seconds": 0.28}
+{"task": "identify:bns_qa", "qid": "bns_48", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"482\"}", "seconds": 1.84}
+{"task": "identify:const_qa", "qid": "const_54", "raw": "{\"act\": \"The Fundamental Rights Act, 1961 (Article 25-28 of the Constitution)\", \"section\": \"25(2)(b)}\" }", "seconds": 2.87}
+{"task": "aibe", "qid": "aibe_72", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_33", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"326\"}", "seconds": 1.82}
+{"task": "identify:const_qa", "qid": "const_19", "raw": "{\"act\": \"The Administrative Reforms Commission Act, 1973 (48 of 1973)\", \"section\": \"2(1)(b)\"}", "seconds": 2.83}
+{"task": "aibe", "qid": "aibe_73", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_421", "raw": "[\n{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974), section 200\"},\n{\"act\": \"The Constitution of India, Article 226\"}\n]", "seconds": 3.64}
+{"task": "identify:const_qa", "qid": "const_12", "raw": "{\"act\": \"The Constitution of India, 1950, as amended\", \"section\": \"75(3)(b)\"}", "seconds": 2.26}
+{"task": "aibe", "qid": "aibe_74", "raw": "a", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_60", "raw": "{\"act\": \"The Indian Stamp Act, 1899\", \"section\": \"24\"}", "seconds": 1.76}
+{"task": "identify:const_qa", "qid": "const_117", "raw": "{\"act\": \"The Constitution (42nd Amendment) Act, 1976\", \"section\": \"3\"}", "seconds": 2.04}
+{"task": "aibe", "qid": "aibe_75", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_443", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974), section 26\"}", "seconds": 2.4}
+{"task": "identify:const_qa", "qid": "const_100", "raw": "{\"act\": \"Constitution of India, 1950\"}", "seconds": 1.21}
+{"task": "aibe", "qid": "aibe_76", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_224", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act 22 of 1974), Section 482\"}>{\"act\": \"The Indian Penal Code, 1860, Section 300\"}", "seconds": 4.0}
+{"task": "identify:const_qa", "qid": "const_6", "raw": "{\"act\": \"The Constitution of India\", \"section\": \"Article 22(1)\"}", "seconds": 1.69}
+{"task": "aibe", "qid": "aibe_77", "raw": "c", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_317", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (25 of 1974)\", \"section\": \"166\"}", "seconds": 2.47}
+{"task": "identify:const_qa", "qid": "const_81", "raw": "{\"act\": \"The Advocates Act, 1961\", \"section\": \"2(1)(b)\"}", "seconds": 1.97}
+{"task": "aibe", "qid": "aibe_78", "raw": "a", "seconds": 0.28}
+{"task": "identify:bns_qa", "qid": "bns_556", "raw": "{\"act\": \"The Prevention of Corruption Act, 2018\", \"section\": \"184\"}", "seconds": 1.88}
+{"task": "identify:const_qa", "qid": "const_57", "raw": "{\"act\": \"The Constitution (Fourth Amendment) Act, 1967\", \"section\": \"3\"}", "seconds": 1.9}
+{"task": "aibe", "qid": "aibe_79", "raw": "c", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_293", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"94\"}", "seconds": 1.83}
+{"task": "identify:const_qa", "qid": "const_105", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"Article 299\"}", "seconds": 1.91}
+{"task": "aibe", "qid": "aibe_80", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_137", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (25 of 1974), s 186\"}", "seconds": 2.32}
+{"task": "identify:const_qa", "qid": "const_8", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"228\"}", "seconds": 1.89}
+{"task": "aibe", "qid": "aibe_81", "raw": "c", "seconds": 0.28}
+{"task": "identify:bns_qa", "qid": "bns_133", "raw": "{\"act\": \"The Public Nuisance Act, 1877\", \"section\": \"3\"}", "seconds": 1.83}
+{"task": "identify:const_qa", "qid": "const_3", "raw": "{\"act\": \"Citizenship of India Act 1955\", \"section\": \"2(f)(i)}\" }", "seconds": 2.1}
+{"task": "aibe", "qid": "aibe_82", "raw": "b", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_429", "raw": "{\"act\": \"The Medical Termination of Pregnancy Act, 1971\", \"section\": \"4(2)(b)\"}", "seconds": 2.19}
+{"task": "identify:const_qa", "qid": "const_104", "raw": "{\"act\": \"The Constitution (42nd Amendment) Act, 1976\", \"section\": \"Article 256\"}", "seconds": 2.27}
+{"task": "aibe", "qid": "aibe_83", "raw": "a", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_412", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"183 and 184\"}", "seconds": 2.19}
+{"task": "identify:const_qa", "qid": "const_119", "raw": "{\"act\": \"The Constitution of India (42nd Amendment) Act, 1976\", \"section\": \"Article 51A(g)\"}", "seconds": 2.61}
+{"task": "aibe", "qid": "aibe_84", "raw": "c", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_266", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"302\"}", "seconds": 1.86}
+{"task": "identify:const_qa", "qid": "const_107", "raw": "{\"act\": \"Judges of High Courts Act, 1934\", \"section\": \"3\"}", "seconds": 1.77}
+{"task": "aibe", "qid": "aibe_85", "raw": "a", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_370", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"34\"}", "seconds": 1.76}
+{"task": "identify:const_qa", "qid": "const_11", "raw": "{\"act\": \"The Government of India Act, 1935\"}", "seconds": 1.33}
+{"task": "aibe", "qid": "aibe_86", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_276", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"264(2)\"}", "seconds": 2.12}
+{"task": "identify:const_qa", "qid": "const_9", "raw": "{\"act\": \"The Constitution of India, 1950\", \"section\": \"20\"}", "seconds": 1.7}
+{"task": "aibe", "qid": "aibe_87", "raw": "d", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_25", "raw": "{\"act\": \"The Evidence Act, 1872\", \"section\": \"25\"}", "seconds": 1.64}
+{"task": "identify:const_qa", "qid": "const_70", "raw": "{\"act\": \"The Citizenship Act, 1955 (39 of 1955)\"}", "seconds": 1.87}
+{"task": "aibe", "qid": "aibe_88", "raw": "c", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_461", "raw": "{\"act\": \"The Water (Prevention and Control of Pollution) Act, 1974\", \"section\": \"12\"}", "seconds": 2.27}
+{"task": "identify:const_qa", "qid": "const_37", "raw": "{\"act\": \"Article 21A of the Constitution of India\", \"section\": \"21A\"}", "seconds": 1.84}
+{"task": "aibe", "qid": "aibe_89", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_413", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973\", \"section\": \"177(2)(b)\"}", "seconds": 2.21}
+{"task": "identify:const_qa", "qid": "const_77", "raw": "{\"act\": \"Constitution of India, 1950\", \"section\": \"323B\"}", "seconds": 1.84}
+{"task": "aibe", "qid": "aibe_90", "raw": "c", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_354", "raw": "{\"act\": \"The Evidence Act, 1872\", \"section\": \"161\"}", "seconds": 1.75}
+{"task": "identify:const_qa", "qid": "const_40", "raw": "{\"act\": \"Constitution of India, 1950\"}", "seconds": 1.26}
+{"task": "aibe", "qid": "aibe_91", "raw": "c", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_15", "raw": "{\"act\": \"The Indian Penal Code, 1860\", \"section\": \"409\"}", "seconds": 1.85}
+{"task": "identify:const_qa", "qid": "const_118", "raw": "{\"act\": \"Abolition of Privy Council Jurisdiction Act, 1949\"}", "seconds": 1.65}
+{"task": "aibe", "qid": "aibe_92", "raw": "a", "seconds": 0.27}
+{"task": "identify:bns_qa", "qid": "bns_80", "raw": "{\"act\": \"The Prisoners Act, 1894\", \"section\": \"3(2)(b)\"}", "seconds": 2.0}
+{"task": "identify:const_qa", "qid": "const_42", "raw": "{\"act\": \"Constitution of India, 1950\", \"section\": \"Article 339\"}", "seconds": 1.93}
+{"task": "aibe", "qid": "aibe_93", "raw": "d", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_201", "raw": "{\"act\": \"The Bombay Nagpur and Sahyadri States Act, 2023 (47 of 2023)\", \"section\": \"228\"}", "seconds": 2.99}
+{"task": "identify:const_qa", "qid": "const_94", "raw": "{\"act\": \"The Constitution (Forty-second Amendment) Act, 1976\"}", "seconds": 1.62}
+{"task": "aibe", "qid": "aibe_94", "raw": "b", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_175", "raw": "{\"act\": \"The Criminal Law (Amendment) Act, 2013\", \"section\": \"376A(4)(b)}\" }", "seconds": 2.54}
+{"task": "identify:const_qa", "qid": "const_90", "raw": "{\"act\": \"Constitution of India, 1950\", \"section\": \"383\"}", "seconds": 1.77}
+{"task": "aibe", "qid": "aibe_95", "raw": "a", "seconds": 0.28}
+{"task": "identify:bns_qa", "qid": "bns_13", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (2 of 1974)\", \"section\": \"177(6)(b)\"}", "seconds": 2.84}
+{"task": "identify:const_qa", "qid": "const_86", "raw": "{\"act\": \"Constitution of India, 1950\", \"section\": \"392\"}", "seconds": 1.84}
+{"task": "aibe", "qid": "aibe_96", "raw": "b", "seconds": 0.26}
+{"task": "identify:bns_qa", "qid": "bns_9", "raw": "{\"act\": \"The Evidence Act, 1872, 2003\", \"section\": \"Section 65\"}", "seconds": 2.19}
+{"task": "identify:const_qa", "qid": "const_110", "raw": "{\"act\": \"The Constitution (Forty-second Amendment) Act, 1976\", \"section\": \"Explanation IV of Article 372\"}", "seconds": 2.46}
+{"task": "aibe", "qid": "aibe_97", "raw": "a", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_395", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (Act no. 2 of 1974), section 167\"}", "seconds": 2.65}
+{"task": "identify:const_qa", "qid": "const_53", "raw": "{\"act\": \"The Contingencies Fund Act, 1923\", \"section\": \"2\"}>{\"act\": \"Article 268 of the Constitution of India\", \"section\": \"1\"}", "seconds": 3.32}
+{"task": "aibe", "qid": "aibe_98", "raw": "d", "seconds": 0.25}
+{"task": "identify:bns_qa", "qid": "bns_372", "raw": "{\"act\": \"The Code of Criminal Procedure, 1973 (45 of 1974)\", \"section\": \"178(2)(b)\"}", "seconds": 2.81}
+{"task": "identify:const_qa", "qid": "const_120", "raw": "{\"act\": \"Article 229 of the Constitution of India\", \"section\": \"1\"}", "seconds": 1.66}
+{"task": "aibe", "qid": "aibe_99", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_100", "raw": "b", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_101", "raw": "c", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_102", "raw": "c", "seconds": 0.28}
+{"task": "aibe", "qid": "aibe_103", "raw": "c", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_104", "raw": "c", "seconds": 0.28}
+{"task": "aibe", "qid": "aibe_105", "raw": "a", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_106", "raw": "a", "seconds": 0.28}
+{"task": "aibe", "qid": "aibe_107", "raw": "d", "seconds": 0.28}
+{"task": "aibe", "qid": "aibe_108", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_109", "raw": "b", "seconds": 0.27}
+{"task": "aibe", "qid": "aibe_110", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_111", "raw": "c", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_112", "raw": "b", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_113", "raw": "c", "seconds": 0.28}
+{"task": "aibe", "qid": "aibe_114", "raw": "d", "seconds": 0.28}
+{"task": "aibe", "qid": "aibe_115", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_116", "raw": "a", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_117", "raw": "b", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_118", "raw": "b", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_119", "raw": "a", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_120", "raw": "a", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_121", "raw": "c", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_122", "raw": "a", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_123", "raw": "a", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_124", "raw": "c", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_125", "raw": "d", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_126", "raw": "d", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_127", "raw": "c", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_128", "raw": "a", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_129", "raw": "b", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_130", "raw": "b", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_131", "raw": "c", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_132", "raw": "a", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_133", "raw": "d", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_134", "raw": "a", "seconds": 0.25}
+{"task": "aibe", "qid": "aibe_135", "raw": "c", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_136", "raw": "a", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_137", "raw": "a", "seconds": 0.28}
+{"task": "aibe", "qid": "aibe_138", "raw": "c", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_139", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_140", "raw": "b", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_141", "raw": "c", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_142", "raw": "c", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_143", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_144", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_145", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_146", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_147", "raw": "b", "seconds": 0.28}
+{"task": "aibe", "qid": "aibe_148", "raw": "d", "seconds": 0.26}
+{"task": "aibe", "qid": "aibe_149", "raw": "c", "seconds": 0.26}

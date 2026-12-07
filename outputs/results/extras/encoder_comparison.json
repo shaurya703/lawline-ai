@@ -176,6 +176,41 @@
    "what": "general-purpose retrieval, 109 M parameters",
    "dim": 768,
    "embed_seconds": 4387
+  },
+  "law-ai/InLegalBERT": {
+   "bns_qa": {
+    "R@1": 0.0217,
+    "R@5": 0.05,
+    "R@10": 0.06,
+    "nDCG@10": 0.0396
+   },
+   "const_qa": {
+    "R@1": 0.0766,
+    "R@5": 0.1855,
+    "R@10": 0.2097,
+    "nDCG@10": 0.1416
+   },
+   "ipc_facts": {
+    "R@1": 0.0,
+    "R@5": 0.0,
+    "R@10": 0.0,
+    "nDCG@10": 0.0
+   },
+   "sc_case": {
+    "R@1": 0.2543,
+    "R@5": 0.413,
+    "R@10": 0.4812,
+    "nDCG@10": 0.358
+   },
+   "macro": {
+    "R@1": 0.0881,
+    "R@5": 0.1621,
+    "R@10": 0.1877,
+    "nDCG@10": 0.1348
+   },
+   "what": "BERT pre-trained on Indian legal text, 110 M parameters, mean-pooled (not trained for retrieval)",
+   "dim": 768,
+   "embed_seconds": 4285
   }
  }
 }
