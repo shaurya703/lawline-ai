@@ -149,9 +149,16 @@ def test_chat_reports_the_model_that_answered(make_client):
 # ----------------------------------------------------------------------------------------------- failing model
 def test_failing_model_gives_503_not_500(make_client):
     client, _ = make_client(StubLLM(fail=True))
-    for path, body in [("/simplify", {"text": "Whoever commits murder shall be punished.", "level": "layperson"}), ("/chat", {"message": "what is murder"})]:
-        r = client.post(path, json=body)
-        assert r.status_code == 503 and "temporarily unavailable" in r.json()["detail"]
+    r = client.post("/simplify", json={"text": "Whoever commits murder shall be punished.", "level": "layperson"})
+    assert r.status_code == 503 and "temporarily unavailable" in r.json()["detail"]
+
+
+def test_failing_model_leaves_counsel_with_the_passages(make_client):
+    """A route whose value survives without the model does not fail with it: Counsel quotes what it retrieved."""
+    client, _ = make_client(StubLLM(fail=True))
+    r = client.post("/chat", json={"message": "what is murder"})
+    body = r.json()
+    assert r.status_code == 200 and body["model"] == "extractive" and body["degraded"]["reason"] and body["passages"]
 
 
 def test_query_falls_back_to_extractive_answer(make_client):

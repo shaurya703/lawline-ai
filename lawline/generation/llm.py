@@ -1,6 +1,16 @@
-"""LLM backends: Groq (primary) -> Gemini (fallback) -> extractive fallback (no key / offline)."""
+"""LLM backends, in the order complete() tries them:
+
+1. Groq, only when GROQ_API_KEY is set (backend="auto" or "groq");
+2. Gemini, when GEMINI_API_KEY is set, walking its model chain (GEMINI_MODEL, then LAWLINE_GEMINI_FALLBACKS) past
+   models that are overloaded or out of quota for the day.
+backend="gemini" tries Gemini first. When every configured backend fails, complete() raises RuntimeError, and the
+caller answers with extractive_answer(): the retrieved passages quoted without a written summary.
+
+Interactive callers pass budget_s, a wall-clock limit for the whole call (HTTP time, back-off and fallbacks), so a
+dead or rate-limited provider costs the user a bounded wait instead of the minute a free-tier retry hint can ask for.
+"""
 from __future__ import annotations
-import os, re, time
+import os, re, threading, time
 from dataclasses import dataclass
 from ..config import GROQ_MODEL, GEMINI_MODEL
 
@@ -21,6 +31,21 @@ class LLMResponse:
 LLM_TIMEOUT_S = float(os.environ.get("LAWLINE_LLM_TIMEOUT_S", "60"))   # per HTTP call to a model
 THINKING = ({"thinking_level": "minimal"}, {"thinking_budget": 0}, None)   # Gemini 3 takes a level, 2.5 a token budget, older models neither
 GEMINI_FALLBACKS = [m for m in os.environ.get("LAWLINE_GEMINI_FALLBACKS", "gemini-3.1-flash-lite,gemini-2.5-flash,gemini-flash-lite-latest").split(",") if m]
+
+
+MIN_CALL_S = 2.0          # with less than this left of a budget, another HTTP call is not started
+_call = threading.local()  # the budget deadline of the complete() running on this thread (the client is shared across threads)
+
+
+def _timeout_s() -> float:
+    """HTTP timeout for the next model call: the client's own, or what is left of the caller's budget if less."""
+    dl = getattr(_call, "deadline", None)
+    return LLM_TIMEOUT_S if dl is None else max(1.0, min(LLM_TIMEOUT_S, dl - time.monotonic()))
+
+
+def _budget_left() -> float | None:
+    dl = getattr(_call, "deadline", None)
+    return None if dl is None else dl - time.monotonic()
 
 
 _HINT = re.compile(r"(?:retry(?:Delay|[ -]in)|try again in)\D*?((?:\d+(?:\.\d+)?(?:h|ms|m|s)?)+)")
@@ -67,6 +92,8 @@ class LLMClient:
         t = time.perf_counter()
         kind = json_mode.get("type") if isinstance(json_mode, dict) else json_mode
         extra = {"response_format": {"type": "json_object"}} if kind == "object" else {}   # Groq's JSON mode is object-only
+        if _budget_left() is not None:
+            extra["timeout"] = _timeout_s()
         r = self._groq.chat.completions.create(
             model=GROQ_MODEL, temperature=self.temperature, max_tokens=max_tokens or self.max_tokens,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}], **extra)
@@ -98,6 +125,11 @@ class LLMClient:
         for model in self._gemini_chain:
             if model in self._exhausted:
                 continue
+            left = _budget_left()
+            if left is not None:
+                if left < MIN_CALL_S:                    # the caller's budget is spent: do not start another model
+                    raise RuntimeError(f"time budget spent before {model} could be tried: {last}")
+                config = {**config, "http_options": {"timeout": int(_timeout_s() * 1000)}}
             try:
                 r = self._generate(model, f"{system}\n\n{user}", config)
                 if not getattr(r, "text", None):
@@ -118,12 +150,26 @@ class LLMClient:
                            getattr(getattr(r, "usage_metadata", None), "candidates_token_count", None))
 
     def complete(self, system: str, user: str, retries: int = 5, max_tokens: int | None = None,
-                 json_mode: str | dict | None = None) -> LLMResponse:
+                 json_mode: str | dict | None = None, budget_s: float | None = None) -> LLMResponse:
         """max_tokens overrides the client default for this call only (the client is shared across request threads).
         json_mode asks the backend for JSON instead of free text: "object" or "array" for valid syntax, or a JSON
-        schema for a reply of exactly that shape (enforced by Gemini; Groq only guarantees syntax)."""
+        schema for a reply of exactly that shape (enforced by Gemini; Groq only guarantees syntax).
+        budget_s bounds the whole call in wall-clock seconds: each HTTP call gets at most what is left, no back-off
+        sleeps past it, and no new attempt starts with less than MIN_CALL_S left. None keeps the client's behaviour
+        (max_wait_s bounds only the back-off), which offline scripts rely on."""
+        now = time.monotonic()
+        budget_deadline = None if budget_s is None else now + budget_s
+        deadline = None if self.max_wait_s is None else now + self.max_wait_s
+        if budget_deadline is not None:
+            deadline = budget_deadline if deadline is None else min(deadline, budget_deadline)
+        _call.deadline = budget_deadline
+        try:
+            return self._complete(system, user, retries, max_tokens, json_mode, deadline, budget_deadline)
+        finally:
+            _call.deadline = None
+
+    def _complete(self, system, user, retries, max_tokens, json_mode, deadline, budget_deadline) -> LLMResponse:
         errors = []
-        deadline = None if self.max_wait_s is None else time.monotonic() + self.max_wait_s
         order = [("groq", self._call_groq), ("gemini", self._call_gemini)]
         if self.backend == "gemini":
             order.reverse()
@@ -131,6 +177,9 @@ class LLMClient:
             if getattr(self, f"_{name}") is None:
                 continue
             for attempt in range(retries + 1):
+                if budget_deadline is not None and budget_deadline - time.monotonic() < MIN_CALL_S:
+                    errors.append(f"{name}: time budget spent")
+                    break
                 try:
                     resp = fn(system, user, max_tokens, json_mode)
                     resp.errors = list(errors)
@@ -159,10 +208,29 @@ class LLMClient:
         raise RuntimeError("All LLM backends failed: " + " | ".join(errors[-3:]))
 
 
-def extractive_answer(passages, why: str = "no LLM backend configured") -> str:
-    """Deterministic fallback when no answer is generated: the top passages verbatim, with the reason in the heading."""
-    lines = [f"Relevant provisions (extractive mode — {why}):"]
+def _clip(text: str, n: int = 400) -> str:
+    text = " ".join(text.split())
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(" ", 1)[0]
+    return cut + " ..."
+
+
+def extractive_answer(passages, why: str = "no language model is configured", covered: bool = True) -> str:
+    """Deterministic answer when no model writes one: the top passages quoted, with the reason stated first.
+    covered=False says that retrieval found nothing that looks relevant, so the passages are not presented as the
+    answer. A passage whose provision is not in force carries that note, since no model is there to say it."""
+    from ..updates.status import context_tag
+    if not passages:
+        return (f"No written answer is available ({why}), and LawLine found no passages for this question in its sources. "
+                "This is legal information, not legal advice.")
+    if covered:
+        head = f"No written answer is available ({why}). These are the passages LawLine retrieved for the question, quoted from the source:"
+    else:
+        head = (f"No written answer is available ({why}). LawLine's sources do not appear to cover this question; "
+                "the closest passages found are quoted below, but they may not answer it:")
+    lines = [head]
     for p in passages[:3]:
-        lines.append(f"[{p.rank}] {p.chunk.citation}: {p.chunk.text[:400].strip()}…")
-    lines.append("This is legal information, not legal advice.")
-    return "\n".join(lines)
+        lines.append(f"[{p.rank}] {p.chunk.citation}{context_tag(p.chunk)}: {_clip(p.chunk.text)}")
+    lines.append("Open a passage for its full text. This is legal information, not legal advice.")
+    return "\n\n".join(lines)
