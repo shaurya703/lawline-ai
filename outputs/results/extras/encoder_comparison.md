@@ -7,6 +7,7 @@ Dense retrieval alone on the LawLine benchmark: 1,810 queries over 204,426 chunk
 | e5-small-v2 | 0.395 | 0.775 | 0.000 | 0.867 | 0.509 | 0.356 | 0.456 |
 | bge-small-en-v1.5 (off the shelf) | 0.293 | 0.734 | 0.000 | 0.862 | 0.472 | 0.358 | 0.441 |
 | all-MiniLM-L6-v2 | 0.130 | 0.503 | 0.000 | 0.792 | 0.356 | 0.225 | 0.311 |
+| InLegalBERT | 0.050 | 0.185 | 0.000 | 0.413 | 0.162 | 0.088 | 0.135 |
 
 What each encoder is:
 
@@ -15,3 +16,4 @@ What each encoder is:
 - e5-small-v2: general-purpose retrieval, 33 M parameters
 - faiss_base: bge-small off the shelf (33 M parameters), the encoder the project started from
 - all-MiniLM-L6-v2: general-purpose, 22 M parameters
+- InLegalBERT: BERT pre-trained on Indian legal text, 110 M parameters, mean-pooled (not trained for retrieval)

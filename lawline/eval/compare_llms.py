@@ -15,6 +15,7 @@ relies on, law newer than the model, and a corpus that can be corrected.
 
     python -m lawline.eval.compare_llms --models gemini-3.5-flash-lite gemini-3.8-flash gemma-4-31b-it
     python -m lawline.eval.compare_llms --models groq:llama-3.3-70b-versatile openai:gpt-5-mini   # with GROQ_API_KEY / OPENAI_API_KEY set
+    python -m lawline.eval.compare_llms --models local:microsoft/Phi-3.5-mini-instruct --pace 0   # an open model run on this machine
     python -m lawline.eval.compare_llms --report                                                  # tables from what has been collected
 
 Every reply is kept in outputs/results/extras/llm_compare/<model>.jsonl, so a run stopped by a rate limit or a daily
@@ -40,6 +41,7 @@ ID_SYS = ("You are an expert on Indian law. Name the provisions of Indian statut
 FACTS_NOTE = ("These are the facts of a case decided under the law in force before 1 July 2024; section numbers are masked as [STATUTE]. "
               "Name the penal provisions the accused was charged under.\n\n")
 MCQ_SYS = "You are taking the All India Bar Examination. Answer with the single letter of the correct option (a, b, c or d) and nothing else."
+LOCAL_MAX_INPUT = 2800      # tokens of question text given to a model run on this machine (the longest fact patterns are cut)
 ID_SCHEMA = {"type": "array", "maxItems": 5, "items": {"type": "object", "properties": {"act": {"type": "string"}, "section": {"type": "string"}}, "required": ["act", "section"]}}
 ALIASES = {"ipc": "indian-penal-code-1860", "indianpenalcode": "indian-penal-code-1860", "bns": "bharatiya-nyaya-sanhita-2023", "bnss": "bharatiya-nagarik-suraksha-sanhita-2023",
            "bsa": "bharatiya-sakshya-adhiniyam-2023", "crpc": "code-of-criminal-procedure-act-1973", "codeofcriminalprocedure": "code-of-criminal-procedure-act-1973",
@@ -84,9 +86,12 @@ def statute_index() -> tuple[dict[str, set[str]], dict[str, str]]:
 
 
 def resolve(act: str, names: dict[str, str]) -> str | None:
-    key = re.sub(r"[^a-z]", "", re.sub(r"^the\s+", "", (act or "").lower()))
+    act = re.sub(r"\(\s*(?:act\s+)?(?:no\.?\s*)?\d+\s+of\s+\d{4}\s*\)|\(\s*(?:[A-Z]\.?){2,6}\s*\)|\(\s*Cr\.?\s?P\.?\s?C\.?\s*\)", " ", act or "")   # "(45 of 1974)", "(IPC)"; an Act's own brackets stay
+    key = re.sub(r"[^a-z]", "", re.sub(r"^the\s+", "", act.lower()))
     if key in ALIASES:
         return ALIASES[key]
+    if "constitution" in key and "amendment" not in key:   # "Indian Constitution, 1950", "Seventh Schedule, Constitution of India"
+        return "constitution-of-india-1949"
     if key in names:
         return names[key]
     s = slug(re.sub(r"^[Tt]he\s+", "", act or ""))
@@ -94,11 +99,19 @@ def resolve(act: str, names: dict[str, str]) -> str | None:
 
 
 def parse_provisions(text: str) -> list[dict]:
-    m = re.search(r"\[.*\]", text or "", re.S)
-    try:
-        rows = json.loads(m.group(0)) if m else []
-    except json.JSONDecodeError:
-        rows = [{"act": a, "section": s} for a, s in re.findall(r'"act"\s*:\s*"([^"]+)"\s*,\s*"section"\s*:\s*"([^"]+)"', text or "")]
+    """The provisions a reply names. A JSON array is read as such; a reply that is not one (a single object, objects
+    separated by commas, an array cut short, prose around them) is read pair by pair, so that the form of a reply
+    does not decide its score."""
+    text = text or ""
+    rows = None
+    m = re.search(r"\[.*\]", text, re.S)
+    if m:
+        try:
+            rows = json.loads(m.group(0))
+        except json.JSONDecodeError:
+            rows = None
+    if not isinstance(rows, list) or not any(isinstance(r, dict) and r.get("act") and r.get("section") for r in rows):
+        rows = [{"act": a, "section": sec.strip()} for a, sec in re.findall(r'"act"\s*:\s*"([^"]+)"\s*,\s*"section"\s*:\s*"?([^",}\n]+)"?', text)]
     return [r for r in rows if isinstance(r, dict) and r.get("act") and r.get("section")][:5]
 
 
@@ -118,7 +131,26 @@ class Quota(RuntimeError):
 
 
 def caller(model: str):
-    """(system, user, max_tokens, schema) -> text, for "gemini…", "gemma…", "groq:<model>" or "openai:<model>"."""
+    """(system, user, max_tokens, schema) -> text, for "gemini…", "gemma…", "groq:<model>", "openai:<model>" or
+    "local:<Hugging Face model id>" (an open-weight chat model run on this machine: no key, no quota, no network
+    once downloaded)."""
+    if model.startswith("local:"):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        name = model.split(":", 1)[1]
+        device = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
+        tok = AutoTokenizer.from_pretrained(name)
+        lm = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float16 if device != "cpu" else torch.float32).to(device).eval()
+        def call(system, user, max_tokens, schema=None):
+            body = tok(user, add_special_tokens=False)["input_ids"]
+            if len(body) > LOCAL_MAX_INPUT:              # cut the question's text, never the chat markers after it
+                user = tok.decode(body[:LOCAL_MAX_INPUT])
+            msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+            enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True).to(device)
+            with torch.no_grad():
+                out = lm.generate(**enc, max_new_tokens=min(max_tokens, 220), do_sample=False, pad_token_id=tok.eos_token_id)
+            return tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+        return call
     if ":" in model:
         kind, name = model.split(":", 1)
         base, key = {"groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY"), "openai": ("https://api.openai.com/v1", "OPENAI_API_KEY")}[kind]
@@ -208,6 +240,13 @@ def collect(model: str, pace: float, api: str, with_rag: bool, limit: int | None
 
 
 # ------------------------------------------------------------------------------------------------ scoring
+def label(stem: str) -> str:
+    """A result file's name as a row label: 'local_Qwen_Qwen2.5_3B_Instruct' -> 'Qwen2.5 3B Instruct (open model, run on this machine)'."""
+    if stem.startswith("local_"):
+        return stem.split("_", 2)[-1].replace("_", " ") + " (open model, run on this machine)"
+    return stem.replace("_", " ")
+
+
 def report() -> dict:
     from .postprocess import ROUTED
     secs, names = statute_index()
@@ -274,7 +313,7 @@ def report() -> dict:
         c = lambda t, k: (f"{i[t][k]:.3f}" + (f" (n={i[t]['n']})" if i[t]["n"] != res["samples"][t] else "")) if i.get(t) else "n/a"
         fab = f"{e['nonexistent_share'] * 100:.1f} % of {e['provisions_named_in_the_complete_codes']}" if "nonexistent_share" in e else ("none: it returns stored text" if name.startswith("LawLine") else "n/a")
         ab = "; ".join(f"{'with LawLine retrieval ' if t == 'aibe_rag' else ''}{e[t]['accuracy'] * 100:.1f} % ({e[t]['n']})" for t in ("aibe", "aibe_rag") if t in e) or "n/a"
-        lines.append(f"| {name} | {c('bns_qa', 'first_is_right')} | {c('bns_qa', 'right_in_five')} | {c('const_qa', 'first_is_right')} | {c('const_qa', 'right_in_five')} | {c('ipc_facts', 'recall_at_5')} | {fab} | {ab} |")
+        lines.append(f"| {label(name)} | {c('bns_qa', 'first_is_right')} | {c('bns_qa', 'right_in_five')} | {c('const_qa', 'first_is_right')} | {c('const_qa', 'right_in_five')} | {c('ipc_facts', 'recall_at_5')} | {fab} | {ab} |")
     (OUT / "llm_comparison.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return res

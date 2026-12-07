@@ -8,6 +8,7 @@ baselines, and the update run record); it measures nothing itself, and leaves ou
 from __future__ import annotations
 import json
 from ..config import RESULTS_DIR
+from .compare_llms import label as model_label
 
 X = RESULTS_DIR / "extras"
 TASKS = [("bns_qa", "BNS-QA"), ("const_qa", "Constitution-QA"), ("ipc_facts", "IPC facts"), ("sc_case", "SC cases")]
@@ -65,16 +66,18 @@ def main() -> None:
             fab = (f"{e['nonexistent_share'] * 100:.1f} % of {e['provisions_named_in_the_complete_codes']}" if "nonexistent_share" in e
                    else ("none (it returns stored text)" if name.startswith("LawLine") else "n/a"))
             bar = "; ".join(f"{'with LawLine passages ' if t == 'aibe_rag' else 'alone '}{e[t]['accuracy'] * 100:.1f} % (n={e[t]['n']})" for t in ("aibe", "aibe_rag") if t in e) or "n/a"
-            out.append(f"| {name.replace('_', ' ')} | {cell(i, 'bns_qa', 'first_is_right')} | {cell(i, 'bns_qa', 'right_in_five')} | {cell(i, 'const_qa', 'first_is_right')} | "
+            out.append(f"| {model_label(name)} | {cell(i, 'bns_qa', 'first_is_right')} | {cell(i, 'bns_qa', 'right_in_five')} | {cell(i, 'const_qa', 'first_is_right')} | "
                        f"{cell(i, 'const_qa', 'right_in_five')} | {cell(i, 'ipc_facts', 'recall_at_5')} | {fab} | {bar} |")
         out += ["", "LawLine on exactly the questions each model answered (right provision in five for BNS and Constitution, recall@5 for IPC facts):", ""]
         for name, e in llm["systems"].items():
             w = e.get("lawline_on_the_same_questions")
             if w:
-                out.append(f"- against {name.replace('_', ' ')}: BNS {cell(w, 'bns_qa', 'right_in_five')}, Constitution {cell(w, 'const_qa', 'right_in_five')}, IPC facts {cell(w, 'ipc_facts', 'recall_at_5')}")
+                out.append(f"- against {model_label(name)}: BNS {cell(w, 'bns_qa', 'right_in_five')}, Constitution {cell(w, 'const_qa', 'right_in_five')}, IPC facts {cell(w, 'ipc_facts', 'recall_at_5')}")
         out += ["", "How to read it. The models had no access to any text; LawLine retrieved from its corpus. \"Do not exist\" counts named provisions of the five complete codes",
-                "(IPC, BNS, BNSS, BSA, Constitution) whose section number is not in that code. Only models reachable with the project's one free-tier key could be run; models of",
-                "other vendors need their own keys (`--models groq:… openai:…`).", ""]
+                "(IPC, BNS, BNSS, BSA, Constitution) whose section number is not in that code. The hosted models are those reachable with the project's one free-tier key;",
+                "two small open models were run on the project laptop (`--models local:<Hugging Face id>`), with the same prompts and no quota. Hosted models of other",
+                "vendors need their own keys (`--models groq:… openai:…`). A reply that is a single object, or objects without the enclosing list, is read pair by pair,",
+                "so the form of a reply does not decide its score.", ""]
 
     bl = _j("ipc_baselines.json")
     if bl or sig:
