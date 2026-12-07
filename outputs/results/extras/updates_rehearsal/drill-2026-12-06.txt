@@ -1,0 +1,41 @@
+Rehearsal in <tmp>/lawline-drill-4sfskxgr (the live update state is not touched)
+
+1. Before. Question: How is an entry in a banker's book proved in court?
+      1. Section 4, Bankers Book Evidence Act, 1891                                     
+      2. Section 6, Bankers Book Evidence Act, 1891                                     
+      3. Section 5, Bankers Book Evidence Act, 1891                                     
+      4. Section 2, Bankers Book Evidence Act, 1891                                     
+      5. Section 28, Bharatiya Sakshya Adhiniyam, 2023                                  
+
+2. A new Act is detected and prepared (official text from India Code), and waits for a person.
+      pending: Bankers' Books Evidence Act, 2026: 16 provisions, 1 repeal notice(s)
+      approved (by: drill). Taking it in:
+      embedding 24 new chunks (0 reused)
+      rebuilding BM25 and the knowledge graph over 204,450 chunks
+      gate: 200 benchmark queries on the base corpus and on the updated one
+      promoted gen-0001: 16 added, 0 amended, 1 notices
+      -> promoted as gen-0001: 16 provisions added, 1 notice; gate Recall@5 0.733 -> 0.733 on 200 queries, 16/16 new provisions reachable
+
+3. After. The same question:
+      1. Section 4, Bankers Book Evidence Act, 1891                                     [repealed]
+      2. Section 5, Bankers' Books Evidence Act, 2026                                   [added by update]
+      3. Section 8, Bankers' Books Evidence Act, 2026                                   [added by update]
+      4. Section 6, Bankers Book Evidence Act, 1891                                     [repealed]
+      5. Section 5, Bankers Book Evidence Act, 1891                                     [repealed]
+
+4. An amendment (invented text, marked as such) rewords section 5 of that Act.
+      embedding 1 new chunks (23 reused)
+      rebuilding BM25 and the knowledge graph over 204,450 chunks
+      gate: 200 benchmark queries on the base corpus and on the updated one
+      promoted gen-0002: 0 added, 1 amended, 0 notices
+      -> promoted as gen-0002: 1 provision amended
+      previous wording archived: 1 version(s), current until 2026-12-06
+      difference: 19 words added, 0 removed
+      the new wording is what retrieval returns: yes
+
+5. Roll back the amendment.
+      now serving gen-0001; the invented sentence is gone: yes
+      rolled back once more: serving the base corpus
+
+Rehearsal passed in 115 s. Scratch directory removed; live state untouched.
+exit=

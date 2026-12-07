@@ -1,0 +1,120 @@
+{
+  "lengths": {
+    "route_threshold_words": 100,
+    "graph_slot_max_words": 40,
+    "split": "str.split(), as the router counts",
+    "tasks": {
+      "bns_qa": {
+        "n": 600,
+        "min": 7,
+        "p5": 9.0,
+        "median": 18.0,
+        "p95": 40.0,
+        "max": 59,
+        "over_40": 29,
+        "over_100_routed_as_narrative": 0,
+        "at_most_100_routed_as_question": 600
+      },
+      "const_qa": {
+        "n": 124,
+        "min": 5,
+        "p5": 8.0,
+        "median": 14.0,
+        "p95": 22.0,
+        "max": 32,
+        "over_40": 0,
+        "over_100_routed_as_narrative": 0,
+        "at_most_100_routed_as_question": 124
+      },
+      "ipc_facts": {
+        "n": 500,
+        "min": 62,
+        "p5": 114.95,
+        "median": 206.5,
+        "p95": 305.0,
+        "max": 322,
+        "over_40": 500,
+        "over_100_routed_as_narrative": 487,
+        "at_most_100_routed_as_question": 13
+      },
+      "sc_case": {
+        "n": 586,
+        "min": 40,
+        "p5": 57.0,
+        "median": 73.0,
+        "p95": 93.75,
+        "max": 116,
+        "over_40": 584,
+        "over_100_routed_as_narrative": 8,
+        "at_most_100_routed_as_question": 578
+      }
+    }
+  },
+  "train_gold_overlap": {
+    "bns_qa": {
+      "train_pairs": 5724,
+      "distinct_gold_docs": 105,
+      "gold_docs_also_training_positives": 0,
+      "queries_with_a_seen_answer": 0,
+      "queries_all_answers_seen": 0,
+      "queries": 600,
+      "near_duplicate_questions_jaccard_ge_0.7": 36,
+      "exact_duplicate_questions": 2
+    },
+    "const_qa": {
+      "train_pairs": 292,
+      "distinct_gold_docs": 113,
+      "gold_docs_also_training_positives": 43,
+      "queries_with_a_seen_answer": 60,
+      "queries_all_answers_seen": 52,
+      "queries": 124,
+      "near_duplicate_questions_jaccard_ge_0.7": 16,
+      "exact_duplicate_questions": 1
+    },
+    "ipc_facts": {
+      "train_pairs": 12000,
+      "distinct_gold_docs": 111,
+      "gold_docs_also_training_positives": 101,
+      "queries_with_a_seen_answer": 500,
+      "queries_all_answers_seen": 489,
+      "queries": 500
+    },
+    "sc_case": {
+      "train_pairs": 0,
+      "distinct_gold_docs": 586,
+      "gold_docs_also_training_positives": 0,
+      "queries_with_a_seen_answer": 0,
+      "queries_all_answers_seen": 0,
+      "queries": 586
+    }
+  },
+  "ipc_masking": {
+    "queries": 500,
+    "strict_section_reference": 8,
+    "strict_pattern": "'section'/'sections'/'s.'/'u/s' followed by a gold number",
+    "bare_number_anywhere": 11,
+    "bare_pattern": "the gold number as a free-standing token (dates and case numbers can match)",
+    "masked_token_present": 497
+  },
+  "hard_negatives": {
+    "triplets": 13016,
+    "negatives_matched_to_a_document": 12936,
+    "type_rule": "doc_type of the matched chunk; otherwise a statute header ('<Act> \u2014 Section N') means statute",
+    "long_anchors_over_100_words": {
+      "n": 6849,
+      "negative_is_judgment": 6848,
+      "negative_is_statute": 1,
+      "negative_contains_anchor_first_120_chars": 1345,
+      "negative_contains_anchor_first_200_normalised_chars": 1148,
+      "negative_from_hc_excerpts": 6844
+    },
+    "short_anchors": {
+      "n": 6167,
+      "negative_is_judgment": 1582,
+      "negative_is_statute": 4585,
+      "negative_contains_anchor_first_120_chars": 7,
+      "negative_contains_anchor_first_200_normalised_chars": 4,
+      "negative_from_hc_excerpts": 809
+    }
+  }
+}

@@ -88,7 +88,12 @@ def readme_block(f: dict) -> str:
                 f"against {lm['v1_hit5'] * 100:.0f} % on v1, which held {lm['v1_held']} of the judgments. Every target was added to {c['version']} by name, so this shows that an added judgment",
                 "can be found from a plain question; it does not measure how much case law is covered (`lawline/eval/landmark_eval.py`)."]
     ft = f["finetune"]
-    out += ["", f"Fine-tuning lifts IPC fact-pattern→section retrieval from {ft['ipc_facts']['base']:.2f} to {ft['ipc_facts']['ft']:.3f} R@5 and BNS-QA from {ft['bns_qa']['base']:.2f} to {ft['bns_qa']['ft']:.2f} on unseen sections."]
+    out += ["", f"Fine-tuning lifts IPC fact-pattern→section retrieval from {ft['ipc_facts']['base']:.2f} to {ft['ipc_facts']['ft']:.3f} R@5 on held-out cases, and BNS-QA from {ft['bns_qa']['base']:.2f} to {ft['bns_qa']['ft']:.2f} on held-out sections."]
+    bl = _json(RESULTS_DIR / "extras" / "ipc_baselines.json")
+    if bl:                                    # written by lawline.eval.baselines; absent on a checkout that has not run it
+        ls, tf = bl["label_set"], bl["systems"]["TF-IDF + logistic regression"]
+        out += [f"The IPC task is close to closed-set classification ({ls['distinct_gold_sections']} distinct gold sections over {ls['classes_seen_in_training']} training labels): a TF-IDF classifier trained on the same",
+                f"{ls['train_pairs']:,} facts reaches {tf['R@5']:.3f} R@5 there, and the retriever's case is the open domain of {c['provisions']:,} provisions (`docs/EVALUATION_NOTES.md`)."]
     if an:
         note = f" (measured on {an['corpus']}, not re-run on {c['version']})" if an["corpus"] != c["version"] else ""
         out.append(f"Grounding raises AIBE accuracy from {an['closed_book'] * 100:.1f} % to {an['with_retrieval'] * 100:.1f} % (n = {an['n']}) and judged faithfulness to {an['faithfulness']:.1f}/2 with {an['gold_cited'] * 100:.0f} % of answers citing the gold provision{note}.")

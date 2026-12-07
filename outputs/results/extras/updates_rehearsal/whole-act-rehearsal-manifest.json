@@ -1,0 +1,44 @@
+{
+ "generation": "gen-0001",
+ "parent": null,
+ "created_at": "2026-12-06T09:32:25Z",
+ "base": {
+  "chunks": 204426,
+  "ids_sha1": "08d6acb515922eb88b7ca68ef6780d2e88c5cc10"
+ },
+ "faiss_tag": "ft",
+ "embed_model": "outputs/models/lawline-bge-small-legal",
+ "dim": 384,
+ "counts": {
+  "documents": 201,
+  "chunks": 259,
+  "added": 32,
+  "amended": 169,
+  "superseded_base_documents": 169,
+  "chunks_embedded": 259,
+  "chunks_reused": 0
+ },
+ "live": {
+  "documents": 53778,
+  "chunks": 204452,
+  "kg": {
+   "nodes": {
+    "act": 1032,
+    "section": 39415,
+    "case": 14363,
+    "topic": 2133,
+    "concept": 221
+   },
+   "edges": {
+    "HAS_SECTION": 39415,
+    "REFERS_TO": 29818,
+    "CITES": 23596,
+    "ABOUT": 3041,
+    "CITES_CASE": 26,
+    "GOVERNED_BY": 488
+   }
+  }
+ },
+ "run_id": "r20261206T093203Z",
+ "base_version": "v2"
+}
