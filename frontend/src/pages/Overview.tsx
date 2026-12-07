@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { api, measuredOn, type Analytics, type MapRow, type Stats } from "@/lib/api";
+import { api, measuredOn, servedLine, type Analytics, type MapRow, type Stats } from "@/lib/api";
 import { useFetch } from "@/lib/hooks";
 import { activity, files } from "@/lib/store";
 import { Button, Card, ErrorBox, Input, Page, Section, Skeleton, Stat, StatStrip } from "@/components/ui";
@@ -41,6 +41,7 @@ export default function Overview() {
           <Stat label="Bar exam accuracy" value={`${((ae?.aibe?.rag_acc ?? 0) * 100).toFixed(1)}%`} sub={`closed-book ${((ae?.aibe?.closed_book_acc ?? 0) * 100).toFixed(1)}%${measuredOn(st)}`} />
         </StatStrip>
       ) : <Skeleton className="h-[104px]" />}
+      {st && <p className="-mt-3 text-[12.5px] text-ink-3">The counts and benchmark figures above are for base corpus {st.corpus_version ?? "v2"}. {servedLine(st) ?? "No updates have been taken in."} <Link to="/app/updates" className="link">Law updates</Link></p>}
 
       <section aria-labelledby="modules">
         <h2 id="modules" className="mb-3 text-[15px] font-semibold text-ink">Modules</h2>

@@ -1,23 +1,28 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeftRight, Columns3, MessageSquareText, Network, Wand2 } from "lucide-react";
-import { api, type Simplified } from "@/lib/api";
+import { api, type PassageStatus, type PassageUpdate, type Simplified } from "@/lib/api";
 import { useFetch } from "@/lib/hooks";
 import { toast } from "@/lib/store";
-import { Button, Callout, Caption, Card, CopyButton, ErrorBox, Field, Input, Page, PinButton, Section, Select, Skeleton, Tabs, Tag } from "@/components/ui";
+import { Button, Callout, Caption, Card, CopyButton, ErrorBox, Field, Input, Page, PinButton, Section, Select, Skeleton, StatusLine, Tabs, Tag, UpdatedTag } from "@/components/ui";
 import { Chart, C } from "@/lib/plotly";
 import CorpusScatter from "@/components/CorpusScatter";
 import { cn } from "@/lib/utils";
 
 type Act = { act: string; sections: number; year: number | null };
 type Sec = { section: string; title: string; doc_id: string };
-type Prov = { doc_id: string; act: string; section: string; title: string; citation: string; text: string; cites: { id: string; label: string; court: string; year: number }[]; refers_to: string[]; concepts: string[] };
+type Prov = { doc_id: string; act: string; section: string; title: string; citation: string; text: string; cites: { id: string; label: string; court: string; year: number }[]; refers_to: string[]; concepts: string[];
+  status?: PassageStatus | null; updated?: PassageUpdate | null;
+  /** The section number the text itself carries, when it differs from the number the source filed it under. */
+  number_check?: { ok: boolean; text_number?: string | null } | null };
 const FAV = ["Indian Penal Code, 1860", "Bharatiya Nyaya Sanhita, 2023", "Constitution of India, 1949", "Code of Criminal Procedure Act, 1973", "Bharatiya Nagarik Suraksha Sanhita, 2023", "Indian Evidence Act, 1872", "Indian Contract Act, 1872", "Negotiable Instruments Act, 1881"];
 const CODE: Record<string, string> = { "Indian Penal Code, 1860": "IPC", "Bharatiya Nyaya Sanhita, 2023": "BNS", "Code of Criminal Procedure Act, 1973": "CRPC", "Bharatiya Nagarik Suraksha Sanhita, 2023": "BNSS", "Indian Evidence Act, 1872": "IEA", "Bharatiya Sakshya Adhiniyam, 2023": "BSA" };
 /** "Section 302. Murder — Indian Penal Code, 1860" -> "Murder" */
 const heading = (title: string) => title.split(" — ")[0].replace(/^(Section|Article)\s+\S+\.\s*/i, "").replace(/^\d+[A-Z]*\.\s*/, "").trim();
 /** The stored text repeats "Act — Section N." in front of the provision; the pane already shows that as its heading. */
 const body = (text: string) => text.replace(/^.*?—\s*(Section|Article) \S+\.\s*/, "");
+/** The graph's id for a section: "sec:<act slug>:<SECTION>" (lawline/api_ext.py provision()). The slug is the middle of the doc id. */
+const graphNode = (p: { doc_id: string; act: string; section: string }) => `sec:${p.doc_id.split("::")[1] ?? p.act.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}:${p.section.toUpperCase()}`;
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
 
 export default function Provisions() {
@@ -59,6 +64,11 @@ export default function Provisions() {
             <Card as="article">
               <Caption>{p.act}</Caption>
               <h2 className="mt-1 font-serif text-[24px] font-medium leading-tight text-ink">{word} {p.section}{heading(p.title) && <span className="text-ink-2">. {heading(p.title)}</span>}</h2>
+              {(p.status || p.updated) && <div className="mt-3 space-y-2">
+                {p.status && <StatusLine status={p.status} />}
+                {p.updated && <p className="flex flex-wrap items-center gap-2 text-[13.5px] text-ink-2"><UpdatedTag updated={p.updated} />{p.updated.kind === "amended" && <Link className="link" to={`/app/updates?diff=${encodeURIComponent(p.doc_id)}`}>Compare with the earlier wording</Link>}</p>}
+              </div>}
+              {p.number_check?.ok === false && p.number_check.text_number && <Callout tone="warn" className="mt-3">Stored as {word.toLowerCase()} {p.section}; the text is {word.toLowerCase()} {p.number_check.text_number}. The source dataset filed it under a different number. The text is shown as published.</Callout>}
               <p className="statute mt-4">{body(p.text)}</p>
               {p.concepts.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{p.concepts.map(c => <Tag key={c}>{c}</Tag>)}</div>}
               {plain && <Callout tone="info" title="In plain words" className="mt-5"><p>{plain.plain}</p><p className="mt-2 text-ink-2"><span className="font-medium text-ink">Example.</span> {plain.example}</p>{plain.do_dont?.length > 0 && <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-2">{plain.do_dont.map((d, i) => <li key={i}>{d}</li>)}</ul>}</Callout>}
@@ -67,7 +77,7 @@ export default function Provisions() {
                 <Button onClick={simplify} disabled={simpleBusy || !!plain}><Wand2 className="h-4 w-4" aria-hidden />{simpleBusy ? "Simplifying…" : "Simplify"}</Button>
                 {CODE[p.act] && <Button onClick={() => nav(`/app/transition?act=${CODE[p.act]}&section=${encodeURIComponent(p.section)}`)}><ArrowLeftRight className="h-4 w-4" aria-hidden />2023 bridge</Button>}
                 <Button onClick={() => nav(`/app/compare?ids=${encodeURIComponent(p.doc_id)}`)}><Columns3 className="h-4 w-4" aria-hidden />Compare</Button>
-                <Button variant="ghost" onClick={() => nav("/app/graph")}><Network className="h-4 w-4" aria-hidden />Graph</Button>
+                <Button variant="ghost" onClick={() => nav(`/app/graph?node=${encodeURIComponent(graphNode(p))}`)}><Network className="h-4 w-4" aria-hidden />Graph</Button>
                 <span className="ml-auto flex items-center"><CopyButton text={p.text} /><PinButton kind="provision" title={p.citation} body={p.text} meta={{ to: `/app/provisions?doc=${encodeURIComponent(p.doc_id)}` }} /></span>
               </div>
               <p className="num mt-3 text-[13px] text-ink-3">{plural(p.cites.length, "citing judgment", "citing judgments")} · {plural(p.refers_to.length, "cross-reference", "cross-references")} · {plural(p.concepts.length, "concept", "concepts")}</p>

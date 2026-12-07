@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
-import { api, type Analytics as A, type Row } from "@/lib/api";
+import { api, servedLine, type Analytics as A, type Row, type Stats } from "@/lib/api";
 import { useFetch } from "@/lib/hooks";
 import { Button, Empty, ErrorBox, Field, Page, Section, Select, Skeleton, Stat, StatStrip } from "@/components/ui";
 import { Chart, C, PALETTE, SEQ } from "@/lib/plotly";
@@ -44,7 +44,7 @@ function Figure({ title, desc, rows, cols, children }: { title: string; desc?: R
 }
 
 export default function AnalyticsPage() {
-  const a = useFetch(() => api.get<A>("/analytics")); const [params, setParams] = useSearchParams(); const [metric, setMetric] = useState("R@5");
+  const a = useFetch(() => api.get<A>("/analytics")); const st = useFetch(() => api.get<Stats>("/stats")); const [params, setParams] = useSearchParams(); const [metric, setMetric] = useState("R@5");
   const view = (VIEW_IDS.includes(params.get("view") ?? "") ? params.get("view") : "ablation") as View;
   const setView = (v: string) => setParams(v === "ablation" ? {} : { view: v }, { replace: true });
   const d = a.data;
@@ -128,7 +128,7 @@ export default function AnalyticsPage() {
           </>}
 
           {view === "finetune" && <>
-            <Figure title="Dense retriever before and after fine-tuning" desc={`Recall@5 by task. IPC fact patterns go from ${get(d.ablation_base, "faiss", "ipc_facts", "R@5").toFixed(2)} to ${f3(get(d.ablation_ft, "faiss", "ipc_facts", "R@5"))} and BNS questions from ${get(d.ablation_base, "faiss", "bns_qa", "R@5").toFixed(2)} to ${get(d.ablation_ft, "faiss", "bns_qa", "R@5").toFixed(2)}, on sections held out of training.`} rows={[...d.ablation_base.filter(r => r.config === "faiss").map(r => ({ ...r, encoder: "base" })), ...d.ablation_ft.filter(r => r.config === "faiss").map(r => ({ ...r, encoder: "fine-tuned" }))]} cols={["encoder", "task", ...METRICS, "n"]}>
+            <Figure title="Dense retriever before and after fine-tuning" desc={`Recall@5 by task. IPC fact patterns go from ${get(d.ablation_base, "faiss", "ipc_facts", "R@5").toFixed(2)} to ${f3(get(d.ablation_ft, "faiss", "ipc_facts", "R@5"))} and BNS questions from ${get(d.ablation_base, "faiss", "bns_qa", "R@5").toFixed(2)} to ${get(d.ablation_ft, "faiss", "bns_qa", "R@5").toFixed(2)}. BNS test sections were held out of training; IPC test cases were held out, their sections were not.`} rows={[...d.ablation_base.filter(r => r.config === "faiss").map(r => ({ ...r, encoder: "base" })), ...d.ablation_ft.filter(r => r.config === "faiss").map(r => ({ ...r, encoder: "fine-tuned" }))]} cols={["encoder", "task", ...METRICS, "n"]}>
               <Chart height={340} data={[{ type: "bar", name: "Base encoder", x: TASKS.map(t => t[1]), y: TASKS.map(t => get(d.ablation_base, "faiss", t[0], "R@5")), marker: { color: C.muted }, hovertemplate: "%{x}<br>base %{y:.3f}<extra></extra>" }, { type: "bar", name: "Legally fine-tuned", x: TASKS.map(t => t[1]), y: TASKS.map(t => get(d.ablation_ft, "faiss", t[0], "R@5")), marker: { color: C.primary }, hovertemplate: "%{x}<br>fine-tuned %{y:.3f}<extra></extra>" }]} layout={{ barmode: "group", yaxis: { range: [0, 1], title: { text: "Recall@5" } }, margin: { l: 52, r: 16, t: 8, b: 30 } }} />
             </Figure>
             <div className="grid gap-6 xl:grid-cols-2">
@@ -159,7 +159,7 @@ export default function AnalyticsPage() {
               <Figure title="Bar exam accuracy with and without retrieval" desc={`AIBE multiple-choice questions, n = ${ae.aibe.n}. The same generator answers closed-book and with LawLine retrieval.${old("answer_eval")}`} rows={[{ setting: "closed-book", accuracy: ae.aibe.closed_book_acc, n: ae.aibe.n }, { setting: "LawLine retrieval", accuracy: ae.aibe.rag_acc, n: ae.aibe.n }]}>
                 <Chart height={320} data={[{ type: "bar", x: ["Closed-book", "LawLine retrieval"], y: [ae.aibe.closed_book_acc, ae.aibe.rag_acc], marker: { color: [C.muted, C.fg] }, width: 0.45, text: [ae.aibe.closed_book_acc, ae.aibe.rag_acc].map(v => pct(v, 1)), textposition: "outside", cliponaxis: false, hovertemplate: "%{x}: %{y:.1%}<extra></extra>" } as never]} layout={{ yaxis: { range: [0, 1], tickformat: ".0%" }, showlegend: false, margin: { l: 44, r: 16, t: 20, b: 30 } }} />
               </Figure>
-              <Figure title="Judged answer quality" desc={`n = ${ae.rag.n}, scored by an independent judge model. Correctness and faithfulness are means on a 0 to 2 scale, shown as a share of the maximum.${old("answer_eval")}`} rows={d.grounded} cols={["qid", "task", "question", "retrieval_hit", "gold_cited", "closed_correct", "closed_faithful", "rag_correct", "rag_faithful", "rag_reason"]}>
+              <Figure title="Judged answer quality" desc={`n = ${ae.rag.n}, scored by a different Gemini model as judge (not blinded to condition). Correctness and faithfulness are means on a 0 to 2 scale, shown as a share of the maximum.${old("answer_eval")}`} rows={d.grounded} cols={["qid", "task", "question", "retrieval_hit", "gold_cited", "closed_correct", "closed_faithful", "rag_correct", "rag_faithful", "rag_reason"]}>
                 {(() => { const xs = ["Correctness", "Faithfulness", "Fully correct", "Fabricated citations"]; const ys = (k: "closed" | "rag") => [ae[k]["correctness_mean(0-2)"] / 2, ae[k]["faithfulness_mean(0-2)"] / 2, ae[k].fully_correct_rate, ae[k].fabricated_citation_rate]; return <Chart height={320} data={[{ type: "bar", name: "Closed-book", x: xs, y: ys("closed"), marker: { color: C.muted }, hovertemplate: "%{x}<br>closed-book %{y:.0%}<extra></extra>" }, { type: "bar", name: "LawLine retrieval", x: xs, y: ys("rag"), marker: { color: C.fg }, hovertemplate: "%{x}<br>LawLine %{y:.0%}<extra></extra>" }]} layout={{ barmode: "group", yaxis: { range: [0, 1], tickformat: ".0%" }, margin: { l: 44, r: 16, t: 8, b: 30 } }} />; })()}
               </Figure>
             </div>
@@ -199,6 +199,7 @@ export default function AnalyticsPage() {
               {hasDocs && <Section title="What was added" desc="Sources, licences and selection rules are in docs/DATA_SOURCES.md.">
                 <Table rows={[["Supreme Court Reports, 1950 to 2025", "sc_reports"], ["High Court judgments, 24 High Courts other than Patna", "hc_judgments"], ["Sections of central Acts", "key_acts"]].map(([l, k]) => ({ source: l, documents: docs("v2", k) }))} />
               </Section>}
+              {servedLine(st.data) && <p className="text-[12.5px] text-ink-3">Every figure on this page was measured on base corpus v2. {servedLine(st.data)}</p>}
             </>;
           })() : <Empty title="No earlier corpus to compare" desc="Results from before the corpus expansion were not found in the results folder." />)}
 

@@ -2,22 +2,26 @@ import { useState } from "react";
 import { Download, FileSearch, Upload } from "lucide-react";
 import { api } from "@/lib/api";
 import { download } from "@/lib/export";
-import { Button, Caption, Card, CopyButton, Empty, ErrorBox, Field, Page, PinButton, Section, Skeleton, Source, Stat, StatStrip, Tag, Textarea, UploadButton, Workbench } from "@/components/ui";
+import { Button, Callout, Caption, Card, CopyButton, Empty, ErrorBox, Field, Page, PinButton, Section, Skeleton, Source, Stat, StatStrip, Tag, Textarea, UploadButton, Workbench } from "@/components/ui";
 import Md from "@/components/Md";
 
-type Out = { mentions: Record<string, string[]>; words: number; provisions: { citation: string; doc_id: string; text: string }[]; related: { citation: string; sources: string[]; text: string }[]; brief?: string };
+type Out = { mentions: Record<string, string[]>; words: number; provisions: { citation: string; doc_id: string; text: string }[]; related: { citation: string; sources: string[]; text: string }[]; brief?: string | null; text?: string;
+  /** Set when a brief was asked for and the model could not write it; the scan is still returned. */
+  degraded?: { reason?: string } | null };
 
 export default function Analyzer() {
-  const [text, setText] = useState(""); const [out, setOut] = useState<Out | null>(null); const [busy, setBusy] = useState<"" | "scan" | "brief">(""); const [err, setErr] = useState<string | null>(null);
+  const [text, setText] = useState(""); const [out, setOut] = useState<Out | null>(null); const [busy, setBusy] = useState<"" | "scan" | "brief">(""); const [err, setErr] = useState<string | null>(null); const [file, setFile] = useState<string | null>(null);
   async function run(brief: boolean) { setBusy(brief ? "brief" : "scan"); setErr(null); try { setOut(await api.post<Out>("/analyze", { text, brief })); } catch (e) { setErr(String(e)); } finally { setBusy(""); } }
-  async function upload(f: File) { setBusy("scan"); setErr(null); try { const o = await api.upload<Out>("/analyze/upload", f); setOut(o); setText(t => t || `(uploaded ${f.name})`); } catch (e) { setErr(String(e)); } finally { setBusy(""); } }
+  // The brief is written from the text in the box, so after an upload the box must hold the document's text, not its name.
+  // /analyze/upload returns the text it extracted; for a plain-text file the browser can read it too if an older server does not.
+  async function upload(f: File) { setBusy("scan"); setErr(null); try { const o = await api.upload<Out>("/analyze/upload", f); setOut(o); const t = o.text ?? (f.name.toLowerCase().endsWith(".pdf") ? "" : await f.text()); if (t.trim()) { setText(t); setFile(f.name); } else setErr("The file was scanned, but its text could not be shown here. Paste the text to write a brief."); } catch (e) { setErr(String(e)); } finally { setBusy(""); } }
   const short = text.length < 20;
   return (
-    <Page title="Document Analyzer" desc="Paste an FIR, a notice, a contract clause or an extract from a judgment. LawLine finds the provisions it mentions, pulls their text, retrieves related law and can write a brief grounded in those passages.">
+    <Page title="Document Analyzer" desc="Paste an FIR, a notice, a contract clause or an extract from a judgment. LawLine finds the provisions it mentions, pulls their text, retrieves related law and can have the model write a brief from those passages.">
       <Workbench input={
         <Card className="space-y-4">
-          <Field label="Document text" hint="At least 20 characters, or upload a file instead.">
-            <Textarea rows={12} value={text} onChange={e => setText(e.target.value)} placeholder="e.g. The accused is charged under Sections 420 and 120B IPC and Section 66D of the IT Act…" />
+          <Field label="Document text" hint={file ? `Text read from ${file}. Edit it here before writing a brief if you need to.` : "At least 20 characters, or upload a file instead."}>
+            <Textarea rows={12} value={text} onChange={e => { setText(e.target.value); setFile(null); }} placeholder="e.g. The accused is charged under Sections 420 and 120B IPC and Section 66D of the IT Act…" />
           </Field>
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" disabled={short || !!busy} onClick={() => run(false)}><FileSearch className="h-4 w-4" aria-hidden />{busy === "scan" ? "Scanning…" : "Scan provisions"}</Button>
@@ -41,11 +45,12 @@ export default function Analyzer() {
               {out.mentions.acts.length > 0 && <div><Caption>Acts named</Caption><div className="mt-1.5 flex flex-wrap gap-1.5">{out.mentions.acts.map(a => <Tag key={a}>{a}</Tag>)}</div></div>}
               {out.mentions.concepts.length > 0 && <div><Caption>Legal concepts</Caption><div className="mt-1.5 flex flex-wrap gap-1.5">{out.mentions.concepts.map(c => <Tag key={c}>{c}</Tag>)}</div></div>}
             </Card>)}
+          {!out.brief && out.degraded && <Callout tone="info" title="No brief was written">{out.degraded.reason ?? "The language model is unavailable right now."} Try again in a minute.</Callout>}
           {out.brief && (
-            <Section title="Grounded brief" desc="Written only from the provisions and passages listed below." actions={<><CopyButton labelled text={out.brief} /><Button size="sm" onClick={() => download("lawline_brief.md", out.brief!)}><Download className="h-4 w-4" aria-hidden />Download</Button><PinButton labelled kind="brief" title="Document brief" body={out.brief} meta={{ to: "/app/analyze" }} /></>}>
+            <Section title="Grounded brief" desc="Written by the model from your document and the provisions and passages below, which it is told to use and cite. Check each citation against them." actions={<><CopyButton labelled text={out.brief} /><Button size="sm" onClick={() => download("lawline_brief.md", out.brief!)}><Download className="h-4 w-4" aria-hidden />Download</Button><PinButton labelled kind="brief" title="Document brief" body={out.brief} meta={{ to: "/app/analyze" }} /></>}>
               <Md text={out.brief} />
             </Section>)}
-          <Section title="Provisions referenced" desc="Each provision the document names, with its text." flush>
+          <Section title="Provisions named or linked" desc="Provisions the document names, and provisions the knowledge graph links to what it mentions, with their text." flush>
             {out.provisions.length ? <ul className="divide-y divide-line border-t border-line">{out.provisions.map(p => <li key={p.doc_id}><details className="group px-5 py-3"><summary className="cursor-pointer text-[14px] font-medium text-ink marker:text-ink-3">{p.citation}</summary><p className="statute-sm mt-2">{p.text}</p></details></li>)}</ul> : <p className="px-5 pb-5 text-[14px] text-ink-3">No explicit provisions were detected.</p>}
           </Section>
           <Section title="Related law" desc="Retrieved by the hybrid pipeline for this document." flush>

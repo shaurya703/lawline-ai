@@ -30,8 +30,8 @@ export const unpin = (id: string) => files.set(s => ({ items: s.items.filter(i =
 export const annotate = (id: string, note: string) => files.set(s => ({ items: s.items.map(i => i.id === id ? { ...i, note } : i) }));
 
 export const ACCENTS = ["oxblood", "navy", "forest", "plum", "slate"] as const;
-export type Settings = { accent: (typeof ACCENTS)[number]; motion: "full" | "reduced"; typewriter: boolean; voice: boolean; autoSpeak: boolean; style: string; lang: string; density: "comfortable" | "compact"; apiBase: string; rerank: boolean; sidebar: "expanded" | "hidden" };
-export const settings = makeStore<Settings>("lawline.settings", { accent: "oxblood", motion: "full", typewriter: true, voice: true, autoSpeak: false, style: "Plain English", lang: "—", density: "comfortable", apiBase: "", rerank: true, sidebar: "expanded" });
+export type Settings = { accent: (typeof ACCENTS)[number]; motion: "full" | "reduced"; typewriter: boolean; voice: boolean; autoSpeak: boolean; style: string; lang: string; density: "comfortable" | "compact"; apiBase: string; rerank: boolean; sidebar: "expanded" | "hidden"; adminToken: string };
+export const settings = makeStore<Settings>("lawline.settings", { accent: "oxblood", motion: "full", typewriter: true, voice: true, autoSpeak: false, style: "Plain English", lang: "—", density: "comfortable", apiBase: "", rerank: true, sidebar: "expanded", adminToken: "" });
 // Values saved by the previous interface (neon accents, icon rail) fall back to the defaults.
 if (!ACCENTS.includes(settings.get().accent)) settings.set({ accent: "oxblood" });
 if (settings.get().sidebar !== "expanded" && settings.get().sidebar !== "hidden") settings.set({ sidebar: "expanded" });

@@ -2,6 +2,7 @@ import { Bookmark, BookmarkCheck, Check, CircleAlert, Copy, Info, TriangleAlert,
 import { Component, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { pin, toasts, type FileKind } from "@/lib/store";
+import { longDate, statusLabel } from "@/lib/api";
 import { copy as copyText } from "@/lib/export";
 
 /* ------------------------------------------------------------------ layout */
@@ -234,7 +235,36 @@ export function PinButton({ kind, title, body, meta, labelled }: { kind: FileKin
 export function CopyButton({ text, labelled }: { text: string; labelled?: boolean }) {
   return labelled ? <Button size="sm" onClick={() => copyText(text)}><Copy className="h-4 w-4" />Copy</Button> : <IconButton label="Copy" onClick={() => copyText(text)}><Copy className="h-4 w-4" /></IconButton>;
 }
-type PassageLike = { rank: number; citation: string; text: string; sources: string[]; score?: number; used?: boolean; doc_id?: string };
+/* ------------------------------------------------------ provision status */
+
+type StatusLike = { state: string; date?: string | null; successor?: string | null; note: string };
+type UpdatedLike = { kind?: string | null; date?: string | null; effective_date?: string | null };
+/** A tag with a note that opens on hover and on keyboard focus. The tag carries a word, so status is never colour alone. */
+function NoteTag({ tone, label, children }: { tone: Tone; label: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <span className="group relative inline-flex">
+      <span tabIndex={0} aria-describedby={id} className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"><Tag tone={tone}>{label}</Tag></span>
+      <span id={id} role="tooltip" className="pointer-events-none absolute left-0 top-full z-30 mt-1 hidden w-[min(20rem,75vw)] rounded-md border border-line bg-surface p-2.5 text-[12.5px] font-normal leading-snug text-ink-2 shadow-pop group-focus-within:block group-hover:block">{children}</span>
+    </span>
+  );
+}
+/** "Repealed" (or "Struck down", ...) on a provision that is not in force, with the register's note. */
+export function StatusTag({ status }: { status: StatusLike }) {
+  return <NoteTag tone="warn" label={statusLabel(status.state)}>{status.note}{status.successor && !status.note.includes(status.successor) && <> Successor: {status.successor}.</>}</NoteTag>;
+}
+/** "Added 6 December 2026" or "Amended ..." on a passage that came in through a corpus update. */
+export function UpdatedTag({ updated }: { updated: UpdatedLike }) {
+  const kind = updated.kind === "amended" ? "Amended" : "Added";
+  const when = longDate(updated.date); const from = longDate(updated.effective_date);
+  return <NoteTag tone="info" label={`${kind}${when ? " " + when : ""}`}>{kind === "Amended" ? "Reworded" : "Taken in"} by a corpus update{when ? ` on ${when}` : ""}.{from && from !== when ? ` In force from ${from}.` : ""} It was not part of the base corpus the benchmark was measured on.</NoteTag>;
+}
+/** Status line for a single provision: the tag plus the note written out, for pages that show one provision at a time. */
+export function StatusLine({ status, className }: { status: StatusLike; className?: string }) {
+  return <p className={cn("flex flex-wrap items-baseline gap-2 text-[13.5px] text-ink-2", className)}><Tag tone="warn"><TriangleAlert className="h-3 w-3" aria-hidden />{statusLabel(status.state)}</Tag><span className="min-w-0 flex-1">{status.note}{status.successor && !status.note.includes(status.successor) && <> Successor: {status.successor}.</>}</span></p>;
+}
+
+type PassageLike = { rank: number; citation: string; text: string; sources: string[]; score?: number; used?: boolean; doc_id?: string; status?: StatusLike | null; updated?: UpdatedLike | null };
 /** Retrieved passages. A passage the answer cites is marked; the excerpt is serif because it is source text. */
 export function Passages({ items, compact }: { items: PassageLike[]; compact?: boolean }) {
   const max = compact ? 220 : 480;
@@ -246,6 +276,8 @@ export function Passages({ items, compact }: { items: PassageLike[]; compact?: b
             <span className={cn("num rounded px-1.5 font-mono text-[11px] font-medium leading-5", used ? "bg-accent-soft text-accent" : "bg-sunken text-ink-3")}>[{p.rank}]</span>
             <span className="min-w-0 flex-1 text-[13px] font-semibold text-ink">{p.citation}</span>
             {used && <Tag tone="accent">Cited</Tag>}
+            {p.status && <StatusTag status={p.status} />}
+            {p.updated && <UpdatedTag updated={p.updated} />}
             <span className="flex items-center gap-2.5">{p.sources.map(s => <Source key={s} name={s} />)}{p.score !== undefined && <span className="num font-mono text-[11px] text-ink-3">{p.score.toFixed(2)}</span>}</span>
           </div>
           <p className="statute-sm mt-1.5">{p.text.slice(0, max)}{p.text.length > max ? "…" : ""}</p>
