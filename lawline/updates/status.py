@@ -55,8 +55,10 @@ def reload() -> None:
 
 
 def entries() -> list[dict]:
+    """The register as it is listed: every entry saying an Act or a provision is not in force. An `in_force` entry
+    withdraws an earlier one (for example an "older wording" flag once the official text is served) and is not listed."""
     acts, provisions = _register()
-    return list(acts.values()) + list(provisions.values())
+    return [e for e in list(acts.values()) + list(provisions.values()) if e["status"] in NOT_IN_FORCE]
 
 
 def status_of(act: str | None, section: str | None = None) -> dict | None:
