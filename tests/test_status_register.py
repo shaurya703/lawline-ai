@@ -133,6 +133,10 @@ def test_runtime_entries_replace_their_own_earlier_versions(upd_env):
 def test_an_in_force_entry_clears_the_tag(upd_env):
     status.add_runtime([{"act": IPC, "section": "302", "status": "in_force"}])
     assert status.passage_meta(_chunk(IPC, "302")) == {} and status.context_tag(_chunk(IPC, "302")) == ""
+    assert len(status.entries()) == len(CURATED)                              # the register lists law not in force only
+    status.add_runtime([{"act": "Negotiable Instruments Act, 1881", "section": "138", "status": "in_force"}])
+    assert status.passage_meta(_chunk("Negotiable Instruments Act, 1881", "138")) == {}    # a curated "older wording" flag withdrawn
+    assert len(status.entries()) == len(CURATED) - 1
 
 
 def test_a_broken_runtime_file_is_ignored(upd_env):

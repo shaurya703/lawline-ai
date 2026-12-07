@@ -11,9 +11,9 @@ The published figure (macro Recall@5 0.694) is computed offline from ranked list
 | Corpus served | Documents | Recall@1 | Recall@5 | Recall@10 | MRR@10 | BNS-QA R@5 | Constitution-QA R@5 | IPC facts R@5 | SC cases R@5 |
 |---|---|---|---|---|---|---|---|---|---|
 | Base corpus v2 | 53,746 | 0.487 | 0.694 | 0.749 | 0.622 | 0.647 | 0.888 | 0.314 | 0.925 |
-| Base + update of 6 December 2026 (582 judgments) | 54,328 | 0.481 | 0.695 | 0.747 | 0.618 | 0.655 | 0.888 | 0.314 | 0.923 |
+| Base + updates of 6 and 7 December 2026 (582 judgments, 839 new provisions, 169 corrected) | 55,167 | 0.482 | 0.695 | 0.747 | 0.618 | 0.653 | 0.888 | 0.314 | 0.923 |
 
-Median response time of `/retrieve` in that run: BNS-QA 249 ms, Constitution-QA 265 ms, IPC facts 39 ms, SC cases 313 ms (the machine was also running other jobs).
+Median response time of `/retrieve` in that run: BNS-QA 129 ms, Constitution-QA 143 ms, IPC facts 14 ms, SC cases 173 ms.
 
 ## 2. Other embedding models on the same benchmark
 
@@ -72,8 +72,12 @@ so the form of a reply does not decide its score.
 - Confidence intervals and significance tests for the published rows: `significance.md` (10,000 task-stratified bootstrap resamples).
 - Closed-set baselines on the IPC fact-pattern task (500 queries): frequency prior R@5 0.370; TF-IDF + logistic regression R@5 0.677; dense, base encoder (saved run) R@5 0.000; dense, fine-tuned encoder (saved run) R@5 0.315.
 
-## 5. The update run of 6 December 2026
+## 5. The update runs
 
-582 Supreme Court judgments added; gate on 1,810 queries, as measured that day: macro Recall@5 0.691 on the base, 0.693 with the update (+0.002, limit -0.020); 8 queries lost, 12 gained; 40 of 40 sampled new judgments reachable. The table in section 1 is the same comparison re-measured after a later
-correction to how long queries with no scope are handled (docs/EVALUATION_NOTES.md, section 1).
+2026-12-06: 582 Supreme Court judgments added; gate on 1,810 queries, as measured that day: macro Recall@5 0.691 on the base, 0.693 with the update (+0.002, limit -0.020); 8 queries lost, 12 gained; 40 of 40 sampled new documents reachable.
+
+2026-12-07: 839 provisions added from 22 statute proposals a person approved, 169 replaced by their official wording; gate on 1,810 queries, as measured that day: macro Recall@5 0.694 on the base, 0.695 with the update (+0.001, limit -0.020); 8 queries lost, 11 gained; 40 of 40 sampled new documents reachable.
+
+The gate of 6 December was measured before a later correction to how long queries with no scope are handled (docs/EVALUATION_NOTES.md, section 1);
+the gate of 7 December and the table in section 1 are after it.
 

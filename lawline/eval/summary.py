@@ -30,12 +30,12 @@ def main() -> None:
                 "`python -m lawline.eval.served_metrics`: all 1,810 queries sent to the running API's `/retrieve`, scored on the ten passages it returns.",
                 "The published figure (macro Recall@5 0.694) is computed offline from ranked lists of thirty candidates; this is what a user of the deployed system gets.", "",
                 "| Corpus served | Documents | Recall@1 | Recall@5 | Recall@10 | MRR@10 | " + " | ".join(f"{n} R@5" for _, n in TASKS) + " |", "|---|---|---|---|---|---|" + "---|" * len(TASKS)]
-        for label, d in (("Base corpus v2", base), ("Base + update of 6 December 2026 (582 judgments)", upd)):
+        for label, d in (("Base corpus v2", base), ("Base + updates of 6 and 7 December 2026 (582 judgments, 839 new provisions, 169 corrected)", upd)):
             if d:
                 m = d["macro"]
                 out.append(f"| {label} | {d['corpus_served']['documents']:,} | {m['R@1']:.3f} | {m['R@5']:.3f} | {m['R@10']:.3f} | {m['MRR@10']:.3f} | " + " | ".join(f"{d['tasks'][t]['R@5']:.3f}" for t, _ in TASKS) + " |")
         t = upd["tasks"]
-        out += ["", "Median response time of `/retrieve` in that run: " + ", ".join(f"{n} {t[k]['median_ms']} ms" for k, n in TASKS if k in t) + " (the machine was also running other jobs).", ""]
+        out += ["", "Median response time of `/retrieve` in that run: " + ", ".join(f"{n} {t[k]['median_ms']} ms" for k, n in TASKS if k in t) + ".", ""]
 
     sig = _j("significance.json")
     enc = _j("encoder_comparison.json")
@@ -89,17 +89,25 @@ def main() -> None:
             out.append("- Closed-set baselines on the IPC fact-pattern task (500 queries): " + "; ".join(f"{k} R@5 {v['R@5']:.3f}" for k, v in sysm.items()) + ".")
         out.append("")
 
-    runs = X / "updates_rehearsal" / "live-run-history-2026-12-06.jsonl"
-    if runs.exists():
+    first = True
+    for day, what in (("2026-12-06", "Supreme Court judgments added"), ("2026-12-07", "provisions added from 22 statute proposals a person approved")):
+        runs = X / "updates_rehearsal" / f"live-run-history-{day}.jsonl"
+        if not runs.exists():
+            continue
         rec = [json.loads(l) for l in runs.read_text().splitlines() if l.strip()]
         r = next((x for x in rec if x.get("status") == "promoted" and (x.get("gate") or {}).get("base")), None)
-        if r:
-            g = r["gate"]
-            out += ["## 5. The update run of 6 December 2026", "",
-                    f"{r['counts']['added']} Supreme Court judgments added; gate on {g['base']['queries']:,} queries, as measured that day: macro Recall@5 {g['base']['macro_R@5']:.3f} on the base, "
-                    f"{g['updated']['macro_R@5']:.3f} with the update ({g['change']:+.3f}, limit -{g['tolerance']:.3f}); {g['flipped']['lost']} queries lost, {g['flipped']['gained']} gained; "
-                    f"{g['reachability']['found']} of {g['reachability']['checked']} sampled new judgments reachable. The table in section 1 is the same comparison re-measured after a later",
-                    "correction to how long queries with no scope are handled (docs/EVALUATION_NOTES.md, section 1).", ""]
+        if not r:
+            continue
+        g = r["gate"]
+        if first:
+            out += ["## 5. The update runs", ""]; first = False
+        out += [f"{day}: {r['counts']['added']} {what}" + (f", {r['counts']['amended']} replaced by their official wording" if r["counts"].get("amended") else "") +
+                f"; gate on {g['base']['queries']:,} queries, as measured that day: macro Recall@5 {g['base']['macro_R@5']:.3f} on the base, "
+                f"{g['updated']['macro_R@5']:.3f} with the update ({g['change']:+.3f}, limit -{g['tolerance']:.3f}); {g['flipped']['lost']} queries lost, {g['flipped']['gained']} gained; "
+                f"{g['reachability']['found']} of {g['reachability']['checked']} sampled new documents reachable.", ""]
+    if not first:
+        out += ["The gate of 6 December was measured before a later correction to how long queries with no scope are handled (docs/EVALUATION_NOTES.md, section 1);",
+                "the gate of 7 December and the table in section 1 are after it.", ""]
     (X / "comparison_summary.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 

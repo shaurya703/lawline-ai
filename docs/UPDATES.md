@@ -195,7 +195,7 @@ held, and prepared all of them for approval: 823 sections, with one commencement
 Repealing and Amending Act, 2025 states no date, so the approver sets those), and 13 drafted repeal
 notices for Acts the corpus does hold (for example the Bankers' Books Evidence Act, 2026, in force from 1 October
 2026, which repeals the 1891 Act of that name; the Immigration and Foreigners Act, 2025, which repeals four Acts;
-the Merchant Shipping Act, 2025). They are waiting in `data/updates/pending/` for a person to approve.
+the Merchant Shipping Act, 2025). They waited in `data/updates/pending/` for a person to approve, which happened the next day (below).
 
 **Amendments to Acts already held.** `sync-act` was run on two Acts. For the Negotiable Instruments Act, 1881 the
 official text has 155 sections: 107 read essentially as the corpus copy does, 47 differ in substance, and one is
@@ -203,7 +203,7 @@ missing from the corpus. Section 138 is among the 47: the corpus copy, from the 
 imprisonment of up to one year for a dishonoured cheque, and the official text gives two years. For the Right to
 Information Act, 2005 the official text has 31 sections against the 16 the corpus held; 12 of those 16 differ from
 the official text (6 of them because the source dump stored a section's text under another number) and 15 sections
-are missing. Both proposals wait for approval. In a scratch copy of the update state (records:
+are missing. Both proposals were approved the next day (below). Before that, in a scratch copy of the update state (records:
 `outputs/results/extras/updates_rehearsal/`) they
 were approved and taken in together with the Bankers' Books Evidence Act, 2026: 169 provisions amended and 32
 added, 259 chunks embedded, the three indices consistent at 204,452 chunks, the gate unchanged at 0.703 on a
@@ -214,6 +214,23 @@ returns section 138 in its official wording first, and the earlier wording is in
 statute path in a scratch directory: approval, indexing, the gate, the question "How is an entry in a banker's book
 proved in court?" before and after, an amendment to one of its sections (invented text, marked as such), the
 archived previous wording, and two rollbacks. It leaves the live state untouched.
+
+**Approval, 7 December 2026.** A member of the team approved all 22 proposals after reading each drafted repeal
+notice against its clause, as the proposals ask. That reading changed five notices. Three had been drafted as "partly
+repealed" (two for the Merchant Shipping Act, 1958 and one for the Coasting Vessels Act, 1838): section 324 of the
+Merchant Shipping Act, 2025 and section 42 of the Coastal Shipping Act, 2025 together repeal the 1958 Act wholly, and
+section 324 repeals the 1838 Act wholly, so they were set to "repealed", which the curated register already recorded.
+The notice for the Mahatma Gandhi National Rural Employment Guarantee Act, 2005 was withdrawn, because section 37 of
+the 2025 Act repeals it from a date the Central Government is to appoint and the text gives none. A "partly in force"
+notice was added for the National Sports Governance Act, 2025 from the footnote to its section 1. The run took 7 minutes
+21 seconds: 839 provisions added (823 of the 20 new Acts, 15 of the Right to Information Act, 1 of the Negotiable
+Instruments Act), 169 replaced by their official wording, 13 notices, 1,392 chunks embedded. The gate on all 1,810
+queries moved from 0.694 to 0.695 (8 queries lost, 11 gained; 40 of 40 sampled new provisions retrievable by their own
+title), the generation was promoted as gen-0002 and the running API reloaded onto it. It serves 55,167 documents in
+215,725 chunks. Record: `outputs/results/extras/updates_rehearsal/live-run-history-2026-12-07.jsonl`. The approver was a
+student, not a lawyer. One thing the run left behind: the curated register flags section 138 of the Negotiable
+Instruments Act as an "older wording", which stopped being true once the official text was served; an `in_force` notice
+withdraws such a flag, and it too needs a person's approval.
 
 **Register.** 88 entries record Acts and provisions that are not in force: the three criminal-law Acts replaced on
 1 July 2024, the Income-Tax Act, 1961 (1 April 2026), 29 entries for the labour Acts absorbed by the four labour codes (21

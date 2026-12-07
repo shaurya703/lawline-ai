@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-06 23:10",
+ "measured": "2026-12-07 17:30",
  "queries": 1810,
  "serving": {
   "status": "ok",
@@ -7,25 +7,25 @@
   "ready": true,
   "index": "faiss_ft",
   "encoder": "lawline-bge-small-legal",
-  "updates": "gen-0001",
+  "updates": "gen-0002",
   "llm": [
    "gemini"
   ]
  },
  "corpus_served": {
-  "documents": 54328,
-  "chunks": 214566,
+  "documents": 55167,
+  "chunks": 215725,
   "kg": {
    "nodes": {
-    "act": 1031,
-    "section": 39383,
+    "act": 1051,
+    "section": 40222,
     "case": 14945,
     "topic": 2133,
     "concept": 221
    },
    "edges": {
-    "HAS_SECTION": 39383,
-    "REFERS_TO": 29740,
+    "HAS_SECTION": 40222,
+    "REFERS_TO": 30472,
     "CITES": 23982,
     "ABOUT": 3041,
     "CITES_CASE": 26,
@@ -34,21 +34,21 @@
   }
  },
  "updates": {
-  "generation": "gen-0001",
-  "updated_at": "2026-12-06T09:06:24Z",
-  "added": 582,
-  "amended": 0
+  "generation": "gen-0002",
+  "updated_at": "2026-12-07T11:44:55Z",
+  "added": 1421,
+  "amended": 169
  },
  "tasks": {
   "bns_qa": {
-   "R@1": 0.355,
-   "R@5": 0.655,
+   "R@1": 0.3567,
+   "R@5": 0.6533,
    "R@10": 0.705,
-   "MRR@10": 0.4742,
-   "nDCG@10": 0.5305,
+   "MRR@10": 0.4751,
+   "nDCG@10": 0.5312,
    "n": 600,
-   "median_ms": 249,
-   "p95_ms": 335
+   "median_ms": 129,
+   "p95_ms": 173
   },
   "const_qa": {
    "R@1": 0.707,
@@ -57,8 +57,8 @@
    "MRR@10": 0.8341,
    "nDCG@10": 0.8311,
    "n": 124,
-   "median_ms": 265,
-   "p95_ms": 335
+   "median_ms": 143,
+   "p95_ms": 181
   },
   "ipc_facts": {
    "R@1": 0.1623,
@@ -67,8 +67,8 @@
    "MRR@10": 0.366,
    "nDCG@10": 0.3205,
    "n": 500,
-   "median_ms": 39,
-   "p95_ms": 48
+   "median_ms": 14,
+   "p95_ms": 17
   },
   "sc_case": {
    "R@1": 0.7014,
@@ -77,15 +77,15 @@
    "MRR@10": 0.797,
    "nDCG@10": 0.837,
    "n": 586,
-   "median_ms": 313,
-   "p95_ms": 415
+   "median_ms": 173,
+   "p95_ms": 205
   }
  },
  "macro": {
-  "R@1": 0.4814,
-  "R@5": 0.6952,
+  "R@1": 0.4818,
+  "R@5": 0.6947,
   "R@10": 0.7473,
-  "MRR@10": 0.6178,
-  "nDCG@10": 0.6298
+  "MRR@10": 0.6181,
+  "nDCG@10": 0.63
  }
 }
